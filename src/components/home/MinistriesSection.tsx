@@ -25,18 +25,16 @@ export function MinistriesSection({
           eyebrow="Serve the Lord"
           title="Our Ministries"
         />
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-6 max-w-5xl mx-auto">
           {display.map((ministry) => (
             <MinistryCard key={ministry._id} ministry={ministry} />
           ))}
         </div>
-        {ministries.length > 6 && (
-          <div className="text-center mt-10">
-            <ButtonLink href="/ministries" variant="outline">
-              View All Ministries
-            </ButtonLink>
-          </div>
-        )}
+        <div className="text-center mt-10">
+          <ButtonLink href="/ministries" variant="outline">
+            View All Ministries
+          </ButtonLink>
+        </div>
       </Container>
     </Section>
   );

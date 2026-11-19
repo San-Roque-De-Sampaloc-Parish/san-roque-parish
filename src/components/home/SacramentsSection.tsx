@@ -29,8 +29,10 @@ export function SacramentsSection({
 }) {
   if (sacraments.length === 0) return null;
 
+  const singleSacrament = sacraments.length === 1;
+
   return (
-    <Section bg="warm" spacing="loose">
+    <Section bg="warm" spacing={singleSacrament ? "compact" : "default"}>
       <Container>
         <SectionHeading
           eyebrow="Sacred Rites"
@@ -39,7 +41,7 @@ export function SacramentsSection({
         />
         <div
           className={`max-w-4xl mx-auto grid gap-4 ${
-            sacraments.length === 1
+            singleSacrament
               ? "grid-cols-1 max-w-sm"
               : sacraments.length <= 3
               ? "grid-cols-1 sm:grid-cols-3"
@@ -50,7 +52,7 @@ export function SacramentsSection({
             <Link
               key={sac._id}
               href={`/mass-sacraments#${sac.slug}`}
-              className="group bg-white border border-border p-6 text-center card-premium hover:border-burgundy/20"
+              className="group bg-white border border-border p-5 md:p-6 text-center card-premium hover:border-burgundy/20 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
             >
               <div className="w-12 h-12 mx-auto mb-4 rounded-full bg-parchment flex items-center justify-center">
                 <svg
@@ -70,7 +72,7 @@ export function SacramentsSection({
             </Link>
           ))}
         </div>
-        <div className="text-center mt-12">
+        <div className={`text-center ${singleSacrament ? "mt-7" : "mt-10"}`}>
           <ButtonLink href="/mass-sacraments" variant="outline">
             Explore Sacraments
           </ButtonLink>

@@ -37,7 +37,7 @@
   --color-border: var(--color-border);
   --color-border-light: var(--color-border-light);
   --color-parchment: var(--color-parchment);
-  --font-serif: var(--font-eb-garamond);
+  --font-serif: var(--font-playfair-display);
   --font-sans: var(--font-inter);
 }
 
@@ -49,6 +49,11 @@ body {
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+/* Keep short headings composed without changing their reading order. */
+h1, h2, h3 {
+  text-wrap: balance;
 }
 
 /* ── Premium animation keyframes ── */

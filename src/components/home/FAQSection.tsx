@@ -12,9 +12,8 @@ type Faq = {
 
 function FAQItem({ faq }: { faq: Faq }) {
   return (
-    <details className="group border-b border-border-light py-5 first:pt-0 last:border-0 last:pb-0">
-      <summary className="flex items-center justify-between gap-4 cursor-pointer list-none text-charcoal font-medium text-base md:text-lg marker:content-none [&::-webkit-details-marker]:hidden">
-        {faq.question}
+    <details className="group border-b border-border-light last:border-0">
+      <summary className="flex min-h-12 items-center gap-3 cursor-pointer list-none py-4 text-charcoal font-medium text-base md:text-lg marker:content-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy [&::-webkit-details-marker]:hidden">
         <svg
           className="w-4 h-4 flex-shrink-0 text-burgundy transition-transform duration-200 group-open:rotate-45"
           fill="none"
@@ -29,8 +28,9 @@ function FAQItem({ faq }: { faq: Faq }) {
             d="M12 4.5v15m7.5-7.5h-15"
           />
         </svg>
+        <span>{faq.question}</span>
       </summary>
-      <div className="pt-3 pr-8 text-charcoal-light text-sm md:text-base leading-relaxed [&_p]:mb-3 [&_p:last-child]:mb-0">
+      <div className="pb-5 pl-7 pr-2 text-base leading-7 text-charcoal-light [&_p]:mb-3 [&_p:last-child]:mb-0">
         <PortableTextRenderer value={faq.answer} />
       </div>
     </details>

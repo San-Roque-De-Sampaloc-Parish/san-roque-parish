@@ -11,11 +11,13 @@ export function MobileNav({
   open,
   onClose,
   links,
+  pathname,
   triggerRef,
 }: {
   open: boolean;
   onClose: () => void;
   links: Array<{ href: string; label: string }>;
+  pathname: string;
   triggerRef: RefObject<HTMLButtonElement | null>;
 }) {
   const panelRef = useRef<HTMLDivElement>(null);
@@ -81,7 +83,7 @@ export function MobileNav({
   return createPortal(
     <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
       <div className="fixed inset-0 bg-charcoal/50" onClick={onClose} aria-hidden="true" />
-      <div ref={panelRef} className="fixed inset-y-0 right-0 w-full max-w-xs bg-ivory shadow-2xl flex flex-col">
+      <div id="mobile-navigation-panel" ref={panelRef} className="fixed inset-y-0 right-0 w-full max-w-xs bg-ivory shadow-2xl flex flex-col">
         <div className="h-0.5 bg-gold" aria-hidden="true" />
         <div className="flex items-center justify-between px-5 h-16 border-b border-border">
           <span className="text-base font-semibold font-serif text-burgundy">Menu</span>
@@ -89,7 +91,7 @@ export function MobileNav({
             ref={closeRef}
             type="button"
             onClick={onClose}
-            className="p-2 -mr-2 text-charcoal-light hover:text-burgundy transition-colors"
+            className="inline-flex min-h-11 min-w-11 items-center justify-center -mr-2 text-charcoal-light hover:text-burgundy transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
             aria-label="Close menu"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
@@ -97,7 +99,7 @@ export function MobileNav({
             </svg>
           </button>
         </div>
-        <nav className="flex-1 overflow-y-auto py-6" aria-label="Mobile navigation">
+        <nav className="flex-1 overflow-y-auto overscroll-contain py-6" aria-label="Mobile navigation">
           <div className="px-4 mb-4">
             <Link
               href="/give"
@@ -108,20 +110,26 @@ export function MobileNav({
             </Link>
           </div>
           <ul className="space-y-0.5 px-4">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link
-                  href={link.href}
-                  onClick={onClose}
-                  className="block px-4 py-3 text-sm font-medium uppercase tracking-wider text-charcoal hover:text-burgundy hover:bg-burgundy/5 rounded transition-colors"
-                >
-                  {link.label}
-                </Link>
-              </li>
-            ))}
+            {links.map((link) => {
+              const current = pathname === link.href ||
+                (link.href !== "/" && pathname.startsWith(`${link.href}/`));
+
+              return (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    onClick={onClose}
+                    aria-current={current ? "page" : undefined}
+                    className={`flex min-h-11 items-center border-l-2 px-4 py-3 text-sm font-medium uppercase tracking-wider rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${current ? "border-gold-dark bg-burgundy/5 text-burgundy" : "border-transparent text-charcoal hover:text-burgundy hover:bg-burgundy/5"}`}
+                  >
+                    {link.label}
+                  </Link>
+                </li>
+              );
+            })}
           </ul>
         </nav>
-        <div className="px-5 py-4 border-t border-border">
+        <div className="px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] border-t border-border">
           <p className="text-xs text-charcoal-muted tracking-wide uppercase">San Roque de Sampaloc Parish</p>
         </div>
       </div>

@@ -29,7 +29,7 @@ export function VisitContactSection({
   if (!settings) return null;
 
   return (
-    <Section id="contact" bg="default" spacing="loose">
+    <Section id="contact" bg="default" spacing="default">
       <Container>
         <SectionHeading
           eyebrow="Come Visit"

@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 
 export function PrayerRequestSection() {
   return (
-    <section className="relative bg-burgundy-dark text-white overflow-hidden py-20 md:py-28">
+    <section className="relative bg-burgundy-dark text-white overflow-hidden py-16 md:py-24">
       {/* Atmospheric gradient overlay */}
       <div
         className="absolute inset-0"
@@ -49,7 +49,7 @@ export function PrayerRequestSection() {
             aria-hidden="true"
           />
 
-          <p className="text-gold-shimmer text-[11px] font-semibold uppercase tracking-[0.3em] mb-6">
+          <p className="text-gold-light text-[11px] font-semibold uppercase tracking-[0.3em] mb-6">
             We Are Here for You
           </p>
 

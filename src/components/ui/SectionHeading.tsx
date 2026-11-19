@@ -14,11 +14,11 @@ export function SectionHeading({
   size?: "default" | "large";
 }) {
   return (
-    <div className={`mb-10 md:mb-14 ${centered ? "text-center" : ""}`}>
+    <div className={`mb-8 md:mb-10 ${centered ? "text-center" : ""}`}>
       {eyebrow && (
         <p
           className={`text-xs font-semibold uppercase tracking-[0.2em] mb-3 ${
-            light ? "text-gold-light" : "text-gold-shimmer"
+            light ? "text-gold-light" : "text-gold-dark"
           }`}
         >
           {eyebrow}
@@ -43,7 +43,7 @@ export function SectionHeading({
         </p>
       )}
       <div
-        className={`mt-5 h-px w-12 accent-line-animated ${
+        className={`mt-4 h-px w-12 accent-line-animated ${
           centered ? "mx-auto" : ""
         }`}
         style={{

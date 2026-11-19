@@ -17,7 +17,7 @@ export function MinistryCard({ ministry }: { ministry: Ministry }) {
   const hasImage = ministry.image?.asset;
 
   return (
-    <article className="group bg-white border border-border card-premium hover:border-burgundy/20 overflow-hidden">
+    <article className="group bg-white border border-border card-premium hover:border-burgundy/20 overflow-hidden focus-within:border-burgundy">
       {hasImage ? (
         <div className="relative aspect-[3/2] overflow-hidden">
           <Image
@@ -27,7 +27,7 @@ export function MinistryCard({ ministry }: { ministry: Ministry }) {
               .url()}
             alt={ministry.image!.alt ?? ""}
             fill
-            sizes="(min-width: 768px) 33vw, 100vw"
+            sizes="(min-width: 1024px) 30vw, (min-width: 640px) 48vw, 100vw"
             className="object-cover"
           />
         </div>
@@ -53,7 +53,7 @@ export function MinistryCard({ ministry }: { ministry: Ministry }) {
         <h3 className="text-sm font-semibold uppercase tracking-wider text-charcoal mb-2 group-hover:text-burgundy transition-colors">
           <Link
             href={`/ministries#${ministry.slug}`}
-            className="hover:text-burgundy transition-colors"
+            className="hover:text-burgundy transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
           >
             {ministry.name}
           </Link>

@@ -62,10 +62,10 @@ export function LiveMassSection({
   }
 
   return (
-    <Section bg="white">
+    <Section bg="white" spacing="compact">
       <Container>
         <div className="max-w-xl mx-auto text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-shimmer mb-3">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark mb-3">
             Live Mass
           </p>
           <h2 className="text-2xl md:text-3xl font-semibold text-charcoal leading-tight">

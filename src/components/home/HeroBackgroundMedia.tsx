@@ -29,14 +29,19 @@ export function HeroBackgroundMedia() {
     const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 
     const update = () => {
+      if (document.readyState !== "complete") return;
       setShowVideo(widthQuery.matches && !motionQuery.matches);
     };
 
-    update();
+    // Let the optimized poster paint before the decorative video competes
+    // for bandwidth on desktop.
+    if (document.readyState === "complete") update();
+    else window.addEventListener("load", update, { once: true });
     widthQuery.addEventListener("change", update);
     motionQuery.addEventListener("change", update);
 
     return () => {
+      window.removeEventListener("load", update);
       widthQuery.removeEventListener("change", update);
       motionQuery.removeEventListener("change", update);
     };
@@ -60,7 +65,8 @@ export function HeroBackgroundMedia() {
         src="/hero.png"
         alt=""
         fill
-        priority
+        fetchPriority="high"
+        loading="eager"
         sizes="100vw"
         className={`object-cover ${objectPosition}`}
         aria-hidden="true"

@@ -37,7 +37,7 @@ export function HeroSection({
         className="absolute inset-0 hidden lg:block"
         style={{
           background:
-            "linear-gradient(90deg, rgba(0,0,0,0.42) 0%, rgba(0,0,0,0.37) 20%, rgba(0,0,0,0.18) 45%, rgba(0,0,0,0.06) 65%, transparent 80%)",
+            "linear-gradient(90deg, rgba(17,12,13,0.78) 0%, rgba(17,12,13,0.68) 27%, rgba(17,12,13,0.3) 53%, rgba(17,12,13,0.06) 73%, transparent 85%)",
         }}
         aria-hidden="true"
       />
@@ -45,7 +45,7 @@ export function HeroSection({
         className="absolute inset-0 lg:hidden"
         style={{
           background:
-            "linear-gradient(180deg, rgba(0,0,0,0.52) 0%, rgba(0,0,0,0.42) 30%, rgba(0,0,0,0.40) 55%, rgba(0,0,0,0.52) 100%)",
+            "linear-gradient(180deg, rgba(17,12,13,0.68) 0%, rgba(17,12,13,0.65) 35%, rgba(17,12,13,0.64) 58%, rgba(17,12,13,0.7) 100%)",
         }}
         aria-hidden="true"
       />
@@ -55,26 +55,21 @@ export function HeroSection({
           <div className="hero-content lg:col-span-3">
             <div className="mb-4 flex items-center gap-3">
               <span className="h-px w-8 bg-gold/70" aria-hidden="true" />
-              {/* Solid (non-transparent) label chip rather than text laid
-                  directly over the scrim: measured against real video
-                  frames, antique-gold text at this small size cannot reach
-                  WCAG AA (4.5:1) over this footage without darkening the
-                  shared scrim far beyond the brief's "barely-there" bound —
-                  an opaque backing guarantees reliable contrast in every
-                  frame instead of depending on video content. */}
+              {/* The opaque chip keeps this small gold label readable over
+                  changing video frames. */}
               <span className="bg-charcoal/90 px-3 py-1 text-xs font-semibold uppercase tracking-[0.3em] text-gold-light">
                 Welcome to
               </span>
             </div>
-            <h1 className="mb-6 max-w-2xl text-4xl font-medium leading-[1.08] tracking-tight text-ivory md:text-5xl lg:text-[3.5rem] xl:text-6xl">
+            <h1 className="mb-6 max-w-2xl text-4xl font-semibold leading-[1.14] tracking-tight text-white md:text-5xl lg:text-[3.5rem] xl:text-6xl">
               {settings?.parishName ?? "San Roque de Sampaloc Parish"}
             </h1>
             {settings?.shortDescription ? (
-              <p className="mb-10 max-w-md text-lg leading-relaxed text-ivory/80 md:text-xl">
+              <p className="mb-10 max-w-md text-lg leading-relaxed text-white/95 md:text-xl">
                 {settings.shortDescription}
               </p>
             ) : (
-              <p className="mb-10 max-w-md text-lg leading-relaxed text-ivory/80 md:text-xl">
+              <p className="mb-10 max-w-md text-lg leading-relaxed text-white/95 md:text-xl">
                 A Catholic community of faith, worship, and service in the heart
                 of Sampaloc, Manila.
               </p>

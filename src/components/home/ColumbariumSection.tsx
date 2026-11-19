@@ -23,7 +23,7 @@ export function ColumbariumSection({
       <Section bg="warm">
         <Container>
           <div className="max-w-2xl mx-auto text-center">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-shimmer mb-3">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark mb-3">
               {columbarium.eyebrow || "Columbarium"}
             </p>
             <h2 className="text-2xl md:text-3xl font-semibold text-charcoal leading-tight">
@@ -60,21 +60,21 @@ export function ColumbariumSection({
   return (
     <Section bg="warm">
       <Container>
-        <div className="lg:grid lg:grid-cols-5 lg:gap-12 lg:items-center">
-          <div className="lg:col-span-3 border border-border overflow-hidden">
-            <div className="relative aspect-[4/3] lg:aspect-[4/5]">
+        <div className="lg:grid lg:grid-cols-2 lg:gap-10 lg:items-center">
+          <div className="border border-border overflow-hidden">
+            <div className="relative aspect-[3/2] lg:aspect-[4/3]">
               <Image
-                src={urlFor(columbarium.heroImage!).width(1200).height(1500).url()}
+                src={urlFor(columbarium.heroImage!).width(1200).height(900).fit("crop").url()}
                 alt={columbarium.heroImage!.alt ?? ""}
                 fill
-                sizes="(min-width: 1024px) 56vw, 100vw"
+                sizes="(min-width: 1024px) 48vw, 100vw"
                 className="object-cover"
               />
             </div>
           </div>
 
-          <div className="mt-8 lg:mt-0 lg:col-span-2 text-center lg:text-left">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-shimmer mb-3">
+          <div className="mt-8 lg:mt-0 text-center lg:text-left">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark mb-3">
               {columbarium.eyebrow || "Columbarium"}
             </p>
             <h2 className="text-2xl md:text-3xl font-semibold text-charcoal leading-tight">

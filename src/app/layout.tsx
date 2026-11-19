@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { EB_Garamond, Inter } from "next/font/google";
+import { Playfair_Display, Inter } from "next/font/google";
 import { sanityFetch, SanityLive } from "@/sanity/lib/live";
 import { PARISH_SETTINGS_QUERY } from "@/sanity/lib/queries/parish";
 import { Header } from "@/components/layout/Header";
@@ -11,8 +11,8 @@ import { ConsentPreferences } from "@/components/consent/ConsentPreferences";
 import { SITE_URL } from "@/lib/constants";
 import "./globals.css";
 
-const ebGaramond = EB_Garamond({
-  variable: "--font-eb-garamond",
+const playfairDisplay = Playfair_Display({
+  variable: "--font-playfair-display",
   subsets: ["latin"],
   display: "swap",
 });
@@ -47,7 +47,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${ebGaramond.variable} ${inter.variable} h-full antialiased`}
+      className={`${playfairDisplay.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <ConsentProvider>

@@ -127,12 +127,12 @@ export async function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-parish py-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-white/40">
+        <div className="container-parish py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center text-xs text-white/60 sm:text-left">
           <p>
             &copy; {new Date().getFullYear()}{" "}
             {settings?.parishName ?? "San Roque de Sampaloc Parish"}
           </p>
-          <p className="flex items-center gap-4">
+          <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-end">
             <span>A Catholic Parish in the Archdiocese of Manila</span>
             <Link href="/privacy" className="hover:text-white transition-colors">
               Privacy
