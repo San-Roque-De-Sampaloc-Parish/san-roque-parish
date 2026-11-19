@@ -64,7 +64,8 @@ export async function submitContactForm(
       subject: parsed.data.subject,
       message: parsed.data.message,
     });
-  } catch {
+  } catch (error) {
+    console.error("Contact form email delivery failed", error);
     return {
       status: "error",
       message: "We could not send your message right now. Please try again later.",

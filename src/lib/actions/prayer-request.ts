@@ -62,7 +62,8 @@ export async function submitPrayerRequest(
       intention: parsed.data.intention,
       wantsContact: parsed.data.wantsContact,
     });
-  } catch {
+  } catch (error) {
+    console.error("Prayer request email delivery failed", error);
     return {
       status: "error",
       message:
