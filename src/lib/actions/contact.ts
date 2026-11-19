@@ -17,8 +17,7 @@ export async function submitContactForm(
   formData: FormData
 ): Promise<ContactFormState> {
   const headerStore = await headers();
-  const ip =
-    headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip = headerStore.get("cf-connecting-ip")?.trim() || "unknown";
   const rateCheck = checkRateLimit(`contact:${ip}`);
   if (!rateCheck.allowed) {
     return {

@@ -3,13 +3,14 @@ import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
 
 const csp = [
   "default-src 'self'",
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://challenges.cloudflare.com",
+  `script-src 'self' 'unsafe-inline'${process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : ""} https://challenges.cloudflare.com`,
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' https://cdn.sanity.io data: blob:",
   "font-src 'self' https://fonts.gstatic.com",
   "frame-src https://challenges.cloudflare.com https://www.youtube-nocookie.com https://player.vimeo.com https://www.google.com/maps/ https://www.facebook.com",
   "connect-src 'self' https://*.sanity.io https://challenges.cloudflare.com",
   "frame-ancestors 'none'",
+  "object-src 'none'",
   "base-uri 'self'",
   "form-action 'self'",
 ].join("; ");

@@ -17,8 +17,7 @@ export async function submitPrayerRequest(
   formData: FormData
 ): Promise<PrayerRequestFormState> {
   const headerStore = await headers();
-  const ip =
-    headerStore.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "unknown";
+  const ip = headerStore.get("cf-connecting-ip")?.trim() || "unknown";
   const rateCheck = checkRateLimit(`prayer:${ip}`);
   if (!rateCheck.allowed) {
     return {

@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/constants";
+import { serializeJsonLd } from "@/lib/jsonLd";
 
 interface BreadcrumbItem {
   name: string;
@@ -22,7 +23,7 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
     />
   );
 }

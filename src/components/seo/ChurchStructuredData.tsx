@@ -1,4 +1,5 @@
 import { SITE_URL } from "@/lib/constants";
+import { serializeJsonLd } from "@/lib/jsonLd";
 import type { PARISH_SETTINGS_QUERY_RESULT } from "../../../sanity.types";
 
 /**
@@ -58,7 +59,7 @@ export function ChurchStructuredData({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: serializeJsonLd(jsonLd) }}
     />
   );
 }
