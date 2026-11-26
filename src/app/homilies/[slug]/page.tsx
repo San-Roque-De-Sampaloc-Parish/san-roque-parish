@@ -74,7 +74,7 @@ export default async function HomilyDetailPage({ params }: Props) {
             {/* Metadata block */}
             <div className="flex flex-wrap items-center gap-4 mb-8 pb-6 border-b border-border">
               {homily.liturgicalOccasion && (
-                <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-burgundy bg-gold/15 px-3 py-1">
+                <span className="text-sm font-semibold text-burgundy bg-gold/15 px-3 py-1">
                   {homily.liturgicalOccasion}
                 </span>
               )}
@@ -99,7 +99,7 @@ export default async function HomilyDetailPage({ params }: Props) {
             {/* Video embed — framed as a deliberate "screening," not a raw iframe */}
             {hasEmbed && (
               <div className="mb-10">
-                <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-3">
+                <p className="text-sm font-semibold text-gold-dark mb-3">
                   Watch
                 </p>
                 <div className="border border-border bg-ivory-warm p-2.5 md:p-3">

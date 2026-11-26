@@ -5,6 +5,7 @@ import { COLUMBARIUM_PAGE_QUERY } from "@/sanity/lib/queries/columbarium";
 import { PARISH_SETTINGS_QUERY } from "@/sanity/lib/queries/parish";
 import { urlFor } from "@/sanity/lib/image";
 import { isGoogleMapsEmbedUrl } from "@/lib/googleMaps";
+import { ExternalMediaGate } from "@/components/consent/ExternalMediaGate";
 import { PageHero } from "@/components/ui/PageHero";
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
@@ -122,7 +123,7 @@ export default async function ColumbariumPage() {
             <div className="max-w-3xl mx-auto space-y-8">
               {columbarium?.locationDescription && (
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">
+                  <h3 className="text-sm font-semibold text-gold-dark mb-2">
                     Location
                   </h3>
                   <p className="text-charcoal leading-relaxed">{columbarium.locationDescription}</p>
@@ -161,7 +162,7 @@ export default async function ColumbariumPage() {
                     <div className="space-y-1.5">
                       {option.type && (
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                          <span className="text-sm font-semibold text-gold-dark">
                             Capacity
                           </span>
                           <span className="text-sm text-charcoal">{option.type}</span>
@@ -169,7 +170,7 @@ export default async function ColumbariumPage() {
                       )}
                       {option.availabilityNote && (
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                          <span className="text-sm font-semibold text-gold-dark">
                             Availability
                           </span>
                           <span className="text-sm text-charcoal-light">
@@ -179,7 +180,7 @@ export default async function ColumbariumPage() {
                       )}
                       {option.priceNote && (
                         <div className="flex items-baseline gap-2">
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                          <span className="text-sm font-semibold text-gold-dark">
                             Price
                           </span>
                           <span className="text-sm text-charcoal-light">{option.priceNote}</span>
@@ -204,7 +205,7 @@ export default async function ColumbariumPage() {
                         )}
                         {metaRows}
                         {option.notes && (
-                          <p className="mt-3 text-xs text-charcoal-muted italic leading-relaxed">
+                          <p className="mt-3 text-sm text-charcoal-muted italic leading-relaxed">
                             {option.notes}
                           </p>
                         )}
@@ -239,7 +240,7 @@ export default async function ColumbariumPage() {
                         )}
                         {metaRows}
                         {option.notes && (
-                          <p className="mt-3 text-xs text-charcoal-muted italic leading-relaxed">
+                          <p className="mt-3 text-sm text-charcoal-muted italic leading-relaxed">
                             {option.notes}
                           </p>
                         )}
@@ -264,7 +265,7 @@ export default async function ColumbariumPage() {
             <div className="max-w-2xl mx-auto">
               {hasPricingInfo && (
                 <div className="text-center mb-10">
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">
+                  <p className="text-sm font-semibold text-gold-dark mb-2">
                     {columbarium!.pricingInfo!.label}
                   </p>
                   <p className="text-3xl md:text-4xl font-serif font-semibold text-charcoal">
@@ -284,20 +285,20 @@ export default async function ColumbariumPage() {
 
               {hasReservationTerms && (
                 <div>
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-6 text-center">
+                  <h3 className="text-sm font-semibold text-gold-dark mb-6 text-center">
                     Reservation &amp; Payment Information
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
                     {reservationTerms.map((row) => (
                       <div key={row._key}>
-                        <p className="text-xs font-semibold uppercase tracking-wide text-charcoal-muted mb-1">
+                        <p className="text-sm font-semibold text-charcoal-muted mb-1">
                           {row.label}
                         </p>
                         <p className="text-xl font-serif font-semibold text-charcoal">
                           {row.value}
                         </p>
                         {row.note && (
-                          <p className="mt-1.5 text-xs text-charcoal-light leading-relaxed">
+                          <p className="mt-1.5 text-sm text-charcoal-light leading-relaxed">
                             {row.note}
                           </p>
                         )}
@@ -356,11 +357,11 @@ export default async function ColumbariumPage() {
         <Section bg="default">
           <Container>
             <SectionHeading eyebrow="Plan Your Visit" title="Visiting Information" />
-            <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-0 border border-border overflow-hidden bg-white">
+            <div className="max-w-none mx-auto grid grid-cols-1 md:grid-cols-2 gap-0 border border-border overflow-hidden bg-white">
               <div className="p-8 md:p-10 space-y-6">
                 {settings?.address && (
                   <div>
-                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-2">
+                    <h3 className="text-sm font-semibold text-charcoal-muted mb-2">
                       Address
                     </h3>
                     <p className="text-charcoal leading-relaxed">{settings.address}</p>
@@ -374,7 +375,7 @@ export default async function ColumbariumPage() {
                 )}
                 {columbarium?.accessibilityNotes && (
                   <div>
-                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-2">
+                    <h3 className="text-sm font-semibold text-charcoal-muted mb-2">
                       Accessibility
                     </h3>
                     <p className="text-sm text-charcoal-light leading-relaxed">
@@ -384,18 +385,25 @@ export default async function ColumbariumPage() {
                 )}
               </div>
               {hasMap ? (
-                <div className="min-h-[280px] md:min-h-0 border-t md:border-t-0 md:border-l border-border">
-                  <iframe
-                    src={settings!.googleMapsEmbedUrl!}
-                    title="San Roque de Sampaloc Parish location on Google Maps"
-                    width="100%"
-                    height="100%"
-                    style={{ border: 0, minHeight: 280 }}
-                    allowFullScreen
-                    loading="lazy"
-                    referrerPolicy="no-referrer-when-downgrade"
-                    className="w-full h-full"
-                  />
+                <div className="relative min-h-[320px] border-t md:border-t-0 md:border-l border-border">
+                  <ExternalMediaGate
+                    title="Google Map"
+                    description="Loading this map connects your browser to Google."
+                    primaryLabel="Load Map"
+                    secondaryLabel={settings?.googleMapsUrl ? "Get Directions" : undefined}
+                    secondaryHref={settings?.googleMapsUrl ?? undefined}
+                    variant="box"
+                    className="absolute inset-0"
+                  >
+                    <iframe
+                      src={settings!.googleMapsEmbedUrl!}
+                      title="San Roque de Sampaloc Parish location on Google Maps"
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
+                  </ExternalMediaGate>
                 </div>
               ) : (
                 settings?.googleMapsUrl && (
@@ -435,7 +443,7 @@ export default async function ColumbariumPage() {
               )}
 
               {gallery.length === 2 && (
-                <div className="max-w-5xl mx-auto grid grid-cols-5 gap-4 md:gap-6">
+                <div className="max-w-none mx-auto grid grid-cols-5 gap-4 md:gap-6">
                   <div className="col-span-3 relative aspect-[4/3] border border-border overflow-hidden bg-white">
                     <Image
                       src={urlFor(gallery[0]).width(960).height(720).url()}
@@ -458,7 +466,7 @@ export default async function ColumbariumPage() {
               )}
 
               {gallery.length >= 3 && (
-                <div className="max-w-5xl mx-auto grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] sm:auto-rows-[170px] md:auto-rows-[200px] gap-4 md:gap-6">
+                <div className="max-w-none mx-auto grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] sm:auto-rows-[170px] md:auto-rows-[200px] gap-4 md:gap-6">
                   {gallery.slice(0, 6).map((photo, i) => (
                     <div
                       key={photo._key}
@@ -533,7 +541,7 @@ export default async function ColumbariumPage() {
         <Container>
           <div className="max-w-2xl mx-auto text-center">
             <div className="w-px h-8 bg-gold/40 mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-dark mb-4">
+            <h2 className="text-sm font-semibold text-gold-dark mb-4">
               Columbarium Inquiries
             </h2>
             <p className="text-lg md:text-xl font-serif text-charcoal leading-relaxed mb-2">
@@ -561,7 +569,7 @@ export default async function ColumbariumPage() {
             )}
             {columbarium?.contactNumbers && columbarium.contactNumbers.length > 0 && (
               <div className="mt-4">
-                <p className="text-[11px] uppercase tracking-wide text-charcoal-muted mb-2">
+                <p className="text-sm text-charcoal-muted mb-2">
                   Columbarium Contact Numbers
                 </p>
                 <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">

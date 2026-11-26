@@ -18,7 +18,7 @@ const inputClasses =
 function FieldError({ id, errors }: { id: string; errors?: string[] }) {
   if (!errors?.length) return null;
   return (
-    <p id={id} className="mt-1.5 text-xs text-red-600" role="alert">
+    <p id={id} className="mt-1.5 text-sm text-red-600" role="alert">
       {errors[0]}
     </p>
   );
@@ -129,7 +129,7 @@ export function PrayerRequestForm() {
               className={inputClasses}
             />
             {wantsContact && !state.fieldErrors?.email && (
-              <p id="prayer-email-hint" className="mt-1.5 text-xs text-burgundy">
+              <p id="prayer-email-hint" className="mt-1.5 text-sm text-burgundy">
                 Please provide your email above so we can reach you.
               </p>
             )}

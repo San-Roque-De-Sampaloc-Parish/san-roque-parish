@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useCallback, type RefObject } from "react";
+import { useEffect, useRef, useCallback, useState, type RefObject } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 
@@ -23,6 +23,9 @@ export function MobileNav({
   const panelRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const wasOpenRef = useRef(false);
+  // Stays mounted after close until the slide-out animation ends.
+  const [present, setPresent] = useState(open);
+  if (open && !present) setPresent(true);
 
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
@@ -78,12 +81,28 @@ export function MobileNav({
     }
   }, [open, triggerRef]);
 
-  if (!open) return null;
+  if (!present) return null;
+  const closing = !open;
 
   return createPortal(
-    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation">
-      <div className="fixed inset-0 bg-charcoal/50" onClick={onClose} aria-hidden="true" />
-      <div id="mobile-navigation-panel" ref={panelRef} className="fixed inset-y-0 right-0 w-full max-w-xs bg-ivory shadow-2xl flex flex-col">
+    <div className="fixed inset-0 z-50 lg:hidden" role="dialog" aria-modal="true" aria-label="Mobile navigation" inert={closing}>
+      <div
+        className={`fixed inset-0 bg-charcoal/50 ${closing ? "animate-[fadeOut_220ms_ease-in_both]" : "animate-[fadeIn_250ms_ease-out]"}`}
+        onClick={onClose}
+        aria-hidden="true"
+      />
+      <div
+        id="mobile-navigation-panel"
+        ref={panelRef}
+        onAnimationEnd={(e) => {
+          if (closing && e.target === e.currentTarget) setPresent(false);
+        }}
+        className={`fixed inset-y-0 right-0 w-full max-w-xs bg-ivory shadow-2xl flex flex-col ${
+          closing
+            ? "animate-[slideOutRight_240ms_cubic-bezier(0.55,0,1,0.45)_both]"
+            : "animate-[slideInRight_350ms_cubic-bezier(0.22,1,0.36,1)]"
+        }`}
+      >
         <div className="h-0.5 bg-gold" aria-hidden="true" />
         <div className="flex items-center justify-between px-5 h-16 border-b border-border">
           <span className="text-base font-semibold font-serif text-burgundy">Menu</span>

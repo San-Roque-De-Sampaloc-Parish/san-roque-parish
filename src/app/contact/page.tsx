@@ -56,7 +56,7 @@ export default async function ContactPage({
             subtitle="Visit us or contact us through any of the channels below."
           />
 
-          <div className="max-w-5xl mx-auto">
+          <div className="max-w-none mx-auto">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-border overflow-hidden bg-white">
               {/* Contact info column */}
               <div className="p-8 md:p-10 space-y-8">
@@ -64,7 +64,7 @@ export default async function ContactPage({
                   <div className="space-y-5">
                     {settings.address && (
                       <div>
-                        <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-2">
+                        <h3 className="text-sm font-semibold text-charcoal-muted mb-2">
                           Address
                         </h3>
                         <p className="text-charcoal leading-relaxed">
@@ -75,7 +75,7 @@ export default async function ContactPage({
 
                     {settings.phone && (
                       <div>
-                        <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-2">
+                        <h3 className="text-sm font-semibold text-charcoal-muted mb-2">
                           Phone
                         </h3>
                         <a
@@ -89,7 +89,7 @@ export default async function ContactPage({
 
                     {settings.email && (
                       <div>
-                        <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-2">
+                        <h3 className="text-sm font-semibold text-charcoal-muted mb-2">
                           Email
                         </h3>
                         <a
@@ -121,7 +121,7 @@ export default async function ContactPage({
 
               {/* Map / directions column */}
               {settings?.googleMapsEmbedUrl && isGoogleMapsEmbedUrl(settings.googleMapsEmbedUrl) ? (
-                <div className="border-t md:border-t-0 md:border-l border-border md:h-full">
+                <div className="relative min-h-[320px] border-t md:border-t-0 md:border-l border-border md:h-full">
                   <ExternalMediaGate
                     title="Google Map"
                     description="Loading this map connects your browser to Google."
@@ -129,21 +129,16 @@ export default async function ContactPage({
                     secondaryLabel={settings.googleMapsUrl ? "Get Directions" : undefined}
                     secondaryHref={settings.googleMapsUrl ?? undefined}
                     variant="box"
-                    className="md:h-full"
+                    className="absolute inset-0"
                   >
-                    <div className="min-h-[280px] md:min-h-0 h-full">
-                      <iframe
-                        src={settings.googleMapsEmbedUrl}
-                        title="San Roque de Sampaloc Parish location on Google Maps"
-                        width="100%"
-                        height="100%"
-                        style={{ border: 0, minHeight: 280 }}
-                        allowFullScreen
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                        className="w-full h-full"
-                      />
-                    </div>
+                    <iframe
+                      src={settings.googleMapsEmbedUrl}
+                      title="San Roque de Sampaloc Parish location on Google Maps"
+                      allowFullScreen
+                      loading="lazy"
+                      referrerPolicy="no-referrer-when-downgrade"
+                      className="absolute inset-0 h-full w-full border-0"
+                    />
                   </ExternalMediaGate>
                 </div>
               ) : (
@@ -178,7 +173,7 @@ export default async function ContactPage({
                       Get Directions
                     </a>
                   ) : (
-                    <p className="text-xs text-charcoal-muted uppercase tracking-wider">
+                    <p className="text-sm text-charcoal-muted ">
                       Directions coming soon
                     </p>
                   )}
@@ -218,10 +213,10 @@ export default async function ContactPage({
                   >
                     <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
                   </svg>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-1">
+                  <p className="text-sm font-semibold text-gold-dark mb-1">
                     Facebook
                   </p>
-                  <p className="text-xs text-charcoal-muted group-hover:text-charcoal-light transition-colors">
+                  <p className="text-sm text-charcoal-muted group-hover:text-charcoal-light transition-colors">
                     Parish updates & announcements
                   </p>
                   <span className="sr-only">(opens in a new tab)</span>
@@ -243,10 +238,10 @@ export default async function ContactPage({
                   >
                     <path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z" />
                   </svg>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-1">
+                  <p className="text-sm font-semibold text-gold-dark mb-1">
                     YouTube
                   </p>
-                  <p className="text-xs text-charcoal-muted group-hover:text-charcoal-light transition-colors">
+                  <p className="text-sm text-charcoal-muted group-hover:text-charcoal-light transition-colors">
                     Live Mass & homilies
                   </p>
                   <span className="sr-only">(opens in a new tab)</span>
@@ -268,10 +263,10 @@ export default async function ContactPage({
                   >
                     <path d="M12 2C6.36 2 2 6.13 2 11.7c0 2.91 1.2 5.42 3.15 7.2.16.15.26.36.27.58l.05 1.82c.02.63.66 1.04 1.24.79l2.03-.82c.17-.07.36-.09.55-.05.94.26 1.94.4 2.97.4C17.64 21.62 22 17.27 22 11.7 22 6.13 17.64 2 12 2zm5.85 7.58l-2.84 4.51c-.45.72-1.42.9-2.08.39l-2.26-1.69a.6.6 0 00-.72 0l-3.05 2.31c-.41.31-.94-.18-.67-.62l2.84-4.51c.45-.72 1.42-.9 2.08-.39l2.26 1.69a.6.6 0 00.72 0l3.05-2.31c.41-.31.94.18.67.62z" />
                   </svg>
-                  <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-1">
+                  <p className="text-sm font-semibold text-gold-dark mb-1">
                     Messenger
                   </p>
-                  <p className="text-xs text-charcoal-muted group-hover:text-charcoal-light transition-colors">
+                  <p className="text-sm text-charcoal-muted group-hover:text-charcoal-light transition-colors">
                     Send us a message
                   </p>
                   <span className="sr-only">(opens in a new tab)</span>
@@ -298,7 +293,7 @@ export default async function ContactPage({
 
           {/* Privacy guidance */}
           <div className="max-w-2xl mx-auto mt-8 pt-6 border-t border-border-light">
-            <p className="text-xs text-charcoal-muted leading-relaxed">
+            <p className="text-sm text-charcoal-muted leading-relaxed">
               We use the details you provide here only to respond to your
               message. See our{" "}
               <Link href="/privacy" className="underline hover:text-charcoal-light">

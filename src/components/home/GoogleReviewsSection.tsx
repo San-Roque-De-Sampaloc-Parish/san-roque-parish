@@ -1,6 +1,5 @@
 import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { PlaceDetails, GoogleReview } from "@/lib/google-places";
 
@@ -116,13 +115,10 @@ export function GoogleReviewsSection({ place }: { place: PlaceDetails | null }) 
   return (
     <Section bg="warm">
       <Container>
-        <SectionHeading
-          eyebrow="Community Voices"
-          title="What Parishioners Say"
-        />
+        <h2 className="heading-display mb-10 md:mb-14">What Parishioners Say</h2>
 
-        <div className="max-w-5xl mx-auto">
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
+        <div className="max-w-none mx-auto">
+          <div className="flex flex-col sm:flex-row items-start gap-4 mb-10">
             <div className="flex items-center gap-3">
               <span className="text-4xl font-semibold text-charcoal">{place.rating}</span>
               <div>

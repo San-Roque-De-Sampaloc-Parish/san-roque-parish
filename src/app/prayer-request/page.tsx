@@ -30,7 +30,7 @@ export default function PrayerRequestPage() {
 
           {/* Privacy guidance */}
           <div className="max-w-2xl mx-auto mt-8 pt-6 border-t border-border-light">
-            <p className="text-xs text-charcoal-muted leading-relaxed">
+            <p className="text-sm text-charcoal-muted leading-relaxed">
               Your intention is read only by parish staff who help carry these
               requests in prayer. Please share only what feels comfortable —
               there&rsquo;s no need to include sensitive personal details
@@ -53,7 +53,7 @@ export default function PrayerRequestPage() {
               className="w-px h-8 bg-gold/40 mx-auto mb-6"
               aria-hidden="true"
             />
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-dark mb-4">
+            <h2 className="text-sm font-semibold text-gold-dark mb-4">
               Parish Office
             </h2>
             <p className="text-lg md:text-xl font-serif text-charcoal leading-relaxed">

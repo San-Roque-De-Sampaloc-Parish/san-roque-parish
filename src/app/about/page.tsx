@@ -133,7 +133,7 @@ export default async function AboutPage() {
                       )}
 
                       <div className="p-8 md:p-10 flex-1">
-                        <p className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-2">
+                        <p className="text-sm font-semibold text-gold-dark mb-2">
                           {member.position}
                         </p>
                         <h3 className="text-xl md:text-2xl font-semibold text-charcoal mb-4">
@@ -162,7 +162,7 @@ export default async function AboutPage() {
         <Container>
           <div className="max-w-2xl mx-auto text-center">
             <div className="w-px h-8 bg-gold/40 mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-dark mb-4">
+            <h2 className="text-sm font-semibold text-gold-dark mb-4">
               Join Our Community
             </h2>
             <p className="text-lg md:text-xl font-serif text-charcoal leading-relaxed">
@@ -193,19 +193,19 @@ export default async function AboutPage() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {(settings.address || settings.phone || settings.email) && (
                   <div className="bg-white border border-border p-8">
-                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-5">
+                    <h3 className="text-sm font-semibold text-gold-dark mb-5">
                       Contact Details
                     </h3>
                     <div className="space-y-3">
                       {settings.address && (
                         <div>
-                          <p className="text-xs text-charcoal-muted uppercase tracking-wider mb-1">Address</p>
+                          <p className="text-sm text-charcoal-muted  mb-1">Address</p>
                           <p className="text-sm text-charcoal">{settings.address}</p>
                         </div>
                       )}
                       {settings.phone && (
                         <div>
-                          <p className="text-xs text-charcoal-muted uppercase tracking-wider mb-1">Phone</p>
+                          <p className="text-sm text-charcoal-muted  mb-1">Phone</p>
                           <a href={`tel:${settings.phone}`} className="text-sm text-burgundy hover:text-burgundy-light transition-colors">
                             {settings.phone}
                           </a>
@@ -213,7 +213,7 @@ export default async function AboutPage() {
                       )}
                       {settings.email && (
                         <div>
-                          <p className="text-xs text-charcoal-muted uppercase tracking-wider mb-1">Email</p>
+                          <p className="text-sm text-charcoal-muted  mb-1">Email</p>
                           <a href={`mailto:${settings.email}`} className="text-sm text-burgundy hover:text-burgundy-light transition-colors">
                             {settings.email}
                           </a>

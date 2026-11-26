@@ -43,7 +43,7 @@ export default async function HomiliesPage() {
               cta={{ href: "/", label: "Return Home" }}
             />
           ) : (
-            <ScrollReveal className="max-w-5xl mx-auto">
+            <ScrollReveal className="max-w-none mx-auto">
               {featured && (
                 <article className={`bg-white border border-border overflow-hidden ${rest.length > 0 ? "mb-12" : ""}`}>
                   <div className="md:flex">
@@ -51,13 +51,13 @@ export default async function HomiliesPage() {
                     <div className="p-8 md:p-10 flex-1">
                       <div className="flex flex-wrap items-center gap-3 mb-4">
                         {featured.liturgicalOccasion && (
-                          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-burgundy bg-gold/15 px-3 py-1">
+                          <span className="text-sm font-semibold text-burgundy bg-gold/15 px-3 py-1">
                             {featured.liturgicalOccasion}
                           </span>
                         )}
                         <time
                           dateTime={featured.date}
-                          className="text-[11px] text-charcoal-muted tracking-wide"
+                          className="text-sm text-charcoal-muted"
                         >
                           {parseDateString(featured.date).toLocaleDateString("en-PH", {
                             weekday: "long",
@@ -67,7 +67,7 @@ export default async function HomiliesPage() {
                           })}
                         </time>
                         {featured.videoUrl && (
-                          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-charcoal-muted">
+                          <span className="inline-flex items-center gap-1 text-sm font-medium text-charcoal-muted">
                             <svg className="w-3.5 h-3.5 text-burgundy" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                               <path d="M8 5v14l11-7z" />
                             </svg>

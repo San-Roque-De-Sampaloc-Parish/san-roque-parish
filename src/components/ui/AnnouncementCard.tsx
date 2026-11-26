@@ -19,13 +19,13 @@ export function AnnouncementCard({
   return (
     <article className="bg-white border border-border p-6 card-premium group">
       <div className="flex items-center gap-3 mb-3">
-        <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-burgundy">
+        <span className="text-sm font-semibold text-burgundy">
           {categoryLabels[announcement.category] ?? announcement.category}
         </span>
         <span className="text-charcoal-muted text-[11px]" aria-hidden="true">&middot;</span>
         <time
           dateTime={announcement.publishedAt}
-          className="text-[11px] text-charcoal-muted tracking-wide"
+          className="text-sm text-charcoal-muted"
         >
           {parseDateString(announcement.publishedAt).toLocaleDateString("en-PH", {
             month: "long",

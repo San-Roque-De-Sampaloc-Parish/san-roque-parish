@@ -34,6 +34,7 @@ export function ChurchStructuredData({
     "@type": "Church",
     name: settings.parishName,
     url: SITE_URL,
+    logo: `${SITE_URL}/logo.png`,
   };
 
   if (settings.shortDescription) jsonLd.description = settings.shortDescription;

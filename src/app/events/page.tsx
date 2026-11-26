@@ -43,11 +43,11 @@ export default async function EventsPage() {
               cta={{ href: "/", label: "Return Home" }}
             />
           ) : (
-            <div className="max-w-5xl mx-auto">
+            <div className="max-w-none mx-auto">
               {/* Upcoming Events */}
               {upcoming.length > 0 && (
                 <ScrollReveal className={past.length > 0 ? "mb-10" : ""}>
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-6">
+                  <h2 className="text-sm font-semibold text-gold-dark mb-6">
                     Upcoming Events
                   </h2>
                   <div
@@ -67,7 +67,7 @@ export default async function EventsPage() {
               {/* Past Events */}
               {past.length > 0 && (
                 <ScrollReveal delay={80} className={upcoming.length > 0 ? "mt-10" : ""}>
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-6">
+                  <h2 className="text-sm font-semibold text-charcoal-muted mb-6">
                     Past Events
                   </h2>
                   <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

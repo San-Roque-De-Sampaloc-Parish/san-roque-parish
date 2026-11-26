@@ -114,12 +114,12 @@ export default async function EventDetailPage({ params }: Props) {
               {/* Sidebar — editorial metadata rail */}
               <aside className="lg:col-span-1">
                 <div className="bg-ivory-warm border border-border p-6">
-                  <h2 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-4">
+                  <h2 className="text-sm font-semibold text-gold-dark mb-4">
                     Event Details
                   </h2>
 
                   <div className="border-b border-border-light pt-0 pb-3">
-                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-1.5">
+                    <h3 className="text-sm font-semibold text-charcoal-muted mb-1.5">
                       Date
                     </h3>
                     <p className="text-sm text-charcoal font-medium">
@@ -129,7 +129,7 @@ export default async function EventDetailPage({ params }: Props) {
 
                   {(event.startTime || event.endTime) && (
                     <div className="border-b border-border-light py-3">
-                      <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-1.5">
+                      <h3 className="text-sm font-semibold text-charcoal-muted mb-1.5">
                         Time
                       </h3>
                       <p className="text-sm text-charcoal">
@@ -141,7 +141,7 @@ export default async function EventDetailPage({ params }: Props) {
 
                   {event.location && (
                     <div className="border-b border-border-light py-3">
-                      <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-1.5">
+                      <h3 className="text-sm font-semibold text-charcoal-muted mb-1.5">
                         Location
                       </h3>
                       <p className="text-sm text-charcoal">{event.location}</p>
@@ -149,7 +149,7 @@ export default async function EventDetailPage({ params }: Props) {
                   )}
 
                   <div className="py-3">
-                    <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-1.5">
+                    <h3 className="text-sm font-semibold text-charcoal-muted mb-1.5">
                       Status
                     </h3>
                     <span

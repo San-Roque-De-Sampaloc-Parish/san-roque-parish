@@ -43,7 +43,7 @@ export default async function NewsPage() {
               cta={{ href: "/", label: "Return Home" }}
             />
           ) : (
-            <ScrollReveal className="max-w-5xl mx-auto">
+            <ScrollReveal className="max-w-none mx-auto">
               {/* Featured / Latest */}
               {featured && (
                 <article
@@ -54,12 +54,12 @@ export default async function NewsPage() {
                   <div className="md:w-2 bg-burgundy flex-shrink-0" aria-hidden="true" />
                   <div className="p-8 md:p-12 flex-1">
                     <div className="flex items-center gap-3 mb-4">
-                      <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white bg-burgundy px-3 py-1">
+                      <span className="text-sm font-semibold text-white bg-burgundy px-3 py-1">
                         {categoryLabels[featured.category] ?? featured.category}
                       </span>
                       <time
                         dateTime={featured.publishedAt}
-                        className="text-[11px] text-charcoal-muted tracking-wide"
+                        className="text-sm text-charcoal-muted"
                       >
                         {parseDateString(featured.publishedAt).toLocaleDateString("en-PH", {
                           month: "long",
@@ -83,7 +83,7 @@ export default async function NewsPage() {
                     )}
                     <Link
                       href={`/news/${featured.slug}`}
-                      className="inline-block text-xs font-semibold uppercase tracking-wider text-burgundy hover:text-burgundy-light transition-colors"
+                      className="inline-block text-sm font-semibold text-burgundy hover:text-burgundy-light transition-colors"
                     >
                       Read More &rarr;
                     </Link>

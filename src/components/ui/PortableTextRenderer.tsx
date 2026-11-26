@@ -25,7 +25,7 @@ const components: PortableTextComponents = {
             className="w-full h-auto"
           />
           {caption && (
-            <figcaption className="px-4 py-3 text-xs text-charcoal-muted italic bg-ivory-warm">
+            <figcaption className="px-4 py-3 text-sm text-charcoal-muted italic bg-ivory-warm">
               {caption}
             </figcaption>
           )}

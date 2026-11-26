@@ -1,5 +1,6 @@
-import { Section } from "@/components/ui/Section";
+import Link from "next/link";
 import { Container } from "@/components/ui/Container";
+import { Reveal } from "@/components/motion/Reveal";
 import { PortableTextRenderer } from "@/components/ui/PortableTextRenderer";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { BlockContent } from "../../../sanity.types";
@@ -12,42 +13,46 @@ export function SupportParishSection({
   } | null;
 }) {
   return (
-    <Section bg="warm">
+    <section className="bg-ivory-warm py-16 md:py-24">
       <Container>
-        <div className="max-w-4xl mx-auto">
-          <div className="grid grid-cols-1 md:grid-cols-5 gap-8 md:gap-12 items-start">
-            <div className="md:col-span-2">
-              <div className="w-px h-8 bg-gold mb-6" aria-hidden="true" />
-              <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-gold-dark mb-3">
-                Stewardship
-              </p>
-              <h2 className="text-2xl md:text-3xl font-semibold text-charcoal mb-4 leading-snug">
-                Support Our Parish
-              </h2>
-              <p className="text-charcoal-light leading-relaxed mb-6">
-                Your generosity sustains our community of faith, enabling us to serve and worship together.
-              </p>
-              <ButtonLink href="/give" variant="primary">
+        <Reveal>
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
+          <div data-motion="text" className="lg:col-span-5">
+            <h2 className="heading-display">Support Our Parish</h2>
+            <p className="lede mt-5">
+              Your generosity sustains our community of faith, enabling us to serve and worship together.
+            </p>
+            <div className="mt-8">
+              <ButtonLink href="/give" variant="primary" className="w-full sm:w-auto">
                 Support the Parish
               </ButtonLink>
             </div>
+          </div>
 
-            <div className="md:col-span-3">
-              {settings?.givingInfo ? (
-                <div className="bg-white p-6 md:p-8 border border-border">
+          {/* Giving details come only from the CMS (verified by the parish office). */}
+          <div data-motion="item" className="lg:col-span-6 lg:col-start-7">
+            <div className="border-t-2 border-gold bg-ivory p-7 md:p-10">
+              <h3 className="font-serif text-2xl font-medium text-charcoal">How to give</h3>
+              <div className="mt-4 text-lg [&_p:last-child]:mb-0">
+                {settings?.givingInfo ? (
                   <PortableTextRenderer value={settings.givingInfo} />
-                </div>
-              ) : (
-                <div className="bg-white p-6 md:p-8 border border-border">
-                  <p className="text-charcoal-light leading-relaxed">
+                ) : (
+                  <p className="leading-relaxed text-charcoal-light">
                     For information about how to support the parish through tithes, offerings, or other contributions, please visit the parish office or contact us directly.
                   </p>
-                </div>
-              )}
+                )}
+              </div>
+              <p className="mt-6 border-t border-border pt-5 text-base text-charcoal-light">
+                Questions about giving?{" "}
+                <Link href="/contact" className="font-semibold text-burgundy underline underline-offset-4 hover:text-burgundy-light">
+                  Contact the parish office
+                </Link>
+              </p>
             </div>
           </div>
         </div>
+        </Reveal>
       </Container>
-    </Section>
+    </section>
   );
 }

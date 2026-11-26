@@ -158,7 +158,7 @@ function PreferencesPanel({
               protection.
             </p>
           </div>
-          <span className="shrink-0 mt-0.5 text-[11px] font-semibold uppercase tracking-wider text-charcoal-muted border border-border px-2.5 py-1">
+          <span className="shrink-0 mt-0.5 text-sm font-semibold text-charcoal-muted border border-border px-2.5 py-1">
             Always On
           </span>
         </div>

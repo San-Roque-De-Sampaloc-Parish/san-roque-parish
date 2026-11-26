@@ -17,13 +17,13 @@ export function HomilyCard({ homily }: { homily: Homily }) {
     <article className="bg-white border border-border p-6 card-premium group">
       <div className="flex items-center gap-3 mb-3">
         {homily.liturgicalOccasion && (
-          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-burgundy bg-gold/15 px-2 py-1">
+          <span className="text-sm font-semibold text-burgundy bg-gold/15 px-2 py-1">
             {homily.liturgicalOccasion}
           </span>
         )}
         <time
           dateTime={homily.date}
-          className="text-[11px] text-charcoal-muted tracking-wide"
+          className="text-sm text-charcoal-muted"
         >
           {parseDateString(homily.date).toLocaleDateString("en-PH", {
             month: "long",
@@ -32,7 +32,7 @@ export function HomilyCard({ homily }: { homily: Homily }) {
           })}
         </time>
         {homily.videoUrl && (
-          <span className="inline-flex items-center gap-1 text-[11px] font-medium text-charcoal-muted">
+          <span className="inline-flex items-center gap-1 text-sm font-medium text-charcoal-muted">
             <svg className="w-3.5 h-3.5 text-burgundy" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
               <path d="M8 5v14l11-7z" />
             </svg>

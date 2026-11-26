@@ -108,7 +108,7 @@ export default async function MinistriesPage() {
                           <div className="space-y-2">
                             {ministry.coordinator && (
                               <div className="flex items-baseline gap-2">
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                                <span className="text-sm font-semibold text-gold-dark">
                                   Coordinator
                                 </span>
                                 <span className="text-sm text-charcoal">
@@ -118,7 +118,7 @@ export default async function MinistriesPage() {
                             )}
                             {ministry.contactInfo && (
                               <div className="flex items-baseline gap-2">
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                                <span className="text-sm font-semibold text-gold-dark">
                                   Contact
                                 </span>
                                 <span className="text-sm text-charcoal-light">
@@ -128,7 +128,7 @@ export default async function MinistriesPage() {
                             )}
                             {ministry.meetingSchedule && (
                               <div className="flex items-baseline gap-2">
-                                <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark">
+                                <span className="text-sm font-semibold text-gold-dark">
                                   Schedule
                                 </span>
                                 <span className="text-sm text-charcoal-light">

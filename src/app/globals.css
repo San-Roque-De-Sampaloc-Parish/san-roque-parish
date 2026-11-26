@@ -20,6 +20,13 @@
   --color-border-light: #EAE4D9;
 
   --color-parchment: #F5EFE0;
+
+  /* Motion tokens (GSAP mirror: src/lib/motion.ts) */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 200ms;
+  --duration-standard: 400ms;
+  --duration-editorial: 800ms;
+  --duration-cinematic: 1200ms;
 }
 
 @theme inline {
@@ -37,7 +44,7 @@
   --color-border: var(--color-border);
   --color-border-light: var(--color-border-light);
   --color-parchment: var(--color-parchment);
-  --font-serif: var(--font-playfair-display);
+  --font-serif: var(--font-eb-garamond);
   --font-sans: var(--font-inter);
 }
 
@@ -45,23 +52,111 @@ body {
   background-color: var(--color-ivory);
   color: var(--color-charcoal);
   font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  /* 17px base for an older congregation; Tailwind text-* sizes still override. */
+  font-size: 1.0625rem;
+  line-height: 1.65;
 }
 
-h1, h2, h3, h4, h5, h6 {
+/* Base layer, so a font-sans utility on a heading still wins. */
+@layer base {
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-serif), ui-serif, Georgia, serif;
+  }
+
+  /* Keep short headings composed without changing their reading order. */
+  h1, h2, h3 {
+    text-wrap: balance;
+  }
+}
+
+@layer components {
+/* ── Editorial display type (EB Garamond has a small x-height, so it runs large) ── */
+
+.heading-display {
   font-family: var(--font-serif), ui-serif, Georgia, serif;
+  font-weight: 500;
+  font-size: clamp(2.375rem, 1.6rem + 3vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -0.012em;
+  color: var(--color-charcoal);
 }
 
-/* Keep short headings composed without changing their reading order. */
-h1, h2, h3 {
-  text-wrap: balance;
+.lede {
+  font-size: 1.125rem;
+  line-height: 1.7;
+  color: var(--color-charcoal-light);
+  max-width: 36rem;
 }
+
+@media (width >= 768px) {
+  .lede { font-size: 1.1875rem; }
+}
+
+/* Quiet text link: underline draws in on hover/focus. */
+.link-quiet {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  font-weight: 600;
+  color: var(--color-burgundy);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--color-burgundy) 30%, transparent);
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+  transition:
+    text-decoration-color var(--duration-standard) var(--ease-out),
+    text-underline-offset var(--duration-standard) var(--ease-out),
+    color var(--duration-fast) ease;
+}
+
+/* The underline darkens and settles toward the text. */
+.link-quiet:hover,
+.link-quiet:focus-visible {
+  color: var(--color-burgundy-light);
+  text-decoration-color: currentColor;
+  text-underline-offset: 0.18em;
+}
+
+.link-quiet:focus-visible {
+  outline: 2px solid var(--color-burgundy);
+  outline-offset: 4px;
+}
+
+/* On dark grounds. */
+.link-quiet-light {
+  color: var(--color-gold-light);
+  text-decoration-color: color-mix(in srgb, var(--color-gold-light) 40%, transparent);
+}
+
+.link-quiet-light:hover,
+.link-quiet-light:focus-visible {
+  color: var(--color-ivory);
+}
+
+.link-quiet-light:focus-visible {
+  outline-color: var(--color-gold-light);
+}
+}
+
+/* ── FAQ accordion: animated open where the browser supports it ── */
+
+.faq-item::details-content {
+  block-size: 0;
+  overflow: hidden;
+  transition: block-size 0.35s cubic-bezier(0.22, 1, 0.36, 1), content-visibility 0.35s allow-discrete;
+}
+
+.faq-item[open]::details-content {
+  block-size: auto;
+}
+
+@supports (interpolate-size: allow-keywords) {
+  :root { interpolate-size: allow-keywords; }
+}
+
 
 /* ── Premium animation keyframes ── */
-
-@keyframes fadeInUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
 
 @keyframes fadeIn {
   from { opacity: 0; }
@@ -71,16 +166,6 @@ h1, h2, h3 {
 @keyframes shimmer {
   0%   { background-position: -200% center; }
   100% { background-position: 200% center; }
-}
-
-@keyframes gentleFloat {
-  0%, 100% { transform: translateY(0); }
-  50%      { transform: translateY(-8px); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { opacity: 0.4; }
-  50%      { opacity: 0.8; }
 }
 
 @keyframes expandWidth {
@@ -97,11 +182,144 @@ h1, h2, h3 {
 
 .reveal-hidden {
   opacity: 0;
-  transform: translateY(24px);
+  transform: translateY(12px);
 }
 
 .reveal-visible {
-  animation: fadeInUp 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: revealSoft 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes revealSoft {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Homepage hero: CSS, so it runs from first paint with no JS or hydration flash ── */
+
+/* Text rises in sequence; delays come from [animation-delay:…] on each element. */
+.hero-rise {
+  animation: heroEntrance var(--duration-editorial) var(--ease-out) both;
+}
+
+/* The photograph is visible from the first frame and only eases out of a slight scale. */
+.hero-media {
+  animation: heroSettle 2.4s var(--ease-out) both;
+}
+
+/* Gold hairline above the quick facts draws in last. */
+.hero-rule::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 1px;
+  background: color-mix(in srgb, var(--color-gold-light) 45%, transparent);
+  transform-origin: left center;
+  animation: drawRule var(--duration-cinematic) var(--ease-out) 700ms both;
+}
+
+@keyframes heroSettle {
+  from { transform: scale(1.06); }
+  to   { transform: scale(1); }
+}
+
+@keyframes drawRule {
+  from { transform: scaleX(0); }
+  to   { transform: scaleX(1); }
+}
+
+/* Mobile menu drawer: exits faster than it enters, accelerating away. */
+@keyframes slideInRight {
+  from { transform: translateX(100%); }
+  to   { transform: translateX(0); }
+}
+
+@keyframes slideOutRight {
+  to { transform: translateX(100%); }
+}
+
+@keyframes fadeOut {
+  to { opacity: 0; }
+}
+
+/* ── Site header: transparent over a page's dark hero, solid once scrolled ──
+   Colours are registered custom properties so a scroll-linked animation can
+   interpolate them. Never put a color transition on anything that reads
+   --hdr-*: Chrome leaves such transitions stuck on stale colours. Default values are the solid header, which is what pages
+   without a [data-hero] and browsers without scroll timelines get. */
+
+@property --hdr-bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --hdr-border { syntax: '<color>'; inherits: true; initial-value: transparent; }
+@property --hdr-brand { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --hdr-muted { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --hdr-link { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --hdr-accent { syntax: '<color>'; inherits: true; initial-value: black; }
+@property --hdr-blur { syntax: '<length>'; inherits: true; initial-value: 0px; }
+@property --hdr-scrim { syntax: '<number>'; inherits: true; initial-value: 0; }
+
+:root {
+  --header-h: 67px; /* 2px gold rule + 64px bar + 1px border */
+}
+
+@media (width >= 768px) {
+  :root { --header-h: 75px; } /* 2px + 72px + 1px */
+}
+
+.site-header {
+  --hdr-bg: rgb(255 255 255 / 0.95);
+  --hdr-border: var(--color-border);
+  --hdr-brand: var(--color-burgundy);
+  --hdr-muted: var(--color-charcoal-muted);
+  --hdr-link: var(--color-charcoal-light);
+  --hdr-accent: var(--color-burgundy);
+  --hdr-blur: 4px;
+  --hdr-scrim: 0;
+}
+
+/* Soft top shade so white nav text holds its contrast over bright footage. */
+.site-header-bar::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -1.5rem;
+  z-index: -1;
+  pointer-events: none;
+  opacity: var(--hdr-scrim);
+  background: linear-gradient(180deg, rgb(17 12 13 / 0.6), transparent);
+}
+
+/* The hero slides up under the header; heroes reserve --header-h of top padding. */
+body:has([data-hero]) .site-header {
+  margin-bottom: calc(-1 * var(--header-h));
+}
+
+@supports (animation-timeline: scroll()) {
+  body:has([data-hero]) .site-header {
+    animation: headerSolidify linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0 100px;
+  }
+}
+
+/* Background fades across the whole range; text holds white, then flips
+   quickly mid-way so it never sits grey-on-grey. */
+@keyframes headerSolidify {
+  0% {
+    --hdr-bg: transparent;
+    --hdr-border: transparent;
+    --hdr-blur: 0px;
+    --hdr-scrim: 1;
+  }
+  0%, 40% {
+    --hdr-brand: #fff;
+    --hdr-muted: rgb(255 255 255 / 0.8);
+    --hdr-link: rgb(255 255 255 / 0.92);
+    --hdr-accent: var(--color-gold-light);
+  }
+  60%, 100% {
+    --hdr-brand: var(--color-burgundy);
+    --hdr-muted: var(--color-charcoal-muted);
+    --hdr-link: var(--color-charcoal-light);
+    --hdr-accent: var(--color-burgundy);
+  }
 }
 
 /* ── Premium surface effects ── */
@@ -221,7 +439,7 @@ h1, h2, h3 {
   width: 100%;
   margin-inline: auto;
   padding-inline: 1rem;
-  max-width: 80rem;
+  max-width: 90rem;
   @media (width >= 640px) {
     padding-inline: 1.5rem;
   }

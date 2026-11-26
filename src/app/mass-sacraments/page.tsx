@@ -54,12 +54,12 @@ export default async function MassSacramentsPage() {
           {hasSchedules ? (
             <div
               className={`grid grid-cols-1 sm:grid-cols-2 gap-6 mx-auto ${
-                scheduleCardCount >= 4 ? "max-w-7xl xl:grid-cols-4" : "max-w-5xl lg:grid-cols-3"
+                scheduleCardCount >= 4 ? "max-w-none xl:grid-cols-4" : "max-w-none lg:grid-cols-3"
               }`}
             >
               {hasSunday && (
                 <div className="bg-burgundy-dark text-white p-8 card-premium">
-                  <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-light mb-5">
+                  <h3 className="text-sm font-semibold text-gold-light mb-5">
                     Sunday Mass
                   </h3>
                   <ul className="space-y-3">
@@ -82,7 +82,7 @@ export default async function MassSacramentsPage() {
                             {entry.time}
                           </span>
                           {entry.note && (
-                            <span className="block text-white/50 text-xs italic mt-1">
+                            <span className="block text-white/75 text-sm italic mt-1">
                               {entry.note}
                             </span>
                           )}
@@ -170,7 +170,7 @@ export default async function MassSacramentsPage() {
 
                     {sac.requirements && (
                       <div>
-                        <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-4">
+                        <h3 className="text-sm font-semibold text-gold-dark mb-4">
                           Requirements
                         </h3>
                         <div className="bg-parchment border border-border-light border-l-2 border-l-gold/50 p-6 md:p-7">
@@ -187,7 +187,7 @@ export default async function MassSacramentsPage() {
 
                     {sac.contactGuidance && (
                       <div>
-                        <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-3">
+                        <h3 className="text-sm font-semibold text-gold-dark mb-3">
                           Contact & Guidance
                         </h3>
                         <p className="text-charcoal-light text-sm leading-relaxed">
@@ -198,7 +198,7 @@ export default async function MassSacramentsPage() {
 
                     {sac.documents && sac.documents.length > 0 && (
                       <div>
-                        <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-dark mb-3">
+                        <h3 className="text-sm font-semibold text-gold-dark mb-3">
                           Downloadable Documents
                         </h3>
                         <ul className="space-y-2">
@@ -244,7 +244,7 @@ export default async function MassSacramentsPage() {
         <Section bg="white" spacing="compact">
           <Container>
             <div className="max-w-2xl mx-auto text-center">
-              <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-shimmer mb-3">
+              <p className="text-sm font-semibold text-gold-shimmer mb-3">
                 Columbarium
               </p>
               <h2 className="text-2xl md:text-3xl font-semibold text-charcoal leading-tight">

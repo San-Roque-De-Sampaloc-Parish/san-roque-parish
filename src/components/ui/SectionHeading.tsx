@@ -17,7 +17,7 @@ export function SectionHeading({
     <div className={`mb-8 md:mb-10 ${centered ? "text-center" : ""}`}>
       {eyebrow && (
         <p
-          className={`text-xs font-semibold uppercase tracking-[0.2em] mb-3 ${
+          className={`mb-3 font-serif text-lg italic md:text-xl ${
             light ? "text-gold-light" : "text-gold-dark"
           }`}
         >
@@ -25,10 +25,10 @@ export function SectionHeading({
         </p>
       )}
       <h2
-        className={`font-semibold tracking-tight leading-tight ${
+        className={`font-medium leading-[1.08] tracking-[-0.01em] ${
           size === "large"
-            ? "text-3xl md:text-4xl lg:text-5xl"
-            : "text-2xl md:text-3xl lg:text-4xl"
+            ? "text-[clamp(2.25rem,1.6rem+2.6vw,3.5rem)]"
+            : "text-[clamp(2rem,1.5rem+2vw,3rem)]"
         } ${light ? "text-white" : "text-charcoal"}`}
       >
         {title}
@@ -36,14 +36,14 @@ export function SectionHeading({
       {subtitle && (
         <p
           className={`mt-3 ${
-            size === "large" ? "text-base md:text-lg" : "text-base"
+            size === "large" ? "text-lg md:text-xl" : "text-lg"
           } ${light ? "text-white/70" : "text-charcoal-light"}`}
         >
           {subtitle}
         </p>
       )}
       <div
-        className={`mt-4 h-px w-12 accent-line-animated ${
+        className={`mt-5 h-px w-16 accent-line-animated ${
           centered ? "mx-auto" : ""
         }`}
         style={{

@@ -184,7 +184,7 @@ export default async function GivePage() {
               className="w-px h-8 bg-gold/40 mx-auto mb-6"
               aria-hidden="true"
             />
-            <h2 className="text-[11px] font-semibold uppercase tracking-[0.25em] text-gold-dark mb-4">
+            <h2 className="text-sm font-semibold text-gold-dark mb-4">
               Get in Touch
             </h2>
             <p className="text-lg md:text-xl font-serif text-charcoal leading-relaxed">

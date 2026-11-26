@@ -1,4 +1,3 @@
-import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { FacebookLiveEmbed } from "@/components/ui/FacebookLiveEmbed";
@@ -17,74 +16,71 @@ export function LiveMassSection({
 
   if (isLive) {
     return (
-      <Section bg="white">
+      <section className="bg-charcoal py-14 text-white md:py-20" aria-labelledby="live-mass-heading">
         <Container>
-          <div className="max-w-2xl mx-auto text-center mb-10">
-            <p className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-burgundy mb-3">
-              <span className="w-2 h-2 rounded-full bg-burgundy" aria-hidden="true" />
-              Live
-            </p>
-            <h2 className="text-2xl md:text-3xl font-semibold text-charcoal leading-tight">
-              {liveStream!.title || "Live Mass"}
-            </h2>
-            <div className="mt-5 h-px w-12 mx-auto bg-gold/60" aria-hidden="true" />
-            {liveStream!.description && (
-              <p className="mt-5 text-charcoal-light leading-relaxed">
-                {liveStream!.description}
+          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
+            <div className="lg:col-span-4">
+              <p className="mb-4 inline-flex items-center gap-2 text-base font-semibold text-gold-light">
+                <span className="h-2.5 w-2.5 rounded-full bg-[#E0484F]" aria-hidden="true" />
+                Live now
               </p>
-            )}
-          </div>
-
-          <div className="max-w-3xl mx-auto border border-border">
-            <ExternalMediaGate
-              title="Live Mass"
-              description="Loading the live video connects your browser to Facebook."
-              primaryLabel="Watch Here"
-              secondaryLabel="Watch on Facebook"
-              secondaryHref={liveStream!.facebookUrl!}
-              variant="video"
-            >
-              <FacebookLiveEmbed
-                url={liveStream!.facebookUrl}
-                title={liveStream!.title || "Live Mass from San Roque de Sampaloc Parish"}
-              />
-            </ExternalMediaGate>
-          </div>
-
-          <div className="mt-8 text-center">
-            <ButtonLink href={liveStream!.facebookUrl!} variant="outline">
-              Watch on Facebook
-            </ButtonLink>
+              <h2 id="live-mass-heading" className="font-serif text-4xl font-medium leading-tight md:text-5xl">
+                {liveStream!.title || "Live Mass"}
+              </h2>
+              {liveStream!.description && (
+                <p className="mt-5 text-lg leading-relaxed text-white/85">{liveStream!.description}</p>
+              )}
+              <div className="mt-8">
+                <ButtonLink href={liveStream!.facebookUrl!} variant="outline-light">
+                  Watch on Facebook
+                </ButtonLink>
+              </div>
+            </div>
+            <div className="border border-white/15 lg:col-span-8">
+              <ExternalMediaGate
+                title="Live Mass"
+                description="Loading the live video connects your browser to Facebook."
+                primaryLabel="Watch Here"
+                secondaryLabel="Watch on Facebook"
+                secondaryHref={liveStream!.facebookUrl!}
+                variant="video"
+              >
+                <FacebookLiveEmbed
+                  url={liveStream!.facebookUrl}
+                  title={liveStream!.title || "Live Mass from San Roque de Sampaloc Parish"}
+                />
+              </ExternalMediaGate>
+            </div>
           </div>
         </Container>
-      </Section>
+      </section>
     );
   }
 
+  // No broadcast: a slim band, so the page doesn't spend a full screen on "nothing live".
   return (
-    <Section bg="white" spacing="compact">
+    <section className="border-y border-border bg-white py-8 md:py-10" aria-labelledby="live-mass-heading">
       <Container>
-        <div className="max-w-xl mx-auto text-center">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark mb-3">
-            Live Mass
-          </p>
-          <h2 className="text-2xl md:text-3xl font-semibold text-charcoal leading-tight">
-            Join Us in Prayer
-          </h2>
-          <div className="mt-5 h-px w-12 mx-auto bg-gold/60" aria-hidden="true" />
-          <p className="mt-5 text-charcoal-light leading-relaxed">
-            There is no live broadcast at this time. Please check the parish
-            Facebook page for upcoming livestreams and announcements.
-          </p>
-          {facebookPageUrl && (
-            <div className="mt-8">
-              <ButtonLink href={facebookPageUrl} variant="outline">
-                Visit Our Facebook Page
-              </ButtonLink>
+        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-10">
+          <div className="flex items-start gap-4">
+            <span className="mt-2.5 h-2.5 w-2.5 flex-shrink-0 rounded-full border-2 border-charcoal-muted" aria-hidden="true" />
+            <div>
+              <h2 id="live-mass-heading" className="font-serif text-2xl font-medium text-charcoal md:text-3xl">
+                Live Mass
+              </h2>
+              <p className="mt-1 max-w-2xl text-base leading-relaxed text-charcoal-light md:text-lg">
+                There is no live broadcast at this time. Please check the parish
+                Facebook page for upcoming livestreams and announcements.
+              </p>
             </div>
+          </div>
+          {facebookPageUrl && (
+            <ButtonLink href={facebookPageUrl} variant="outline" className="w-full flex-shrink-0 md:w-auto">
+              Visit Our Facebook Page
+            </ButtonLink>
           )}
         </div>
       </Container>
-    </Section>
+    </section>
   );
 }

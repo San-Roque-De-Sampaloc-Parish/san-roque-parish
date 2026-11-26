@@ -22,7 +22,8 @@ export function PageHero({
 
   return (
     <section
-      className={`relative bg-burgundy-dark text-white overflow-hidden ${
+      data-hero
+      className={`relative bg-burgundy-dark pt-(--header-h) text-white overflow-hidden ${
         compact ? "" : "lg:flex lg:items-center lg:min-h-[48svh]"
       }`}
     >
@@ -32,15 +33,6 @@ export function PageHero({
         style={{
           background:
             "radial-gradient(ellipse at 15% 30%, rgba(107,29,42,0.5) 0%, transparent 55%), radial-gradient(ellipse at 85% 70%, rgba(184,148,62,0.07) 0%, transparent 50%)",
-        }}
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 opacity-[0.04]"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M40 0v80M0 40h80' stroke='%23ffffff' stroke-width='0.3' fill='none'/%3E%3C/svg%3E\")",
-          backgroundSize: "80px 80px",
         }}
         aria-hidden="true"
       />
@@ -68,7 +60,7 @@ export function PageHero({
             {backLink && (
               <Link
                 href={backLink.href}
-                className="inline-flex items-center gap-2 text-sm text-white/60 hover:text-white transition-colors mb-6"
+                className="mb-6 inline-flex min-h-11 items-center gap-2 text-base text-white/80 transition-colors hover:text-white"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -78,26 +70,28 @@ export function PageHero({
             )}
 
             {eyebrow && (
-              <p className="text-gold-light font-semibold tracking-[0.25em] uppercase text-xs mb-4">
+              <p className="mb-3 font-serif text-xl italic text-gold-light md:text-2xl">
                 {eyebrow}
               </p>
             )}
 
             <h1
-              className={`font-semibold leading-tight max-w-3xl ${
-                compact ? "text-3xl md:text-4xl" : "text-3xl md:text-4xl lg:text-5xl"
+              className={`max-w-3xl font-serif font-medium leading-[1.05] tracking-[-0.012em] ${
+                compact
+                  ? "text-[clamp(2.25rem,1.7rem+2.2vw,3.25rem)]"
+                  : "text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)]"
               }`}
             >
               {title}
             </h1>
 
             {subtitle && (
-              <p className="mt-4 text-base md:text-lg text-white/70 max-w-2xl leading-relaxed">
+              <p className="mt-5 max-w-2xl text-lg leading-relaxed text-white/85 md:text-xl">
                 {subtitle}
               </p>
             )}
 
-            <div className="mt-6 h-px w-12 bg-gold/60" aria-hidden="true" />
+            <div className="mt-8 h-px w-16 bg-gold/70" aria-hidden="true" />
           </div>
 
           {image && (

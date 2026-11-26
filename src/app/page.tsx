@@ -8,8 +8,6 @@ import { FAQS_LIST_QUERY } from "@/sanity/lib/queries/faqs";
 import { COLUMBARIUM_TEASER_QUERY } from "@/sanity/lib/queries/columbarium";
 import { getPlaceDetails } from "@/lib/google-places";
 import { fetchLiveStreamData } from "@/lib/liveStreamFetch";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 import { HeroSection } from "@/components/home/HeroSection";
 import { MassScheduleSection } from "@/components/home/MassScheduleSection";
 import { LiveMassSection } from "@/components/home/LiveMassSection";
@@ -57,94 +55,38 @@ export default async function HomePage() {
     fetchLiveStreamData(),
   ]);
 
-  // Each divider below sits between two sections; several of those sections
-  // hide themselves entirely when there's no content yet. Gating the divider
-  // on the section it introduces avoids two decorative dividers rendering
-  // back-to-back with nothing between them (see docs/LAUNCH-CHECKLIST.md).
-  const hasFeaturedAnnouncement = Boolean(featuredAnnouncement ?? announcements[0]);
-  const hasEvents = events.length > 0;
-  const hasSacraments = sacraments.length > 0;
-  const hasHomily = Boolean(homily);
-  const hasColumbarium = Boolean(columbarium?.title);
-  const hasMinistries = ministries.length > 0;
-  const hasFaqs = faqs.length > 0;
-
   return (
     <>
       <HeroSection settings={settings} />
 
-      <ScrollReveal>
-        <MassScheduleSection settings={settings} />
-      </ScrollReveal>
+      <MassScheduleSection settings={settings} />
 
-      <SectionDivider bg="white" />
+      <LiveMassSection
+        liveStream={liveStreamData?.liveStream}
+        facebookPageUrl={liveStreamData?.facebookUrl}
+      />
 
-      <ScrollReveal delay={80}>
-        <LiveMassSection
-          liveStream={liveStreamData?.liveStream}
-          facebookPageUrl={liveStreamData?.facebookUrl}
-        />
-      </ScrollReveal>
+      <FeaturedAnnouncementSection featuredAnnouncement={featuredAnnouncement} announcements={announcements} />
 
-      {hasFeaturedAnnouncement && <SectionDivider bg="ivory" />}
+      <UpcomingEventsSection events={events} />
 
-      <ScrollReveal delay={80}>
-        <FeaturedAnnouncementSection featuredAnnouncement={featuredAnnouncement} announcements={announcements} />
-      </ScrollReveal>
+      <SacramentsSection sacraments={sacraments} />
 
-      {hasEvents && <SectionDivider bg="white" />}
+      <LatestHomilySection homily={homily} />
 
-      <ScrollReveal delay={80}>
-        <UpcomingEventsSection events={events} />
-      </ScrollReveal>
+      <ColumbariumSection columbarium={columbarium} />
 
-      {hasSacraments && <SectionDivider bg="ivory-warm" />}
+      <MinistriesSection ministries={ministries} />
 
-      <ScrollReveal delay={80}>
-        <SacramentsSection sacraments={sacraments} />
-      </ScrollReveal>
+      <PrayerRequestSection />
 
-      {hasHomily && <SectionDivider bg="ivory" />}
+      <GoogleReviewsSection place={placeDetails} />
 
-      <ScrollReveal delay={80}>
-        <LatestHomilySection homily={homily} />
-      </ScrollReveal>
+      <FAQSection faqs={faqs} />
 
-      {hasColumbarium && <SectionDivider bg="ivory-warm" />}
+      <SupportParishSection settings={settings} />
 
-      <ScrollReveal delay={80}>
-        <ColumbariumSection columbarium={columbarium} />
-      </ScrollReveal>
-
-      {hasMinistries && <SectionDivider bg="white" />}
-
-      <ScrollReveal delay={80}>
-        <MinistriesSection ministries={ministries} />
-      </ScrollReveal>
-
-      <ScrollReveal>
-        <PrayerRequestSection />
-      </ScrollReveal>
-
-      <ScrollReveal delay={80}>
-        <GoogleReviewsSection place={placeDetails} />
-      </ScrollReveal>
-
-      {hasFaqs && <SectionDivider bg="white" />}
-
-      <ScrollReveal delay={80}>
-        <FAQSection faqs={faqs} />
-      </ScrollReveal>
-
-      <SectionDivider bg="ivory-warm" />
-
-      <ScrollReveal delay={80}>
-        <SupportParishSection settings={settings} />
-      </ScrollReveal>
-
-      <ScrollReveal delay={80}>
-        <VisitContactSection settings={settings} />
-      </ScrollReveal>
+      <VisitContactSection settings={settings} />
     </>
   );
 }

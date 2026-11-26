@@ -17,3 +17,11 @@ export function isRedundantScheduleLabel(label: string, category: string): boole
   if (!label.trim() || !category.trim()) return false;
   return normalizeScheduleLabel(label) === normalizeScheduleLabel(category);
 }
+
+/**
+ * Splits a CMS time string like "6:00 AM, 7:30 AM" into separate times so
+ * each can be set on its own line. Display only; the stored value is unchanged.
+ */
+export function splitScheduleTimes(time: string): string[] {
+  return time.split(/\s*,\s*/).filter(Boolean);
+}

@@ -17,7 +17,7 @@ export function ScheduleDisplay({
 
   return (
     <div>
-      <h3 className="text-[11px] font-semibold uppercase tracking-[0.15em] text-charcoal-muted mb-3">
+      <h3 className="text-sm font-semibold text-charcoal-muted mb-3">
         {title}
       </h3>
       <ul className="space-y-2.5">
@@ -44,7 +44,7 @@ export function ScheduleDisplay({
                   {entry.time}
                 </span>
                 {entry.note && (
-                  <p className="mt-0.5 text-xs text-charcoal-muted italic leading-relaxed">
+                  <p className="mt-0.5 text-sm text-charcoal-muted italic leading-relaxed">
                     {entry.note}
                   </p>
                 )}

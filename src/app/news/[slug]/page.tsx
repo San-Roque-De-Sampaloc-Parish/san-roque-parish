@@ -59,7 +59,7 @@ export default async function NewsDetailPage({ params }: Props) {
         <Container>
           <article className="max-w-3xl mx-auto">
             <div className="flex items-center gap-3 mb-6">
-              <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white bg-burgundy px-3 py-1">
+              <span className="text-sm font-semibold text-white bg-burgundy px-3 py-1">
                 {categoryLabels[announcement.category] ?? announcement.category}
               </span>
               <time

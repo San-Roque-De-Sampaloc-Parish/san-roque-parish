@@ -1,9 +1,6 @@
 import Link from "next/link";
-import { Section } from "@/components/ui/Section";
 import { Container } from "@/components/ui/Container";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { AnnouncementCard } from "@/components/ui/AnnouncementCard";
-import { ButtonLink } from "@/components/ui/ButtonLink";
+import { Reveal } from "@/components/motion/Reveal";
 import { parseDateString } from "@/lib/dates";
 import { categoryLabels } from "@/lib/constants";
 
@@ -16,42 +13,17 @@ type Announcement = {
   publishedAt: string;
 };
 
-function FeaturedCard({ announcement }: { announcement: Announcement }) {
-  return (
-    <article className="bg-white border border-border overflow-hidden md:flex card-premium group">
-      <div className="md:w-2 bg-burgundy flex-shrink-0" aria-hidden="true" />
-      <div className="p-8 md:p-10 flex-1">
-        <div className="flex items-center gap-3 mb-4">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-white bg-burgundy px-3 py-1">
-            {categoryLabels[announcement.category] ?? announcement.category}
-          </span>
-          <time
-            dateTime={announcement.publishedAt}
-            className="text-[11px] text-charcoal-muted tracking-wide"
-          >
-            {parseDateString(announcement.publishedAt).toLocaleDateString("en-PH", {
-              month: "long",
-              day: "numeric",
-              year: "numeric",
-            })}
-          </time>
-        </div>
-        <h3 className="text-2xl md:text-3xl font-semibold text-charcoal mb-3 leading-snug">
-          <Link
-            href={`/news/${announcement.slug}`}
-            className="hover:text-burgundy transition-colors"
-          >
-            {announcement.title}
-          </Link>
-        </h3>
-        {announcement.excerpt && (
-          <p className="text-charcoal-light text-base leading-relaxed line-clamp-4 max-w-2xl">
-            {announcement.excerpt}
-          </p>
-        )}
-      </div>
-    </article>
-  );
+// Publish times are full ISO datetimes; format them in parish time, not the
+// server's (UTC on Workers), so a morning post doesn't show yesterday's date.
+const TZ = "Asia/Manila";
+
+function formatLong(date: string) {
+  return parseDateString(date).toLocaleDateString("en-PH", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: TZ,
+  });
 }
 
 export function FeaturedAnnouncementSection({
@@ -64,35 +36,93 @@ export function FeaturedAnnouncementSection({
   const featured = featuredAnnouncement ?? announcements[0] ?? null;
   if (!featured) return null;
 
-  const rest = announcements
-    .filter((a) => a._id !== featured._id)
-    .slice(0, 2);
+  const rest = announcements.filter((a) => a._id !== featured._id).slice(0, 3);
+  const single = rest.length === 0;
+  const date = parseDateString(featured.publishedAt);
 
   return (
-    <Section bg="default">
+    <section className="bg-ivory py-16 md:py-24">
       <Container>
-        <SectionHeading
-          eyebrow="Parish News"
-          title="Announcements"
-        />
-        <div className="max-w-5xl mx-auto space-y-6">
-          <FeaturedCard announcement={featured} />
-          {rest.length > 0 && (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {rest.map((item) => (
-                <AnnouncementCard key={item._id} announcement={item} />
-              ))}
+        <Reveal>
+        <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
+          <div data-motion="text">
+            <p className="mb-3 font-serif text-xl italic text-gold-dark md:text-2xl">Parish notices</p>
+            <h2 className="heading-display">Announcements</h2>
+          </div>
+          <Link data-motion="text" href="/news" className="link-quiet self-start md:self-auto">
+            All parish news
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+          <article
+            data-motion="item"
+            className={`group grid grid-cols-1 gap-y-4 md:grid-cols-[auto_1fr] md:gap-x-10 ${
+              single ? "lg:col-span-12 lg:grid-cols-[auto_minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-14" : "lg:col-span-8"
+            }`}
+          >
+            {/* The date is the anchor of a parish notice, so it is set large. */}
+            <time
+              dateTime={featured.publishedAt}
+              className="flex items-baseline gap-3 border-b border-gold/60 pb-4 text-burgundy md:row-span-2 md:flex-col md:items-center md:border-r md:border-b-0 md:pb-0 md:pr-10"
+            >
+              <span className="font-serif text-5xl font-medium leading-none tabular-nums md:text-8xl">
+                {date.toLocaleDateString("en-PH", { day: "numeric", timeZone: TZ })}
+              </span>
+              <span className="text-base font-semibold text-charcoal md:mt-2">
+                {date.toLocaleDateString("en-PH", { month: "short", year: "numeric", timeZone: TZ })}
+              </span>
+            </time>
+            <div>
+              <p className="mb-3 text-base font-semibold text-gold-dark">
+                {categoryLabels[featured.category] ?? featured.category}
+              </p>
+              <h3 className="font-serif text-3xl font-medium leading-tight text-charcoal md:text-[2.5rem]">
+                <Link
+                  href={`/news/${featured.slug}`}
+                  className="transition-colors hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
+                >
+                  {featured.title}
+                </Link>
+              </h3>
             </div>
+            <div className={`md:col-start-2 ${single ? "lg:col-start-3 lg:row-span-2 lg:row-start-1 lg:self-end lg:border-l lg:border-border lg:pl-10" : ""}`}>
+              {featured.excerpt && <p className="lede mb-3 line-clamp-4">{featured.excerpt}</p>}
+              <Link href={`/news/${featured.slug}`} className="link-quiet" aria-label={`Read the announcement: ${featured.title}`}>
+                Read the announcement
+              </Link>
+            </div>
+          </article>
+
+          {!single && (
+            <ul className="lg:col-span-4 lg:border-l lg:border-border lg:pl-10">
+              {rest.map((item) => (
+                <li key={item._id} data-motion="item" className="border-t border-border py-5 first:border-t-0 first:pt-0">
+                  <p className="text-sm font-semibold text-gold-dark">
+                    {categoryLabels[item.category] ?? item.category}
+                    <span className="mx-2 text-charcoal-muted" aria-hidden="true">/</span>
+                    <time dateTime={item.publishedAt} className="font-normal text-charcoal-muted">
+                      {formatLong(item.publishedAt)}
+                    </time>
+                  </p>
+                  <h3 className="mt-1 font-serif text-xl font-medium leading-snug text-charcoal">
+                    <Link
+                      href={`/news/${item.slug}`}
+                      className="transition-colors hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
+                    >
+                      {item.title}
+                    </Link>
+                  </h3>
+                  {item.excerpt && (
+                    <p className="mt-2 line-clamp-2 text-base leading-relaxed text-charcoal-light">{item.excerpt}</p>
+                  )}
+                </li>
+              ))}
+            </ul>
           )}
         </div>
-        {announcements.length > 3 && (
-          <div className="text-center mt-10">
-            <ButtonLink href="/news" variant="outline">
-              View All News
-            </ButtonLink>
-          </div>
-        )}
+        </Reveal>
       </Container>
-    </Section>
+    </section>
   );
 }

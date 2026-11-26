@@ -29,8 +29,8 @@ export function MobileMenuTrigger({
         ref={triggerRef}
         type="button"
         onClick={() => setMobileOpen(true)}
-        className="lg:hidden inline-flex min-h-11 min-w-11 items-center justify-center -mr-2 text-charcoal hover:text-burgundy transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
-        aria-label={mobileOpen ? "Close menu" : "Open menu"}
+        className="lg:hidden inline-flex min-h-11 min-w-11 items-center justify-center -mr-2 text-(--hdr-brand) hover:text-(--hdr-accent) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--hdr-accent)"
+        aria-label="Open menu"
         aria-expanded={mobileOpen}
         aria-controls="mobile-navigation-panel"
       >

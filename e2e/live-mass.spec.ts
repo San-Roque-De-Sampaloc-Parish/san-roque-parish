@@ -58,7 +58,7 @@ test.describe("Live Mass section", () => {
     page,
   }) => {
     await page.goto("/");
-    const offlineHeading = page.getByRole("heading", { name: "Join Us in Prayer" });
+    const offlineHeading = page.getByText(/no live broadcast at this time/i);
     const iframe = page.locator('iframe[title*="Mass" i], iframe[title*="Live" i]');
 
     const isOffline = await offlineHeading.isVisible().catch(() => false);
@@ -81,7 +81,7 @@ test.describe("Live Mass section", () => {
     });
 
     await page.goto("/");
-    const offlineHeading = page.getByRole("heading", { name: "Join Us in Prayer" });
+    const offlineHeading = page.getByText(/no live broadcast at this time/i);
 
     if (await offlineHeading.isVisible().catch(() => false)) {
       await page.waitForTimeout(500);
@@ -107,7 +107,7 @@ test.describe("Live Mass section", () => {
 
   test("offline state shows a Facebook page link when one is configured", async ({ page }) => {
     await page.goto("/");
-    const offlineHeading = page.getByRole("heading", { name: "Join Us in Prayer" });
+    const offlineHeading = page.getByText(/no live broadcast at this time/i);
     if (await offlineHeading.isVisible().catch(() => false)) {
       const cta = page.getByRole("link", { name: /visit our facebook page/i });
       // The CTA only renders when a Facebook page URL is configured in

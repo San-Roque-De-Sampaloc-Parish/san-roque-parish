@@ -16,61 +16,57 @@ export function EventCard({
   interactive = true,
 }: {
   event: Event;
-  /** Set to false for past/non-actionable events to drop the hover-lift affordance. */
+  /** Set to false for past/non-actionable events to drop the hover affordance. */
   interactive?: boolean;
 }) {
   const startDate = parseDateString(event.startDate);
 
   return (
     <article
-      className={`bg-white border border-border overflow-hidden group ${
-        interactive ? "card-premium" : ""
+      className={`group relative flex h-full border border-border bg-white transition-colors ${
+        interactive ? "hover:border-gold/70" : ""
       }`}
     >
-      <div className="flex">
-        <div className="flex-shrink-0 w-20 md:w-24 bg-burgundy-dark text-white flex flex-col items-center justify-center p-4">
-          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-gold-light">
-            {startDate.toLocaleDateString("en-PH", { month: "short" })}
-          </span>
-          <span className="text-3xl md:text-4xl font-semibold leading-none mt-1 font-serif">
-            {startDate.getDate()}
-          </span>
-        </div>
-        <div className="p-5 md:p-6 flex-1 min-w-0">
-          <h3 className="text-base md:text-lg font-semibold text-charcoal mb-2 leading-snug">
-            <Link
-              href={`/events/${event.slug}`}
-              className="hover:text-burgundy transition-colors"
-            >
-              {event.title}
-            </Link>
-          </h3>
-          <div className="space-y-1">
-            {event.startTime && (
-              <p className="text-sm text-charcoal-light flex items-center gap-1.5">
-                <svg className="w-3.5 h-3.5 text-charcoal-muted flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                {event.startTime}
-                {event.endTime && ` – ${event.endTime}`}
-              </p>
-            )}
-            {event.location && (
-              <p className="text-sm text-charcoal-muted flex items-center gap-1.5">
-                <svg className="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
-                </svg>
-                <span className="truncate">{event.location}</span>
-              </p>
-            )}
-          </div>
+      <time
+        dateTime={event.startDate}
+        className="flex w-24 flex-shrink-0 flex-col items-center justify-center border-r border-gold/50 bg-ivory px-3 py-5 text-burgundy md:w-28"
+      >
+        <span className="font-serif text-5xl font-medium leading-none tabular-nums md:text-6xl">
+          {startDate.getDate()}
+        </span>
+        <span className="mt-2 text-sm font-semibold text-charcoal">
+          {startDate.toLocaleDateString("en-PH", { month: "short", year: "numeric" })}
+        </span>
+      </time>
+      <div className="min-w-0 flex-1 p-5 md:p-6">
+        <h3 className="mb-3 font-serif text-2xl font-medium leading-snug text-charcoal">
+          {/* The ::after overlay makes the whole card the click target. */}
           <Link
             href={`/events/${event.slug}`}
-            className="inline-block mt-3 text-xs font-semibold uppercase tracking-wider text-burgundy hover:text-burgundy-light transition-colors"
+            className="transition-colors after:absolute after:inset-0 group-hover:text-burgundy focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-burgundy"
           >
-            View Details &rarr;
+            {event.title}
           </Link>
+        </h3>
+        <div className="space-y-1">
+          {event.startTime && (
+            <p className="flex items-start gap-2 text-base text-charcoal-light">
+              <svg className="mt-1 h-4 w-4 flex-shrink-0 text-gold-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              {event.startTime}
+              {event.endTime && ` – ${event.endTime}`}
+            </p>
+          )}
+          {event.location && (
+            <p className="flex items-start gap-2 text-base text-charcoal-light">
+              <svg className="mt-1 h-4 w-4 flex-shrink-0 text-gold-dark" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+              </svg>
+              <span className="min-w-0">{event.location}</span>
+            </p>
+          )}
         </div>
       </div>
     </article>
