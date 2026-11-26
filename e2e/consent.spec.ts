@@ -153,11 +153,11 @@ test.describe("Preferences panel", () => {
 test.describe("Turnstile", () => {
   test("remains unaffected by the consent system", async ({ page }) => {
     await page.goto("/contact");
-    await page.getByRole("button", { name: /allow external media/i }).click();
+    await page.getByRole("button", { name: /necessary only/i }).click();
 
-    // No site key is configured in this environment, so the script should
-    // still never load — unrelated to whatever consent decision was made.
-    expect(await page.locator('script[src*="turnstile"]').count()).toBe(0);
+    // Turnstile is strictly necessary spam protection, so it still loads when
+    // the visitor declines external media.
+    await expect(page.locator('script[src*="turnstile"]').first()).toBeAttached();
     await expect(page.getByRole("button", { name: /send message/i })).toBeVisible();
   });
 });

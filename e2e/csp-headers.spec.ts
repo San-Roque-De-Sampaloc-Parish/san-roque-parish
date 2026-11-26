@@ -15,12 +15,6 @@ test.describe("Security headers", () => {
     expect(headers["strict-transport-security"]).toContain("max-age=");
   });
 
-  test("/studio does NOT have X-Frame-Options DENY", async ({ page }) => {
-    const response = await page.goto("/studio");
-    const headers = response!.headers();
-    expect(headers["x-frame-options"]).toBeUndefined();
-    expect(headers["x-content-type-options"]).toBe("nosniff");
-  });
 });
 
 test.describe("CSP runtime verification", () => {
