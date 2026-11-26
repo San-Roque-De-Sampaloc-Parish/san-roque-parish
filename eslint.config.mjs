@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Build/test output (Cloudflare bundle, Playwright artifacts)
+    ".open-next/**",
+    "dist/**",
+    "test-results/**",
   ]),
 ]);
 

@@ -16,7 +16,9 @@ NEXFORA Digital Innovation
 
 ## Phases
 
-### Phase 1 — Foundation & CMS (current)
+Status (2026-11): Phases 1–2 complete. Phase 3 complete except Sentry, which is not yet added. Phase 4: Playwright tests and Cloudflare deployment are in place, and launch is pending the items in `LAUNCH-CHECKLIST.md`.
+
+### Phase 1 — Foundation & CMS
 
 - Next.js project setup
 - Sanity CMS integration and content modeling

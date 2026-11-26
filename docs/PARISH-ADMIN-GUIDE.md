@@ -1,6 +1,6 @@
 # Parish Website Admin Guide
 
-A plain-language guide for parish staff managing content on sanroqueparish.ph through Sanity Studio. No coding knowledge required.
+A plain-language guide for parish staff managing content on the parish website through Sanity Studio. No coding knowledge required.
 
 ## Logging In
 
@@ -93,6 +93,33 @@ These live in **Parish Settings** (a single document, not a list) under the **Sc
 - **Label**: only fill this in when it says something the section heading doesn't already (e.g. "First Friday" under Weekday Mass). If a row is just the ordinary Mass for that section, the website automatically hides a label that just repeats the heading — so you don't need to leave it blank, but you also don't need to worry about it looking redundant.
 - **Time**: the actual recurring time(s), e.g. "7:00 AM, 9:00 AM".
 - **Note**: supporting detail that applies *every week* (e.g. "Sacred Heart Devotion after Mass"). **Do not** use Note for a one-time date like "Easter Sunday" or "Christmas Day" — anything in Note repeats every single week on the live site. One-time schedules belong on the **Events** page instead.
+
+### Live Mass (Facebook Live)
+
+In **Parish Settings → Live Stream**:
+
+1. Paste the Facebook Live video link into **Facebook Live URL**. Give it a **Title**, and a **Description** if you like.
+2. Tick **Enable Live Stream** and publish. The stream will show on the homepage and on the **Live Mass** page.
+3. After Mass, untick **Enable Live Stream** and publish again.
+
+The website checks for changes about every 30 seconds, so allow up to a minute for the stream to appear or disappear. Visitors see the video only after they allow "external media" in the cookie banner. Until then, they see a button to allow it.
+
+### Columbarium Page
+
+**Parish → Columbarium Page** is a single document with tabs: Hero, Information, Niche Options, Pricing & Reservation, Inquiry, Visiting, Gallery, and FAQs. Edit the tab you need and publish. Only publish prices and reservation terms the parish office has approved.
+
+### Giving and Footer Text
+
+Edit these in **Parish Settings → Other**. **Giving Information** appears on the Give page. Only publish GCash or bank details the parish has approved for public posting.
+
+### Things You Can't Edit in Studio
+
+Changing any of these needs the developer:
+
+- The homepage background video and image
+- The wording of the Privacy page (its contact details do come from Parish Settings)
+- Menu items, page layout and design
+- Which inbox receives Contact and Prayer Request messages
 
 ## Image Guidelines
 

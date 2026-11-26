@@ -43,7 +43,7 @@ san-roque-parish/
 - **Singleton**: `parishSettings` uses a fixed document ID — edited as a single settings page, never a list
 - **Rich text**: Portable Text (`blockContent` type) for body fields — renders to React components on the frontend
 - **Images**: Sanity CDN with hotspot/crop support via `@sanity/image-url`
-- **Icons**: Imported from `@sanity/icons` subpaths (e.g., `@sanity/icons/Cog`)
+- **Icons**: Imported from the `@sanity/icons` root (e.g., `import { CogIcon } from '@sanity/icons'`)
 
 ## Form Submission (Phase 3)
 
