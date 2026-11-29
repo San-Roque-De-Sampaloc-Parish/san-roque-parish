@@ -13,6 +13,7 @@ import { ScheduleDisplay } from "@/components/ui/ScheduleDisplay";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 import { SectionDivider } from "@/components/ui/SectionDivider";
+import { toTelHref } from "@/lib/phone";
 
 export const metadata: Metadata = {
   title: "About",
@@ -34,43 +35,36 @@ export default async function AboutPage() {
         subtitle="A Catholic community of faith, worship, and service in Sampaloc, Manila."
       />
 
-      {/* Welcome / Introduction */}
+      {/* Our Story */}
       <Section bg="default">
         <Container>
-          <div className="max-w-4xl mx-auto">
-            <div className="md:flex gap-12 items-start">
-              <div className="md:w-3/5">
-                <SectionHeading
-                  title="Welcome to San Roque Parish"
-                  centered={false}
-                />
-                <div className="space-y-4 text-charcoal-light leading-relaxed">
-                  <p>
-                    {settings?.shortDescription ??
-                      "San Roque de Sampaloc Parish is a Catholic community of faith, worship, and service."}
-                  </p>
+          <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <h2 className="heading-display">Our Story</h2>
+              {settings?.shortDescription && <p className="lede mt-5">{settings.shortDescription}</p>}
+              {settings?.aboutStory && (
+                <div className="prose-parish mt-6 text-charcoal-light [&_p]:mb-4 [&_p]:leading-relaxed">
+                  <PortableTextRenderer value={settings.aboutStory} />
                 </div>
-                <div className="mt-8">
-                  <ButtonLink href="/mass-sacraments" variant="outline">
-                    View Mass Schedule
-                  </ButtonLink>
-                </div>
+              )}
+              <div className="mt-8">
+                <ButtonLink href="/mass-sacraments" variant="outline">
+                  View Mass Schedule
+                </ButtonLink>
               </div>
+            </div>
 
-              {/* Honest decorative motif (no photo implied — see icon-in-circle fallback pattern used elsewhere on this page) */}
-              <div className="md:w-2/5 mt-10 md:mt-0 flex justify-center" aria-hidden="true">
-                <div className="w-56 md:w-64 aspect-[3/4] bg-parchment rounded-t-full border border-border flex items-center justify-center">
-                  <div className="w-20 h-20 rounded-full bg-white border border-gold/25 flex items-center justify-center">
-                    <svg
-                      className="w-9 h-9 text-burgundy/35"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth={1}
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" d="M12 2.25v19.5M5.25 8.25h13.5" />
-                    </svg>
-                  </div>
+            {/* The parish's own reliquary (also the homepage hero), in the Columbarium's arch frame. */}
+            <div className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+              <div className="relative aspect-[4/5] border border-gold/40 p-2 rounded-t-full">
+                <div className="relative h-full w-full overflow-hidden rounded-t-full">
+                  <Image
+                    src="/hero.png"
+                    alt="Reliquary at San Roque de Sampaloc Parish"
+                    fill
+                    sizes="(min-width: 1024px) 35vw, 384px"
+                    className="object-cover object-[62%_50%]"
+                  />
                 </div>
               </div>
             </div>
@@ -90,58 +84,50 @@ export default async function AboutPage() {
               subtitle="The priests and leaders who serve our parish community."
             />
 
-            <div className="max-w-4xl mx-auto space-y-12">
+            <div
+              className={`grid grid-cols-1 gap-8 ${
+                clergy.length === 1 ? "mx-auto max-w-md" : clergy.length === 2 ? "mx-auto max-w-4xl md:grid-cols-2" : "md:grid-cols-2 lg:grid-cols-3"
+              }`}
+            >
               {clergy.map((member) => {
                 const hasPhoto = member.photo?.asset;
 
                 return (
-                  <article
-                    key={member._id}
-                    className="bg-white border border-border overflow-hidden card-premium"
-                  >
-                    <div className="md:flex">
+                  <article key={member._id} className="overflow-hidden border border-border bg-white">
+                    <div className="relative aspect-[4/5] bg-parchment">
                       {hasPhoto ? (
-                        <div className="md:w-1/3 flex-shrink-0">
-                          <Image
-                            src={urlFor(member.photo!).width(400).height(500).url()}
-                            alt={member.photo!.alt ?? member.name}
-                            width={400}
-                            height={500}
-                            sizes="(min-width: 768px) 300px, 100vw"
-                            className="w-full h-full object-cover"
-                          />
-                        </div>
+                        <Image
+                          src={urlFor(member.photo!).width(640).height(800).fit("crop").url()}
+                          alt={member.photo!.alt ?? member.name}
+                          fill
+                          sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+                          className="object-cover"
+                        />
                       ) : (
-                        <div className="md:w-1/3 flex-shrink-0 bg-parchment flex items-center justify-center min-h-[200px]" aria-hidden="true">
-                          <svg
-                            className="w-16 h-16 text-burgundy/20"
-                            fill="none"
-                            stroke="currentColor"
-                            viewBox="0 0 24 24"
-                            strokeWidth={1}
-                          >
-                            <path
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                              d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
-                            />
-                          </svg>
+                        <svg
+                          className="absolute inset-0 m-auto h-16 w-16 text-burgundy/20"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                          strokeWidth={1}
+                          aria-hidden="true"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"
+                          />
+                        </svg>
+                      )}
+                    </div>
+                    <div className="p-7 md:p-8">
+                      <p className="mb-2 text-base font-semibold text-gold-dark">{member.position}</p>
+                      <h3 className="mb-4 font-serif text-2xl font-medium text-charcoal md:text-3xl">{member.name}</h3>
+                      {member.biography && (
+                        <div className="text-base leading-relaxed text-charcoal-light">
+                          <PortableTextRenderer value={member.biography} />
                         </div>
                       )}
-
-                      <div className="p-8 md:p-10 flex-1">
-                        <p className="text-sm font-semibold text-gold-dark mb-2">
-                          {member.position}
-                        </p>
-                        <h3 className="text-xl md:text-2xl font-semibold text-charcoal mb-4">
-                          {member.name}
-                        </h3>
-                        {member.biography && (
-                          <div className="text-sm">
-                            <PortableTextRenderer value={member.biography} />
-                          </div>
-                        )}
-                      </div>
                     </div>
                   </article>
                 );
@@ -150,36 +136,13 @@ export default async function AboutPage() {
           </Container>
         </Section>
           </ScrollReveal>
-          <SectionDivider bg="ivory" />
         </>
       )}
-
-      {/* Call to Action */}
-      <Section bg="default" spacing="compact">
-        <Container>
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="w-px h-8 bg-gold/40 mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-sm font-semibold text-gold-dark mb-4">
-              Join Our Community
-            </h2>
-            <p className="text-lg md:text-xl font-serif text-charcoal leading-relaxed">
-              All are welcome to worship with us, participate in parish life,
-              and grow in faith together.
-            </p>
-            <div className="mt-6">
-              <ButtonLink href="/mass-sacraments" variant="outline">
-                View Mass Schedule
-              </ButtonLink>
-            </div>
-            <div className="w-px h-8 bg-gold/40 mx-auto mt-6" aria-hidden="true" />
-          </div>
-        </Container>
-      </Section>
 
       {/* Parish Information */}
       {(settings?.address || settings?.phone || settings?.email || settings?.officeHours) && (
         <ScrollReveal delay={80}>
-        <Section bg="warm">
+        <Section bg="default">
           <Container>
             <SectionHeading
               title="Parish Information"
@@ -195,22 +158,26 @@ export default async function AboutPage() {
                     <div className="space-y-3">
                       {settings.address && (
                         <div>
-                          <p className="text-sm text-charcoal-muted  mb-1">Address</p>
-                          <p className="text-sm text-charcoal">{settings.address}</p>
+                          <p className="text-sm text-charcoal-muted mb-1">Address</p>
+                          <p className="text-base text-charcoal">{settings.address}</p>
                         </div>
                       )}
                       {settings.phone && (
                         <div>
-                          <p className="text-sm text-charcoal-muted  mb-1">Phone</p>
-                          <a href={`tel:${settings.phone}`} className="text-sm text-burgundy hover:text-burgundy-light transition-colors">
-                            {settings.phone}
-                          </a>
+                          <p className="text-sm text-charcoal-muted mb-1">Phone</p>
+                          {toTelHref(settings.phone) ? (
+                            <a href={toTelHref(settings.phone)!} className="text-base text-burgundy hover:text-burgundy-light transition-colors">
+                              {settings.phone}
+                            </a>
+                          ) : (
+                            <p className="text-base text-charcoal">{settings.phone}</p>
+                          )}
                         </div>
                       )}
                       {settings.email && (
                         <div>
-                          <p className="text-sm text-charcoal-muted  mb-1">Email</p>
-                          <a href={`mailto:${settings.email}`} className="text-sm text-burgundy hover:text-burgundy-light transition-colors">
+                          <p className="text-sm text-charcoal-muted mb-1">Email</p>
+                          <a href={`mailto:${settings.email}`} className="break-all text-base text-burgundy hover:text-burgundy-light transition-colors">
                             {settings.email}
                           </a>
                         </div>

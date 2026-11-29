@@ -32,6 +32,14 @@ export const parishSettings = defineType({
       rows: 3,
       group: 'general',
     }),
+    defineField({
+      name: 'aboutStory',
+      title: 'Our Story (About Page)',
+      description:
+        'The parish\'s history and mission, shown as the main text of the About page. A few short paragraphs work best.',
+      type: 'blockContent',
+      group: 'general',
+    }),
 
     // Contact
     defineField({
