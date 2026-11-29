@@ -148,7 +148,7 @@ export async function Footer() {
             {settings?.parishName ?? "San Roque de Sampaloc Parish"}
           </p>
           <p className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2 sm:justify-end">
-            <Link href="/privacy" className="hover:text-white transition-colors">
+            <Link href="/privacy" className="inline-flex min-h-11 items-center hover:text-white transition-colors">
               Privacy
             </Link>
             <CookiePreferencesButton />

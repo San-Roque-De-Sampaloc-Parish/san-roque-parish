@@ -57,7 +57,7 @@ export function FeaturedAnnouncementSection({
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <article
             data-motion="item"
-            className={`group grid grid-cols-1 gap-y-4 md:grid-cols-[auto_1fr] md:gap-x-10 ${
+            className={`group grid grid-cols-1 content-start gap-y-4 md:grid-cols-[auto_1fr] md:gap-x-10 ${
               single ? "lg:col-span-12 lg:grid-cols-[auto_minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-14" : "lg:col-span-8"
             }`}
           >

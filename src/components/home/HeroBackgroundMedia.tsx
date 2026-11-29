@@ -1,7 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Image from "next/image";
+import Image, { getImageProps } from "next/image";
+
+// The video's poster goes through the image optimizer too; the raw /hero.png is 1.6 MB.
+const posterSrc = getImageProps({ src: "/hero.png", alt: "", width: 1280, height: 720 }).props.src;
 
 /**
  * Full-bleed hero background: a decorative looping video on tablet/desktop
@@ -83,7 +86,7 @@ export function HeroBackgroundMedia() {
       muted
       playsInline
       preload="auto"
-      poster="/hero.png"
+      poster={posterSrc}
       aria-hidden="true"
       data-testid="hero-video"
     >

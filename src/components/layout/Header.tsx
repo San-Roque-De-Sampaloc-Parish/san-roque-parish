@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { MobileMenuTrigger } from "./MobileMenuTrigger";
+import { DesktopNav } from "./DesktopNav";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -36,7 +37,7 @@ export function Header() {
       />
       <div className="site-header-bar relative isolate border-b border-(--hdr-border) bg-(--hdr-bg) backdrop-blur-(--hdr-blur)">
         <div className="container-parish flex items-center justify-between h-16 md:h-[4.5rem]">
-          <Link href="/" className="flex items-center gap-3 group">
+          <Link href="/" className="flex min-h-11 items-center gap-3 group">
             {/* Official parish seal; decorative here because the name is set beside it. */}
             <Image
               src="/logo.png"
@@ -57,15 +58,7 @@ export function Header() {
           </Link>
 
           <nav className="hidden lg:flex items-center gap-0.5" aria-label="Main navigation">
-            {navLinks.map((link) => (
-              <Link
-                key={link.href}
-                href={link.href}
-                className="relative px-2 xl:px-3 py-2 text-[13px] font-medium uppercase tracking-wider text-(--hdr-link) hover:text-(--hdr-accent) focus-visible:text-(--hdr-accent) after:absolute after:inset-x-2 xl:after:inset-x-3 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-(--duration-standard) after:ease-(--ease-out) hover:after:scale-x-100 focus-visible:after:scale-x-100"
-              >
-                {link.label}
-              </Link>
-            ))}
+            <DesktopNav links={navLinks} />
             <Link
               href="/give"
               className="ml-2 xl:ml-3 inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold uppercase tracking-wider bg-gold text-charcoal hover:bg-gold-light hover:shadow-[0_6px_16px_-8px_rgb(122_101_41/0.7)] active:scale-[0.97] transition-[background-color,box-shadow,transform] duration-(--duration-fast) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"

@@ -56,21 +56,21 @@ export function ConsentBanner() {
           <button
             type="button"
             onClick={openPreferences}
-            className="text-sm font-medium text-charcoal-light underline hover:text-burgundy transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-charcoal-light underline hover:text-burgundy transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
           >
             Preferences
           </button>
           <button
             type="button"
             onClick={denyExternalMedia}
-            className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium tracking-wide uppercase border border-charcoal/30 text-charcoal hover:border-charcoal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
+            className="inline-flex min-h-11 items-center justify-center px-5 py-2.5 text-sm font-medium tracking-wide uppercase border border-charcoal/30 text-charcoal hover:border-charcoal transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-charcoal"
           >
             Necessary Only
           </button>
           <button
             type="button"
             onClick={allowExternalMedia}
-            className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-medium tracking-wide uppercase bg-burgundy text-white hover:bg-burgundy-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+            className="inline-flex min-h-11 items-center justify-center px-5 py-2.5 text-sm font-medium tracking-wide uppercase bg-burgundy text-white hover:bg-burgundy-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
           >
             Allow External Media
           </button>
