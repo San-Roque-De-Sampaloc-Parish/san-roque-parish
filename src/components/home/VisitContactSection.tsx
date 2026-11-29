@@ -100,8 +100,6 @@ export function VisitContactSection({
                   title="Google Map"
                   description="Loading this map connects your browser to Google."
                   primaryLabel="Load Map"
-                  secondaryLabel={settings.googleMapsUrl ? "Get Directions" : undefined}
-                  secondaryHref={settings.googleMapsUrl ?? undefined}
                   variant="box"
                   className="h-full min-h-[360px] md:min-h-[480px]"
                 >

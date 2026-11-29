@@ -22,7 +22,6 @@ export function SacramentsSection({
         <Reveal>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
           <div data-motion="text" className="lg:col-span-4">
-            <p className="mb-3 font-serif text-xl italic text-gold-dark md:text-2xl">Celebrate with us</p>
             <h2 className="heading-display">The Sacraments</h2>
             <p className="lede mt-5">
               Requirements, schedules, and how to arrange each sacrament with the parish office.

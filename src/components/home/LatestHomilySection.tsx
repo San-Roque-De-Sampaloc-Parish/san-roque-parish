@@ -40,7 +40,6 @@ export function LatestHomilySection({
           )}
 
           <article className={thumbnail ? "lg:col-span-6" : "lg:col-span-9"}>
-            <p className="mb-3 font-serif text-xl italic text-gold-dark md:text-2xl">From the pulpit</p>
             {homily.liturgicalOccasion && (
               <p className="mb-3 text-base font-semibold text-burgundy">{homily.liturgicalOccasion}</p>
             )}

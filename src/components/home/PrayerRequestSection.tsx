@@ -48,9 +48,6 @@ export function PrayerRequestSection() {
       <Reveal className="container-parish relative">
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <p data-motion="text" className="mb-4 font-serif text-xl italic text-gold-light md:text-2xl">
-              We are here for you
-            </p>
             <h2 data-motion="text" className="heading-display text-white">Need Prayers?</h2>
             <p data-motion="text" className="mt-6 max-w-xl text-lg leading-relaxed text-white/85 md:text-xl">
               Our parish community is here for you. Reach out and let us lift your

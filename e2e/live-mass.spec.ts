@@ -109,7 +109,7 @@ test.describe("Live Mass section", () => {
     await page.goto("/");
     const offlineHeading = page.getByText(/no live broadcast at this time/i);
     if (await offlineHeading.isVisible().catch(() => false)) {
-      const cta = page.getByRole("link", { name: /visit our facebook page/i });
+      const cta = page.getByRole("link", { name: /parish facebook page/i });
       // The CTA only renders when a Facebook page URL is configured in
       // Parish Settings — present or absent, both are valid, so this just
       // checks that if it's there, it actually points at Facebook.

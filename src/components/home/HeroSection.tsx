@@ -1,6 +1,7 @@
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { HeroBackgroundMedia } from "@/components/home/HeroBackgroundMedia";
 import { splitScheduleTimes } from "@/lib/schedule";
+import { toTelHref } from "@/lib/phone";
 import type { ScheduleEntry } from "../../../sanity.types";
 
 export function HeroSection({
@@ -10,6 +11,7 @@ export function HeroSection({
     parishName: string | null;
     shortDescription: string | null;
     address?: string | null;
+    phone?: string | null;
     sundayMassSchedule: Array<{ _key: string } & ScheduleEntry> | null;
   } | null;
 }) {
@@ -18,6 +20,8 @@ export function HeroSection({
   const sundayTimes = (settings?.sundayMassSchedule ?? []).flatMap((entry) =>
     entry.time ? splitScheduleTimes(entry.time) : [],
   );
+
+  const phoneHref = settings?.phone ? toTelHref(settings.phone) : null;
 
   return (
     <section
@@ -91,7 +95,7 @@ export function HeroSection({
                 Mass Schedule
               </ButtonLink>
               <ButtonLink
-                href="/contact"
+                href="#contact"
                 variant="outline-light"
                 className="w-full sm:w-auto"
               >
@@ -123,6 +127,16 @@ export function HeroSection({
                         {settings.address}
                       </a>
                     </dd>
+                    {phoneHref && (
+                      <dd>
+                        <a
+                          href={phoneHref}
+                          className="inline-flex min-h-11 items-center text-lg tabular-nums text-white underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold-light"
+                        >
+                          {settings?.phone}
+                        </a>
+                      </dd>
+                    )}
                   </div>
                 )}
               </dl>

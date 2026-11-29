@@ -63,7 +63,6 @@ export function MinistriesSection({ ministries }: { ministries: Ministry[] }) {
         <Reveal>
         <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div data-motion="text">
-            <p className="mb-3 font-serif text-xl italic text-gold-dark md:text-2xl">Serve the Lord</p>
             <h2 className="heading-display">Our Ministries</h2>
           </div>
           <Link data-motion="text" href="/ministries" className="link-quiet self-start md:self-auto">

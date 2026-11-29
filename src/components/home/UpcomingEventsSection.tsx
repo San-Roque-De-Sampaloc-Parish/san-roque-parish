@@ -3,7 +3,7 @@ import Link from "next/link";
 import { urlFor } from "@/sanity/lib/image";
 import { Container } from "@/components/ui/Container";
 import { Reveal } from "@/components/motion/Reveal";
-import { EventCard } from "@/components/ui/EventCard";
+import { parseDateString } from "@/lib/dates";
 
 type SanityImage = { asset?: { _ref: string } | null; alt?: string | null } | null;
 
@@ -34,7 +34,6 @@ export function UpcomingEventsSection({
         <Reveal>
         <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
           <div data-motion="text">
-            <p className="mb-3 font-serif text-xl italic text-gold-dark md:text-2xl">Parish life</p>
             <h2 className="heading-display">Upcoming Events</h2>
           </div>
           <Link data-motion="text" href="/events" className="link-quiet self-start md:self-auto">
@@ -59,12 +58,44 @@ export function UpcomingEventsSection({
               </figcaption>
             </figure>
           )}
-          <ul className={`grid grid-cols-1 gap-5 ${poster ? "content-start lg:col-span-7" : "md:grid-cols-2"}`}>
-            {display.map((event) => (
-              <li key={event._id} data-motion="item">
-                <EventCard event={event} />
-              </li>
-            ))}
+          {/* Ruled rows, like the Sacraments list: the date leads, no boxes. */}
+          <ul className={`grid grid-cols-1 content-start border-t border-charcoal/20 ${poster ? "lg:col-span-7" : "md:grid-cols-2 md:gap-x-12 md:border-t-0"}`}>
+            {display.map((event) => {
+              const date = parseDateString(event.startDate);
+              return (
+                <li
+                  key={event._id}
+                  data-motion="item"
+                  className={`group relative grid grid-cols-[4.5rem_1fr] items-baseline gap-5 border-b border-charcoal/20 py-6 md:grid-cols-[5.5rem_1fr] ${poster ? "" : "md:border-t md:[&:nth-child(n+3)]:border-t-0"}`}
+                >
+                  <time dateTime={event.startDate} className="text-burgundy">
+                    <span className="block font-serif text-5xl font-medium leading-none tabular-nums">{date.getDate()}</span>
+                    <span className="mt-2 block text-sm font-semibold text-charcoal">
+                      {date.toLocaleDateString("en-PH", { month: "short", year: "numeric" })}
+                    </span>
+                  </time>
+                  <div className="min-w-0">
+                    <h3 className="font-serif text-2xl font-medium leading-snug text-charcoal">
+                      {/* The ::after overlay makes the whole row the click target. */}
+                      <Link
+                        href={`/events/${event.slug}`}
+                        className="transition-colors after:absolute after:inset-0 group-hover:text-burgundy focus-visible:outline-none focus-visible:after:outline-2 focus-visible:after:outline-offset-2 focus-visible:after:outline-burgundy"
+                      >
+                        {event.title}
+                      </Link>
+                    </h3>
+                    {(event.startTime || event.location) && (
+                      <p className="mt-2 text-base text-charcoal-light">
+                        {event.startTime}
+                        {event.endTime && ` – ${event.endTime}`}
+                        {event.startTime && event.location && <span className="mx-2 text-gold-dark" aria-hidden="true">·</span>}
+                        {event.location}
+                      </p>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
           </ul>
         </div>
         </Reveal>

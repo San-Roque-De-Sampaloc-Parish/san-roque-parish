@@ -57,6 +57,18 @@ body {
   line-height: 1.65;
 }
 
+/* Browser-drawn surfaces take the parish palette instead of default blue. */
+:root {
+  accent-color: var(--color-burgundy);
+  caret-color: var(--color-burgundy);
+}
+
+/* Gold, so a selection still shows on the burgundy and charcoal sections. */
+::selection {
+  background-color: var(--color-gold-light);
+  color: var(--color-charcoal);
+}
+
 /* Base layer, so a font-sans utility on a heading still wins. */
 @layer base {
   h1, h2, h3, h4, h5, h6 {

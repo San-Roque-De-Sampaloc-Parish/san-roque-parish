@@ -57,28 +57,28 @@ export function LiveMassSection({
     );
   }
 
-  // No broadcast: a slim band, so the page doesn't spend a full screen on "nothing live".
+  // No broadcast: a footnote to the schedule above (same ground), not a band of its own.
   return (
-    <section className="border-y border-border bg-white py-8 md:py-10" aria-labelledby="live-mass-heading">
+    <section className="bg-ivory-warm pb-10 md:pb-14" aria-labelledby="live-mass-heading">
       <Container>
-        <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between md:gap-10">
-          <div className="flex items-start gap-4">
-            <span className="mt-2.5 h-2.5 w-2.5 flex-shrink-0 rounded-full border-2 border-charcoal-muted" aria-hidden="true" />
-            <div>
-              <h2 id="live-mass-heading" className="font-serif text-2xl font-medium text-charcoal md:text-3xl">
-                Live Mass
-              </h2>
-              <p className="mt-1 max-w-2xl text-base leading-relaxed text-charcoal-light md:text-lg">
-                There is no live broadcast at this time. Please check the parish
-                Facebook page for upcoming livestreams and announcements.
-              </p>
-            </div>
-          </div>
-          {facebookPageUrl && (
-            <ButtonLink href={facebookPageUrl} variant="outline" className="w-full flex-shrink-0 md:w-auto">
-              Visit Our Facebook Page
-            </ButtonLink>
-          )}
+        <div className="flex flex-col gap-2 border-t border-border pt-6 md:flex-row md:items-baseline md:gap-6">
+          <h2 id="live-mass-heading" className="shrink-0 font-serif text-2xl font-medium text-charcoal">
+            Live Mass
+          </h2>
+          <p className="text-base leading-relaxed text-charcoal-light md:text-lg">
+            There is no live broadcast at this time.{" "}
+            {facebookPageUrl ? (
+              <>
+                Upcoming livestreams are announced on the{" "}
+                <a href={facebookPageUrl} target="_blank" rel="noopener noreferrer" className="link-quiet min-h-0">
+                  parish Facebook page
+                </a>
+                .
+              </>
+            ) : (
+              "Please check back for upcoming livestreams."
+            )}
+          </p>
         </div>
       </Container>
     </section>
