@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { urlFor } from "@/sanity/lib/image";
 import { parseDateString } from "@/lib/dates";
 
 type Event = {
@@ -9,6 +11,7 @@ type Event = {
   startTime: string | null;
   endTime: string | null;
   location: string | null;
+  poster?: { asset?: { _ref: string } | null; alt?: string | null } | null;
 };
 
 export function EventCard({
@@ -20,13 +23,26 @@ export function EventCard({
   interactive?: boolean;
 }) {
   const startDate = parseDateString(event.startDate);
+  const poster = event.poster?.asset ? event.poster : null;
 
   return (
     <article
-      className={`group relative flex h-full border border-border bg-white transition-colors ${
+      className={`group relative flex h-full flex-col overflow-hidden border border-border bg-white transition-colors ${
         interactive ? "hover:border-gold/70" : ""
       }`}
     >
+      {poster && (
+        <div className="relative aspect-video overflow-hidden border-b border-border bg-parchment">
+          <Image
+            src={urlFor(poster as Parameters<typeof urlFor>[0]).width(800).height(450).fit("crop").url()}
+            alt={poster.alt ?? ""}
+            fill
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+            className={`object-cover ${interactive ? "transition-transform duration-700 ease-(--ease-out) group-hover:scale-[1.03] motion-reduce:transition-none" : ""}`}
+          />
+        </div>
+      )}
+      <div className="flex flex-1">
       <time
         dateTime={event.startDate}
         className="flex w-24 flex-shrink-0 flex-col items-center justify-center border-r border-gold/50 bg-ivory px-3 py-5 text-burgundy md:w-28"
@@ -68,6 +84,7 @@ export function EventCard({
             </p>
           )}
         </div>
+      </div>
       </div>
     </article>
   );

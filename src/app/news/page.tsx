@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
+import { urlFor } from "@/sanity/lib/image";
 import { sanityFetch } from "@/sanity/lib/live";
 import { ANNOUNCEMENTS_LIST_QUERY } from "@/sanity/lib/queries/announcements";
 import { PageHero } from "@/components/ui/PageHero";
@@ -18,10 +20,16 @@ export const metadata: Metadata = {
     "Stay updated with the latest announcements and news from San Roque de Sampaloc Parish.",
 };
 
-export default async function NewsPage() {
-  const { data: announcements } = await sanityFetch({
+export default async function NewsPage({ searchParams }: PageProps<"/news">) {
+  const { data: all } = await sanityFetch({
     query: ANNOUNCEMENTS_LIST_QUERY,
   });
+
+  // Only a known topic filters; anything else in the URL shows all news.
+  const requested = (await searchParams).category;
+  const active = typeof requested === "string" && Object.hasOwn(categoryLabels, requested) ? requested : null;
+  const topics = Object.keys(categoryLabels).filter((key) => all.some((a) => a.category === key));
+  const announcements = active ? all.filter((a) => a.category === active) : all;
 
   const featured = announcements[0] ?? null;
   const rest = announcements.slice(1);
@@ -36,10 +44,40 @@ export default async function NewsPage() {
 
       <Section bg="default">
         <Container>
+          {topics.length > 1 && (
+            <nav aria-label="News topics" className="mb-10">
+              <ul className="flex flex-wrap gap-3">
+                {[{ key: null, label: "All" }, ...topics.map((key) => ({ key, label: categoryLabels[key] }))].map(
+                  ({ key, label }) => {
+                    const current = key === active;
+                    return (
+                      <li key={label}>
+                        <Link
+                          href={key ? `/news?category=${key}` : "/news"}
+                          aria-current={current ? "page" : undefined}
+                          className={`inline-flex min-h-11 items-center border px-5 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
+                            current
+                              ? "border-burgundy bg-burgundy text-white"
+                              : "border-border bg-white text-charcoal hover:border-burgundy hover:text-burgundy"
+                          }`}
+                        >
+                          {label}
+                        </Link>
+                      </li>
+                    );
+                  },
+                )}
+              </ul>
+            </nav>
+          )}
           {announcements.length === 0 ? (
             <EmptyState
-              message="No announcements at this time. Check back soon for parish updates."
-              cta={{ href: "/", label: "Return Home" }}
+              message={
+                active
+                  ? `No ${categoryLabels[active]} announcements at this time.`
+                  : "No announcements at this time. Check back soon for parish updates."
+              }
+              cta={active ? { href: "/news", label: "View All News" } : { href: "/", label: "Return Home" }}
             />
           ) : (
             <ScrollReveal className="max-w-none mx-auto">
@@ -87,13 +125,24 @@ export default async function NewsPage() {
                       Read More &rarr;
                     </Link>
                   </div>
+                  {featured.featuredImage?.asset && (
+                    <div className="relative aspect-video md:aspect-auto md:w-2/5 flex-shrink-0 bg-parchment">
+                      <Image
+                        src={urlFor(featured.featuredImage).width(960).height(720).fit("crop").url()}
+                        alt={featured.featuredImage.alt ?? ""}
+                        fill
+                        sizes="(min-width: 768px) 40vw, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
                 </article>
               )}
 
               {/* Rest */}
               {rest.length > 0 && (
                 <div
-                  className={`grid grid-cols-1 gap-6 ${
+                  className={`grid grid-cols-1 items-start gap-6 ${
                     rest.length === 1
                       ? "max-w-sm"
                       : rest.length === 2

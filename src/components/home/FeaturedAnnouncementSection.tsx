@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { urlFor } from "@/sanity/lib/image";
 import { Container } from "@/components/ui/Container";
 import { parseDateString } from "@/lib/dates";
 import { categoryLabels } from "@/lib/constants";
@@ -10,7 +12,10 @@ type Announcement = {
   excerpt: string | null;
   category: string;
   publishedAt: string;
+  featuredImage?: { asset?: { _ref: string } | null; alt?: string | null } | null;
 };
+
+type SanityImage = Parameters<typeof urlFor>[0];
 
 // Publish times are full ISO datetimes; format them in parish time, not the
 // server's (UTC on Workers), so a morning post doesn't show yesterday's date.
@@ -72,6 +77,17 @@ export function FeaturedAnnouncementSection({
               </span>
             </time>
             <div>
+              {featured.featuredImage?.asset && (
+                <div className="relative mb-6 aspect-video overflow-hidden bg-parchment">
+                  <Image
+                    src={urlFor(featured.featuredImage as SanityImage).width(1200).height(675).fit("crop").url()}
+                    alt={featured.featuredImage.alt ?? ""}
+                    fill
+                    sizes="(min-width: 1024px) 50vw, 100vw"
+                    className="object-cover"
+                  />
+                </div>
+              )}
               <p className="mb-3 text-base font-semibold text-gold-dark">
                 {categoryLabels[featured.category] ?? featured.category}
               </p>
@@ -95,7 +111,19 @@ export function FeaturedAnnouncementSection({
           {!single && (
             <ul className="lg:col-span-4 lg:border-l lg:border-border lg:pl-10">
               {rest.map((item) => (
-                <li key={item._id} className="border-t border-border py-5 first:border-t-0 first:pt-0">
+                <li key={item._id} className="flex gap-4 border-t border-border py-5 first:border-t-0 first:pt-0">
+                  {item.featuredImage?.asset && (
+                    <div className="relative mt-1 aspect-square w-20 flex-shrink-0 self-start overflow-hidden bg-parchment">
+                      <Image
+                        src={urlFor(item.featuredImage as SanityImage).width(160).height(160).fit("crop").url()}
+                        alt=""
+                        fill
+                        sizes="80px"
+                        className="object-cover"
+                      />
+                    </div>
+                  )}
+                  <div className="min-w-0">
                   <p className="text-sm font-semibold text-gold-dark">
                     {categoryLabels[item.category] ?? item.category}
                     <span className="mx-2 text-charcoal-muted" aria-hidden="true">/</span>
@@ -114,6 +142,7 @@ export function FeaturedAnnouncementSection({
                   {item.excerpt && (
                     <p className="mt-2 line-clamp-2 text-base leading-relaxed text-charcoal-light">{item.excerpt}</p>
                   )}
+                  </div>
                 </li>
               ))}
             </ul>

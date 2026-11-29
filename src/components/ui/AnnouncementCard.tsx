@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { urlFor } from "@/sanity/lib/image";
 import { parseDateString } from "@/lib/dates";
 import { categoryLabels } from "@/lib/constants";
 
@@ -9,6 +11,7 @@ type Announcement = {
   excerpt: string | null;
   category: string;
   publishedAt: string;
+  featuredImage?: { asset?: { _ref: string } | null; alt?: string | null } | null;
 };
 
 export function AnnouncementCard({
@@ -16,8 +19,22 @@ export function AnnouncementCard({
 }: {
   announcement: Announcement;
 }) {
+  const image = announcement.featuredImage?.asset ? announcement.featuredImage : null;
+
   return (
-    <article className="bg-white border border-border p-6 card-premium group">
+    <article className="bg-white border border-border card-premium group overflow-hidden">
+      {image && (
+        <div className="relative aspect-video overflow-hidden bg-parchment">
+          <Image
+            src={urlFor(image as Parameters<typeof urlFor>[0]).width(720).height(405).fit("crop").url()}
+            alt={image.alt ?? ""}
+            fill
+            sizes="(min-width: 1024px) 30vw, (min-width: 768px) 45vw, 100vw"
+            className="object-cover transition-transform duration-700 ease-(--ease-out) group-hover:scale-[1.03] motion-reduce:transition-none"
+          />
+        </div>
+      )}
+      <div className="p-6">
       <div className="flex items-center gap-3 mb-3">
         <span className="text-sm font-semibold text-burgundy">
           {categoryLabels[announcement.category] ?? announcement.category}
@@ -47,6 +64,7 @@ export function AnnouncementCard({
           {announcement.excerpt}
         </p>
       )}
+      </div>
     </article>
   );
 }
