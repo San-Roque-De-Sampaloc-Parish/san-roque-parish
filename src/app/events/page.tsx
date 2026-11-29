@@ -30,7 +30,6 @@ export default async function EventsPage() {
     <>
       <Breadcrumbs items={[{ name: "Events" }]} />
       <PageHero
-        eyebrow="Community Gatherings"
         title="Parish Events"
         subtitle="Gatherings, celebrations, and community activities."
       />

@@ -119,7 +119,7 @@ export default async function ColumbariumPage() {
       {hasInformation && (
         <Section bg="warm">
           <Container>
-            <SectionHeading eyebrow="Columbarium" title="Columbarium Information" centered={false} />
+            <SectionHeading title="Columbarium Information" centered={false} />
             <div className="max-w-3xl mx-auto space-y-8">
               {columbarium?.locationDescription && (
                 <div>
@@ -154,7 +154,7 @@ export default async function ColumbariumPage() {
         <ScrollReveal>
           <Section bg="default">
             <Container>
-              <SectionHeading eyebrow="Remembrance" title="Niche &amp; Memorial Options" />
+              <SectionHeading title="Niche &amp; Memorial Options" />
               <div className="max-w-4xl mx-auto space-y-10">
                 {nicheOptions.map((option, i) => {
                   const hasImage = Boolean(option.image?.asset);
@@ -261,7 +261,7 @@ export default async function ColumbariumPage() {
       {hasPricingSection && (
         <Section bg="white">
           <Container>
-            <SectionHeading eyebrow="Information" title="Pricing &amp; Reservation" />
+            <SectionHeading title="Pricing &amp; Reservation" />
             <div className="max-w-2xl mx-auto">
               {hasPricingInfo && (
                 <div className="text-center mb-10">
@@ -317,7 +317,7 @@ export default async function ColumbariumPage() {
       {/* How to Inquire */}
       <Section bg="warm">
         <Container>
-          <SectionHeading eyebrow="Next Steps" title="How to Inquire" />
+          <SectionHeading title="How to Inquire" />
           <div className="max-w-2xl mx-auto text-center">
             {inquirySteps.length > 0 ? (
               <ol className="text-left space-y-6 mb-10">
@@ -356,7 +356,7 @@ export default async function ColumbariumPage() {
       {hasVisitingInfo && (
         <Section bg="default">
           <Container>
-            <SectionHeading eyebrow="Plan Your Visit" title="Visiting Information" />
+            <SectionHeading title="Visiting Information" />
             <div className="max-w-none mx-auto grid grid-cols-1 md:grid-cols-2 gap-0 border border-border overflow-hidden bg-white">
               <div className="p-8 md:p-10 space-y-6">
                 {settings?.address && (
@@ -426,7 +426,7 @@ export default async function ColumbariumPage() {
         <ScrollReveal>
           <Section bg="warm">
             <Container>
-              <SectionHeading eyebrow="In Photographs" title="Gallery" />
+              <SectionHeading title="Gallery" />
 
               {gallery.length === 1 && (
                 <div className="max-w-4xl mx-auto border border-border overflow-hidden bg-white">
@@ -500,7 +500,7 @@ export default async function ColumbariumPage() {
       {hasFaqs && (
         <Section bg="default">
           <Container>
-            <SectionHeading eyebrow="Questions" title="Frequently Asked Questions" />
+            <SectionHeading title="Frequently Asked Questions" />
             <div className="max-w-3xl mx-auto bg-white border border-border px-6 md:px-8">
               {faqs.map((item) => (
                 <details

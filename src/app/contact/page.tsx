@@ -41,7 +41,6 @@ export default async function ContactPage({
     <>
       <Breadcrumbs items={[{ name: "Contact" }]} />
       <PageHero
-        eyebrow="Get in Touch"
         title="Contact Us"
         subtitle="We welcome your questions, prayer intentions, and visits. Reach out to us anytime."
       />
@@ -51,7 +50,6 @@ export default async function ContactPage({
       <Section bg="default">
         <Container>
           <SectionHeading
-            eyebrow="Get in Touch"
             title="Parish Office"
             subtitle="Visit us or contact us through any of the channels below."
           />
@@ -192,7 +190,6 @@ export default async function ContactPage({
           <Section bg="warm">
           <Container>
             <SectionHeading
-              eyebrow="Stay Connected"
               title="Follow Us Online"
               subtitle="Join our parish community on social media for updates, reflections, and live-streamed Masses."
             />
@@ -285,7 +282,6 @@ export default async function ContactPage({
       <Section bg={hasSocials ? "default" : "warm"}>
         <Container>
           <SectionHeading
-            eyebrow="Send a Message"
             title="Contact Form"
             subtitle="Fill out the form below and we will get back to you as soon as possible."
           />

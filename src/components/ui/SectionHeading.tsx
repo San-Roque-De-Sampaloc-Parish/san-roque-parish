@@ -1,29 +1,18 @@
 export function SectionHeading({
   title,
   subtitle,
-  eyebrow,
   centered = true,
   light = false,
   size = "default",
 }: {
   title: string;
   subtitle?: string;
-  eyebrow?: string;
   centered?: boolean;
   light?: boolean;
   size?: "default" | "large";
 }) {
   return (
     <div className={`mb-8 md:mb-10 ${centered ? "text-center" : ""}`}>
-      {eyebrow && (
-        <p
-          className={`mb-3 font-serif text-lg italic md:text-xl ${
-            light ? "text-gold-light" : "text-gold-dark"
-          }`}
-        >
-          {eyebrow}
-        </p>
-      )}
       <h2
         className={`font-medium leading-[1.08] tracking-[-0.01em] ${
           size === "large"

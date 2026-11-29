@@ -1,7 +1,6 @@
 import Link from "next/link";
 import { toPlainText } from "@portabletext/react";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/motion/Reveal";
 import type { BlockContent } from "../../../sanity.types";
 
 export function SacramentsSection({
@@ -19,9 +18,9 @@ export function SacramentsSection({
   return (
     <section className="bg-ivory py-16 md:py-24">
       <Container>
-        <Reveal>
+        <div>
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-16">
-          <div data-motion="text" className="lg:col-span-4">
+          <div className="lg:col-span-4">
             <h2 className="heading-display">The Sacraments</h2>
             <p className="lede mt-5">
               Requirements, schedules, and how to arrange each sacrament with the parish office.
@@ -37,7 +36,7 @@ export function SacramentsSection({
               return (
                 <li
                   key={sac._id}
-                  data-motion="item"
+                 
                   className="group relative grid grid-cols-[1fr_auto] items-center gap-6 border-b border-charcoal/20 py-6 transition-colors hover:bg-ivory/60 md:px-4 md:py-8"
                 >
                   <div>
@@ -71,7 +70,7 @@ export function SacramentsSection({
             })}
           </ul>
         </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

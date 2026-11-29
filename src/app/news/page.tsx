@@ -30,7 +30,6 @@ export default async function NewsPage() {
     <>
       <Breadcrumbs items={[{ name: "News" }]} />
       <PageHero
-        eyebrow="Parish Publication"
         title="Parish News"
         subtitle="Announcements, updates, and stories from our parish community."
       />

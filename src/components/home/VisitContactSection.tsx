@@ -1,5 +1,4 @@
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/motion/Reveal";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ExternalMediaGate } from "@/components/consent/ExternalMediaGate";
 import { isRedundantScheduleLabel } from "@/lib/schedule";
@@ -30,9 +29,9 @@ export function VisitContactSection({
   return (
     <section id="contact" className="scroll-mt-20 bg-ivory py-16 md:py-24">
       <Container>
-        <Reveal>
+        <div>
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
-          <div data-motion="text" className="lg:col-span-5">
+          <div className="lg:col-span-5">
             <h2 className="heading-display">Find Us</h2>
 
             {settings.address && (
@@ -93,7 +92,7 @@ export function VisitContactSection({
             )}
           </div>
 
-          <div data-motion="item" className="lg:col-span-7">
+          <div className="lg:col-span-7">
             {hasMap ? (
               <div className="relative h-full min-h-[360px] border border-border bg-parchment md:min-h-[480px]">
                 <ExternalMediaGate
@@ -120,7 +119,7 @@ export function VisitContactSection({
             )}
           </div>
         </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

@@ -37,7 +37,6 @@ export default async function MassSacramentsPage() {
     <>
       <Breadcrumbs items={[{ name: "Mass & Sacraments" }]} />
       <PageHero
-        eyebrow="Worship & Sacraments"
         title="Mass & Sacraments"
         subtitle="Join us in worship and encounter the grace of the sacraments."
         motif="cross"
@@ -47,7 +46,6 @@ export default async function MassSacramentsPage() {
       <Section bg="warm" id="mass-schedule">
         <Container>
           <SectionHeading
-            eyebrow="Holy Mass"
             title="Mass & Confession Schedule"
           />
 
@@ -138,7 +136,6 @@ export default async function MassSacramentsPage() {
         <Section bg="default">
           <Container>
             <SectionHeading
-              eyebrow="Sacred Rites"
               title="The Sacraments"
               subtitle="Learn about the sacraments celebrated at our parish."
             />

@@ -20,7 +20,6 @@ export default async function PrivacyPage() {
     <>
       <Breadcrumbs items={[{ name: "Privacy Notice" }]} />
       <PageHero
-        eyebrow="Your Information"
         title="Privacy Notice"
         subtitle="How we handle what you share with us through this website."
       />

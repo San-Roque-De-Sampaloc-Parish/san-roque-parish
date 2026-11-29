@@ -30,7 +30,6 @@ export default async function AboutPage() {
     <>
       <Breadcrumbs items={[{ name: "About" }]} />
       <PageHero
-        eyebrow="Who We Are"
         title="About Our Parish"
         subtitle="A Catholic community of faith, worship, and service in Sampaloc, Manila."
       />
@@ -42,7 +41,6 @@ export default async function AboutPage() {
             <div className="md:flex gap-12 items-start">
               <div className="md:w-3/5">
                 <SectionHeading
-                  eyebrow="Our Community"
                   title="Welcome to San Roque Parish"
                   centered={false}
                 />
@@ -88,7 +86,6 @@ export default async function AboutPage() {
         <Section bg="warm">
           <Container>
             <SectionHeading
-              eyebrow="Leadership"
               title="Our Clergy"
               subtitle="The priests and leaders who serve our parish community."
             />
@@ -185,7 +182,6 @@ export default async function AboutPage() {
         <Section bg="warm">
           <Container>
             <SectionHeading
-              eyebrow="Visit Us"
               title="Parish Information"
             />
 

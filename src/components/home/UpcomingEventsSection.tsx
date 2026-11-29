@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { urlFor } from "@/sanity/lib/image";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/motion/Reveal";
 import { parseDateString } from "@/lib/dates";
 
 type SanityImage = { asset?: { _ref: string } | null; alt?: string | null } | null;
@@ -31,12 +30,12 @@ export function UpcomingEventsSection({
   return (
     <section className="bg-ivory-warm py-16 md:py-24">
       <Container>
-        <Reveal>
+        <div>
         <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-          <div data-motion="text">
+          <div>
             <h2 className="heading-display">Upcoming Events</h2>
           </div>
-          <Link data-motion="text" href="/events" className="link-quiet self-start md:self-auto">
+          <Link href="/events" className="link-quiet self-start md:self-auto">
             Parish calendar
           </Link>
         </div>
@@ -44,7 +43,7 @@ export function UpcomingEventsSection({
         <div className={`grid grid-cols-1 gap-8 ${poster ? "lg:grid-cols-12 lg:gap-12" : ""}`}>
           {poster && (
             <figure className="lg:col-span-5">
-              <div data-motion="image" className="relative aspect-4/3 overflow-hidden border border-gold/40 lg:aspect-6/5">
+              <div className="relative aspect-4/3 overflow-hidden border border-gold/40 lg:aspect-6/5">
                 <Image
                   src={urlFor(poster as Parameters<typeof urlFor>[0]).width(960).height(800).fit("crop").url()}
                   alt={poster.alt ?? ""}
@@ -65,7 +64,7 @@ export function UpcomingEventsSection({
               return (
                 <li
                   key={event._id}
-                  data-motion="item"
+                 
                   className={`group relative grid grid-cols-[4.5rem_1fr] items-baseline gap-5 border-b border-charcoal/20 py-6 md:grid-cols-[5.5rem_1fr] ${poster ? "" : "md:border-t md:[&:nth-child(n+3)]:border-t-0"}`}
                 >
                   <time dateTime={event.startDate} className="text-burgundy">
@@ -98,7 +97,7 @@ export function UpcomingEventsSection({
             })}
           </ul>
         </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

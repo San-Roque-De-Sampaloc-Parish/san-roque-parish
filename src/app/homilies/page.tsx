@@ -30,7 +30,6 @@ export default async function HomiliesPage() {
     <>
       <Breadcrumbs items={[{ name: "Homilies" }]} />
       <PageHero
-        eyebrow="Scripture & Reflection"
         title="Homilies"
         subtitle="Reflections on Scripture from our parish celebrations."
       />

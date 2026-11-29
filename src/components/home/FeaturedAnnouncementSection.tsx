@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/motion/Reveal";
 import { parseDateString } from "@/lib/dates";
 import { categoryLabels } from "@/lib/constants";
 
@@ -43,19 +42,19 @@ export function FeaturedAnnouncementSection({
   return (
     <section className="bg-ivory py-16 md:py-24">
       <Container>
-        <Reveal>
+        <div>
         <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-          <div data-motion="text">
+          <div>
             <h2 className="heading-display">Announcements</h2>
           </div>
-          <Link data-motion="text" href="/news" className="link-quiet self-start md:self-auto">
+          <Link href="/news" className="link-quiet self-start md:self-auto">
             All parish news
           </Link>
         </div>
 
         <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <article
-            data-motion="item"
+           
             className={`group grid grid-cols-1 content-start gap-y-4 md:grid-cols-[auto_1fr] md:gap-x-10 ${
               single ? "lg:col-span-12 lg:grid-cols-[auto_minmax(0,7fr)_minmax(0,5fr)] lg:gap-x-14" : "lg:col-span-8"
             }`}
@@ -96,7 +95,7 @@ export function FeaturedAnnouncementSection({
           {!single && (
             <ul className="lg:col-span-4 lg:border-l lg:border-border lg:pl-10">
               {rest.map((item) => (
-                <li key={item._id} data-motion="item" className="border-t border-border py-5 first:border-t-0 first:pt-0">
+                <li key={item._id} className="border-t border-border py-5 first:border-t-0 first:pt-0">
                   <p className="text-sm font-semibold text-gold-dark">
                     {categoryLabels[item.category] ?? item.category}
                     <span className="mx-2 text-charcoal-muted" aria-hidden="true">/</span>
@@ -120,7 +119,7 @@ export function FeaturedAnnouncementSection({
             </ul>
           )}
         </div>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

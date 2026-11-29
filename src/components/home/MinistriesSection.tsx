@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { urlFor } from "@/sanity/lib/image";
 import { Container } from "@/components/ui/Container";
-import { Reveal } from "@/components/motion/Reveal";
 
 type Ministry = {
   _id: string;
@@ -21,7 +20,7 @@ function MinistryFigure({ ministry, lead = false }: { ministry: Ministry; lead?:
       href={`/ministries#${ministry.slug}`}
       className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
     >
-      <span data-motion="image" className={`relative block overflow-hidden bg-parchment ${lead ? "aspect-4/3 lg:aspect-4/5" : "aspect-4/3"}`}>
+      <span className={`relative block overflow-hidden bg-parchment ${lead ? "aspect-4/3 lg:aspect-4/5" : "aspect-4/3"}`}>
         {image ? (
           <Image
             src={urlFor(image as Parameters<typeof urlFor>[0]).width(w).height(h).fit("crop").url()}
@@ -60,25 +59,25 @@ export function MinistriesSection({ ministries }: { ministries: Ministry[] }) {
   return (
     <section className="bg-ivory py-16 md:py-24">
       <Container>
-        <Reveal>
+        <div>
         <div className="mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between">
-          <div data-motion="text">
+          <div>
             <h2 className="heading-display">Our Ministries</h2>
           </div>
-          <Link data-motion="text" href="/ministries" className="link-quiet self-start md:self-auto">
+          <Link href="/ministries" className="link-quiet self-start md:self-auto">
             All ministries and how to join
           </Link>
         </div>
 
         <ul className="grid grid-cols-1 gap-x-10 gap-y-12 lg:grid-cols-12">
-          <li data-motion="item" className="lg:col-span-6">
+          <li className="lg:col-span-6">
             <MinistryFigure ministry={lead} lead />
           </li>
           {rest.length > 0 && (
             <li className="lg:col-span-6">
               <ul className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2">
                 {rest.map((ministry) => (
-                  <li key={ministry._id} data-motion="item">
+                  <li key={ministry._id}>
                     <MinistryFigure ministry={ministry} />
                   </li>
                 ))}
@@ -86,7 +85,7 @@ export function MinistriesSection({ ministries }: { ministries: Ministry[] }) {
             </li>
           )}
         </ul>
-        </Reveal>
+        </div>
       </Container>
     </section>
   );

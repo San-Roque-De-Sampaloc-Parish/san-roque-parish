@@ -27,7 +27,6 @@ export default async function MinistriesPage() {
     <>
       <Breadcrumbs items={[{ name: "Ministries" }]} />
       <PageHero
-        eyebrow="Parish Life"
         title="Ministries"
         subtitle="Our parish community serves through various ministries and organizations."
       />
@@ -42,7 +41,6 @@ export default async function MinistriesPage() {
           ) : (
             <div className="max-w-4xl mx-auto">
               <SectionHeading
-                eyebrow="Our Community"
                 title="Parish Ministries"
                 subtitle="Get involved in the life of our parish."
               />

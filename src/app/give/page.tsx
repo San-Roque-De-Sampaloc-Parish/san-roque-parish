@@ -26,7 +26,6 @@ export default async function GivePage() {
     <>
       <Breadcrumbs items={[{ name: "Support the Parish" }]} />
       <PageHero
-        eyebrow="Stewardship"
         title="Support the Parish"
         subtitle="Your generosity sustains our community of faith and service."
       />
@@ -35,7 +34,6 @@ export default async function GivePage() {
       <Section bg="default">
         <Container>
           <SectionHeading
-            eyebrow="Stewardship"
             title="Giving Back"
             subtitle="As members of a parish family, we are called to share our time, talent, and treasure in service of God and one another."
           />
@@ -56,7 +54,6 @@ export default async function GivePage() {
       <Section bg="warm">
         <Container>
           <SectionHeading
-            eyebrow="How to Give"
             title="Giving Information"
           />
           <div className="max-w-3xl mx-auto">
@@ -83,7 +80,6 @@ export default async function GivePage() {
       <Section bg="default">
         <Container>
           <SectionHeading
-            eyebrow="Beyond Financial Giving"
             title="Other Ways to Support"
             subtitle="There are many meaningful ways to contribute to the life of the parish."
           />

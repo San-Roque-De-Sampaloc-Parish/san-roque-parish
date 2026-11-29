@@ -5,7 +5,6 @@ import { PARISH_SETTINGS_QUERY } from "@/sanity/lib/queries/parish";
 import { PortableTextRenderer } from "@/components/ui/PortableTextRenderer";
 import { CookiePreferencesButton } from "@/components/consent/CookiePreferencesButton";
 import { toTelHref } from "@/lib/phone";
-import { Reveal } from "@/components/motion/Reveal";
 
 const quickLinks = [
   { href: "/mass-sacraments", label: "Mass & Sacraments" },
@@ -33,9 +32,9 @@ export async function Footer() {
         aria-hidden="true"
       />
 
-      <Reveal className="container-parish pt-14 pb-12 md:pt-20">
+      <div className="container-parish pt-14 pb-12 md:pt-20">
         {/* Masthead */}
-        <div data-motion="text" className="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end md:justify-between">
+        <div className="flex flex-col gap-6 border-b border-white/10 pb-10 md:flex-row md:items-end md:justify-between">
           <div className="flex items-center gap-5">
             <Image
               src="/logo.png"
@@ -60,7 +59,7 @@ export async function Footer() {
         </div>
 
         <div className="grid grid-cols-1 gap-10 pt-10 sm:grid-cols-2 lg:grid-cols-12 lg:gap-12">
-          <div data-motion="item" className="lg:col-span-3">
+          <div className="lg:col-span-3">
             <h2 className={footerHeading}>Visit</h2>
             {settings?.address && (
               <p className="text-base leading-relaxed text-white/85">{settings.address}</p>
@@ -87,7 +86,7 @@ export async function Footer() {
             </ul>
           </div>
 
-          <nav data-motion="item" className="lg:col-span-4" aria-label="Footer">
+          <nav className="lg:col-span-4" aria-label="Footer">
             <h2 className={footerHeading}>Explore</h2>
             <ul className="grid grid-cols-2 gap-x-6">
               {quickLinks.map((link) => (
@@ -100,7 +99,7 @@ export async function Footer() {
             </ul>
           </nav>
 
-          <div data-motion="item" className="lg:col-span-2">
+          <div className="lg:col-span-2">
             <h2 className={footerHeading}>Connect</h2>
             <ul>
               {settings?.facebookUrl && (
@@ -131,7 +130,7 @@ export async function Footer() {
           </div>
 
           {settings?.footerInfo && (
-            <div data-motion="item" className="sm:col-span-2 lg:col-span-3">
+            <div className="sm:col-span-2 lg:col-span-3">
               <h2 className={footerHeading}>Parish Information</h2>
               <div className="text-base [&_a]:text-gold-light [&_a]:hover:text-white [&_p]:mb-2 [&_p]:text-white/80">
                 <PortableTextRenderer value={settings.footerInfo} />
@@ -139,7 +138,7 @@ export async function Footer() {
             </div>
           )}
         </div>
-      </Reveal>
+      </div>
 
       <div className="border-t border-white/10">
         <div className="container-parish py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-center text-sm text-white/70 sm:text-left">
