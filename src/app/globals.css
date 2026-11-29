@@ -254,19 +254,9 @@ body {
 }
 
 /* ── Site header: transparent over a page's dark hero, solid once scrolled ──
-   Colours are registered custom properties so a scroll-linked animation can
-   interpolate them. Never put a color transition on anything that reads
-   --hdr-*: Chrome leaves such transitions stuck on stale colours. Default values are the solid header, which is what pages
-   without a [data-hero] and browsers without scroll timelines get. */
-
-@property --hdr-bg { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --hdr-border { syntax: '<color>'; inherits: true; initial-value: transparent; }
-@property --hdr-brand { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --hdr-muted { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --hdr-link { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --hdr-accent { syntax: '<color>'; inherits: true; initial-value: black; }
-@property --hdr-blur { syntax: '<length>'; inherits: true; initial-value: 0px; }
-@property --hdr-scrim { syntax: '<number>'; inherits: true; initial-value: 0; }
+   Two states only, switched by HeaderScrollState (html[data-scrolled]); no
+   scroll-linked fade, which some browsers left half-way (dark text on the photo).
+   Defaults below are the solid header, used by pages without a [data-hero]. */
 
 :root {
   --header-h: 67px; /* 2px gold rule + 64px bar + 1px border */
@@ -303,35 +293,15 @@ body:has([data-hero]) .site-header {
   margin-bottom: calc(-1 * var(--header-h));
 }
 
-@supports (animation-timeline: scroll()) {
-  body:has([data-hero]) .site-header {
-    animation: headerSolidify linear both;
-    animation-timeline: scroll(root);
-    animation-range: 0 100px;
-  }
-}
-
-/* Background fades across the whole range; text holds white, then flips
-   quickly mid-way so it never sits grey-on-grey. */
-@keyframes headerSolidify {
-  0% {
-    --hdr-bg: transparent;
-    --hdr-border: transparent;
-    --hdr-blur: 0px;
-    --hdr-scrim: 1;
-  }
-  0%, 40% {
-    --hdr-brand: #fff;
-    --hdr-muted: rgb(255 255 255 / 0.8);
-    --hdr-link: rgb(255 255 255 / 0.92);
-    --hdr-accent: var(--color-gold-light);
-  }
-  60%, 100% {
-    --hdr-brand: var(--color-burgundy);
-    --hdr-muted: var(--color-charcoal-muted);
-    --hdr-link: var(--color-charcoal-light);
-    --hdr-accent: var(--color-burgundy);
-  }
+html:not([data-scrolled]) body:has([data-hero]) .site-header {
+  --hdr-bg: transparent;
+  --hdr-border: transparent;
+  --hdr-blur: 0px;
+  --hdr-scrim: 1;
+  --hdr-brand: #fff;
+  --hdr-muted: rgb(255 255 255 / 0.8);
+  --hdr-link: rgb(255 255 255 / 0.92);
+  --hdr-accent: var(--color-gold-light);
 }
 
 /* ── Premium surface effects ── */

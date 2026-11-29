@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { MobileMenuTrigger } from "./MobileMenuTrigger";
 import { DesktopNav } from "./DesktopNav";
+import { HeaderScrollState } from "./HeaderScrollState";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -30,13 +31,15 @@ const mobileNavLinks = [
 export function Header() {
   return (
     <header className="site-header sticky top-0 z-50">
+      <HeaderScrollState />
       <div
         className="h-0.5"
         style={{ background: "linear-gradient(90deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light), var(--color-gold), var(--color-gold-dark))" }}
         aria-hidden="true"
       />
       <div className="site-header-bar relative isolate border-b border-(--hdr-border) bg-(--hdr-bg) backdrop-blur-(--hdr-blur)">
-        <div className="container-parish flex items-center justify-between h-16 md:h-[4.5rem]">
+        {/* Full window width (not the 90rem content column), so wide screens don't strand the nav in the middle. */}
+        <div className="flex h-16 w-full items-center justify-between px-4 sm:px-6 md:h-[4.5rem] lg:px-8 2xl:px-12">
           <Link href="/" className="flex min-h-11 items-center gap-3 group">
             {/* Official parish seal; decorative here because the name is set beside it. */}
             <Image
