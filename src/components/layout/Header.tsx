@@ -2,7 +2,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { MobileMenuTrigger } from "./MobileMenuTrigger";
 import { DesktopNav } from "./DesktopNav";
-import { HeaderScrollState } from "./HeaderScrollState";
 
 const navLinks = [
   { href: "/", label: "Home" },
@@ -31,7 +30,6 @@ const mobileNavLinks = [
 export function Header() {
   return (
     <header className="site-header sticky top-0 z-50">
-      <HeaderScrollState />
       <div
         className="h-0.5"
         style={{ background: "linear-gradient(90deg, var(--color-gold-dark), var(--color-gold), var(--color-gold-light), var(--color-gold), var(--color-gold-dark))" }}
@@ -54,7 +52,7 @@ export function Header() {
               <span className="whitespace-nowrap text-base md:text-lg font-semibold font-serif text-(--hdr-brand) leading-tight group-hover:text-(--hdr-accent)">
                 San Roque Parish
               </span>
-              <span className="whitespace-nowrap text-[10px] uppercase tracking-[0.15em] text-(--hdr-muted) hidden sm:block leading-none">
+              <span className="whitespace-nowrap text-[11px] uppercase tracking-[0.14em] text-(--hdr-muted) hidden sm:block leading-none">
                 Sampaloc, Manila
               </span>
             </div>
@@ -64,7 +62,7 @@ export function Header() {
             <DesktopNav links={navLinks} />
             <Link
               href="/give"
-              className="ml-2 xl:ml-3 inline-flex items-center justify-center px-5 py-2.5 text-[13px] font-semibold uppercase tracking-wider bg-gold text-charcoal hover:bg-gold-light hover:shadow-[0_6px_16px_-8px_rgb(122_101_41/0.7)] active:scale-[0.97] transition-[background-color,box-shadow,transform] duration-(--duration-fast) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="ml-2 xl:ml-3 inline-flex min-h-11 items-center justify-center rounded-full px-5 py-2 text-[15px] font-semibold bg-gold text-charcoal hover:bg-gold-light hover:shadow-[0_6px_16px_-8px_rgb(122_101_41/0.7)] active:scale-[0.97] transition-[background-color,box-shadow,transform] duration-(--duration-fast) ease-(--ease-out) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               Donate
             </Link>

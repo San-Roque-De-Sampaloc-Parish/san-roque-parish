@@ -12,7 +12,6 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { getFileUrl } from "@/sanity/lib/file";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 
 export const metadata: Metadata = {
   title: "Mass & Sacraments",
@@ -92,7 +91,7 @@ export default async function MassSacramentsPage() {
               )}
 
               {hasWeekday && (
-                <div className="bg-white border border-border p-8 card-premium">
+                <div className="rounded-2xl bg-white border border-border p-8 card-premium">
                   <ScheduleDisplay
                     schedules={settings!.weekdayMassSchedule}
                     title="Weekday Mass"
@@ -101,7 +100,7 @@ export default async function MassSacramentsPage() {
               )}
 
               {hasSaturday && (
-                <div className="bg-white border border-border p-8 card-premium">
+                <div className="rounded-2xl bg-white border border-border p-8 card-premium">
                   <ScheduleDisplay
                     schedules={settings!.saturdayMassSchedule}
                     title="Saturday Mass"
@@ -110,7 +109,7 @@ export default async function MassSacramentsPage() {
               )}
 
               {hasConfession && (
-                <div className="bg-white border border-border p-8 card-premium">
+                <div className="rounded-2xl bg-white border border-border p-8 card-premium">
                   <ScheduleDisplay
                     schedules={settings!.confessionSchedule}
                     title="Confession"
@@ -131,7 +130,6 @@ export default async function MassSacramentsPage() {
       {/* Sacraments */}
       {sacraments.length > 0 && (
         <>
-          <SectionDivider bg="ivory" />
           <ScrollReveal>
         <Section bg="default">
           <Container>
@@ -170,7 +168,7 @@ export default async function MassSacramentsPage() {
                         <h3 className="text-sm font-semibold text-gold-dark mb-4">
                           Requirements
                         </h3>
-                        <div className="bg-parchment border border-border-light border-l-2 border-l-gold/50 p-6 md:p-7">
+                        <div className="rounded-2xl bg-parchment border border-border-light p-6 md:p-7">
                           <PortableTextRenderer value={sac.requirements} />
                         </div>
                       </div>
@@ -233,7 +231,6 @@ export default async function MassSacramentsPage() {
         </>
       )}
 
-      <SectionDivider bg="white" />
 
       {/* Columbarium — a contextual pointer to a related but distinct page;
           not presented as a sacrament. */}
@@ -262,7 +259,6 @@ export default async function MassSacramentsPage() {
         </Section>
       </ScrollReveal>
 
-      <SectionDivider bg="ivory-warm" />
 
       {/* Parish Office */}
       <ScrollReveal>

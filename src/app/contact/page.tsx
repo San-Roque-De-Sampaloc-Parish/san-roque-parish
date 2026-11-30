@@ -10,7 +10,6 @@ import { ScheduleDisplay } from "@/components/ui/ScheduleDisplay";
 import { ContactForm } from "@/components/ui/ContactForm";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 import { ExternalMediaGate } from "@/components/consent/ExternalMediaGate";
 import { isGoogleMapsEmbedUrl } from "@/lib/googleMaps";
 
@@ -55,7 +54,7 @@ export default async function ContactPage({
           />
 
           <div className="max-w-none mx-auto">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-border overflow-hidden bg-white">
+            <div className="rounded-2xl grid grid-cols-1 md:grid-cols-2 gap-0 border border-border overflow-hidden bg-white">
               {/* Contact info column */}
               <div className="p-8 md:p-10 space-y-8">
                 {hasContactDetails && (
@@ -166,7 +165,7 @@ export default async function ContactPage({
                       href={settings.googleMapsUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center px-7 py-3 text-sm font-medium tracking-wide uppercase transition-colors border border-burgundy text-burgundy hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                      className="inline-flex items-center justify-center px-7 py-3 rounded-full text-base font-semibold transition-colors border border-burgundy text-burgundy hover:bg-burgundy hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                     >
                       Get Directions
                     </a>
@@ -186,7 +185,6 @@ export default async function ContactPage({
       {/* Social & Connect */}
       {hasSocials && (
         <>
-          <SectionDivider bg="ivory-warm" />
           <Section bg="warm">
           <Container>
             <SectionHeading
@@ -200,7 +198,7 @@ export default async function ContactPage({
                   href={settings.facebookUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-white border border-border p-8 text-center hover:border-burgundy/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                  className="rounded-2xl group bg-white border border-border p-8 text-center hover:border-burgundy/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                 >
                   <svg
                     className="w-8 h-8 mx-auto mb-4 text-burgundy"
@@ -225,7 +223,7 @@ export default async function ContactPage({
                   href={settings.youtubeUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-white border border-border p-8 text-center hover:border-burgundy/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                  className="rounded-2xl group bg-white border border-border p-8 text-center hover:border-burgundy/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                 >
                   <svg
                     className="w-8 h-8 mx-auto mb-4 text-burgundy"
@@ -250,7 +248,7 @@ export default async function ContactPage({
                   href={settings.messengerUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group bg-white border border-border p-8 text-center hover:border-burgundy/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+                  className="rounded-2xl group bg-white border border-border p-8 text-center hover:border-burgundy/30 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
                 >
                   <svg
                     className="w-8 h-8 mx-auto mb-4 text-burgundy"
@@ -272,10 +270,8 @@ export default async function ContactPage({
             </div>
           </Container>
           </Section>
-          <SectionDivider bg="ivory" />
         </>
       )}
-      {!hasSocials && <SectionDivider bg="ivory-warm" />}
 
       {/* Contact Form */}
       <ScrollReveal>

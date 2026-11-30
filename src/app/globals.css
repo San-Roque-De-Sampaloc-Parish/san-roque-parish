@@ -71,8 +71,11 @@ body {
 
 /* Base layer, so a font-sans utility on a heading still wins. */
 @layer base {
+  /* Modern sans headings; EB Garamond stays as the accent (times, dates, scripture). */
   h1, h2, h3, h4, h5, h6 {
-    font-family: var(--font-serif), ui-serif, Georgia, serif;
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.02em;
   }
 
   /* Keep short headings composed without changing their reading order. */
@@ -85,11 +88,11 @@ body {
 /* ── Editorial display type (EB Garamond has a small x-height, so it runs large) ── */
 
 .heading-display {
-  font-family: var(--font-serif), ui-serif, Georgia, serif;
-  font-weight: 500;
-  font-size: clamp(2.375rem, 1.6rem + 3vw, 4rem);
-  line-height: 1.04;
-  letter-spacing: -0.012em;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  font-size: clamp(2.125rem, 1.5rem + 2.6vw, 3.5rem);
+  line-height: 1.08;
+  letter-spacing: -0.03em;
   color: var(--color-charcoal);
 }
 
@@ -254,8 +257,8 @@ body {
 }
 
 /* ── Site header: transparent over a page's dark hero, solid once scrolled ──
-   Two states only, switched by HeaderScrollState (html[data-scrolled]); no
-   scroll-linked fade, which some browsers left half-way (dark text on the photo).
+   Two states only, switched by the inline script in layout.tsx (html[data-at-top]);
+   no scroll-linked fade, which some browsers left half-way (dark text on the photo).
    Defaults below are the solid header, used by pages without a [data-hero]. */
 
 :root {
@@ -293,7 +296,7 @@ body:has([data-hero]) .site-header {
   margin-bottom: calc(-1 * var(--header-h));
 }
 
-html:not([data-scrolled]) body:has([data-hero]) .site-header {
+html[data-at-top] body:has([data-hero]) .site-header {
   --hdr-bg: transparent;
   --hdr-border: transparent;
   --hdr-blur: 0px;
@@ -380,25 +383,6 @@ html:not([data-scrolled]) body:has([data-hero]) .site-header {
 
 .accent-line-animated {
   animation: expandWidth 0.8s cubic-bezier(0.22, 1, 0.36, 1) 0.2s both;
-}
-
-/* ── Ornamental divider ── */
-
-.section-ornament {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  padding: 0;
-  height: 1px;
-}
-
-.section-ornament::before,
-.section-ornament::after {
-  content: '';
-  height: 1px;
-  width: 3rem;
-  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,7 +1,7 @@
 import Link from "next/link";
 
 const base =
-  "inline-flex items-center justify-center px-7 py-3 text-sm font-medium tracking-wide uppercase transition-[color,background-color,border-color,transform] duration-(--duration-fast) ease-(--ease-out) active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2";
+  "inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-base font-semibold transition-[color,background-color,border-color,transform] duration-(--duration-fast) ease-(--ease-out) active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2";
 
 const variants = {
   primary:

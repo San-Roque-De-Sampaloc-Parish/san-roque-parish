@@ -115,7 +115,7 @@ function PreferencesPanel({
   return (
     <div
       ref={panelRef}
-      className="fixed inset-x-4 bottom-4 md:inset-x-auto md:bottom-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-md bg-ivory shadow-2xl border border-border"
+      className="rounded-2xl fixed inset-x-4 bottom-4 md:inset-x-auto md:bottom-auto md:top-1/2 md:left-1/2 md:-translate-x-1/2 md:-translate-y-1/2 md:w-full md:max-w-md bg-ivory shadow-2xl border border-border"
     >
       <div className="h-0.5 bg-gold" aria-hidden="true" />
       <div className="flex items-center justify-between px-5 h-14 border-b border-border">
@@ -158,7 +158,7 @@ function PreferencesPanel({
               protection.
             </p>
           </div>
-          <span className="shrink-0 mt-0.5 text-sm font-semibold text-charcoal-muted border border-border px-2.5 py-1">
+          <span className="shrink-0 mt-0.5 text-sm font-semibold text-charcoal-muted rounded-full border border-border px-2.5 py-1">
             Always On
           </span>
         </div>
@@ -196,7 +196,7 @@ function PreferencesPanel({
         <button
           type="button"
           onClick={handleSave}
-          className="inline-flex items-center justify-center px-6 py-2.5 text-sm font-medium tracking-wide uppercase bg-burgundy text-white hover:bg-burgundy-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+          className="inline-flex items-center justify-center px-6 py-2.5 rounded-full text-base font-semibold bg-burgundy text-white hover:bg-burgundy-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
         >
           Save Preferences
         </button>

@@ -5,6 +5,7 @@ export const PARISH_SETTINGS_QUERY = defineQuery(`
     parishName,
     shortDescription,
     aboutStory,
+    aboutImage,
     address,
     phone,
     email,

@@ -102,7 +102,7 @@ export default async function HomilyDetailPage({ params }: Props) {
                 <p className="text-sm font-semibold text-gold-dark mb-3">
                   Watch
                 </p>
-                <div className="border border-border bg-ivory-warm p-2.5 md:p-3">
+                <div className="rounded-2xl border border-border bg-ivory-warm p-2.5 md:p-3">
                   <div className="relative w-full pb-[56.25%] bg-charcoal overflow-hidden">
                     {youtubeId && (
                       <iframe
@@ -131,7 +131,7 @@ export default async function HomilyDetailPage({ params }: Props) {
 
             {/* Non-embeddable video link */}
             {homily.videoUrl && !hasEmbed && (
-              <div className="mb-10 bg-ivory-warm border border-border p-6 flex items-center gap-4">
+              <div className="rounded-2xl mb-10 bg-ivory-warm border border-border p-6 flex items-center gap-4">
                 <div className="w-10 h-10 bg-burgundy rounded-full flex items-center justify-center flex-shrink-0">
                   <svg className="w-5 h-5 text-white" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M8 5v14l11-7z" />
@@ -153,7 +153,7 @@ export default async function HomilyDetailPage({ params }: Props) {
 
             {/* Thumbnail (shown only if no video embed) */}
             {hasThumbnail && !hasEmbed && (
-              <div className="mb-10 border border-border overflow-hidden">
+              <div className="rounded-2xl mb-10 border border-border overflow-hidden">
                 <Image
                   src={urlFor(homily.thumbnail!).width(960).height(540).url()}
                   alt={homily.thumbnail!.alt ?? homily.title}

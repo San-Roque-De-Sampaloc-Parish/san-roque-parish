@@ -20,7 +20,7 @@ function MinistryFigure({ ministry, lead = false }: { ministry: Ministry; lead?:
       href={`/ministries#${ministry.slug}`}
       className="group block focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
     >
-      <span className={`relative block overflow-hidden bg-parchment ${lead ? "aspect-4/3 lg:aspect-4/5" : "aspect-4/3"}`}>
+      <span className={`relative block overflow-hidden rounded-2xl bg-parchment ${lead ? "aspect-4/3 lg:aspect-4/5" : "aspect-4/3"}`}>
         {image ? (
           <Image
             src={urlFor(image as Parameters<typeof urlFor>[0]).width(w).height(h).fit("crop").url()}
@@ -37,7 +37,7 @@ function MinistryFigure({ ministry, lead = false }: { ministry: Ministry; lead?:
       </span>
       <span className="mt-4 block border-t border-gold/50 pt-3">
         <span
-          className={`block font-serif font-medium leading-snug text-charcoal transition-colors group-hover:text-burgundy ${
+          className={`block font-semibold leading-snug tracking-[-0.02em] text-charcoal transition-colors group-hover:text-burgundy ${
             lead ? "text-3xl md:text-4xl" : "text-xl md:text-2xl"
           }`}
         >

@@ -10,9 +10,8 @@ type ScheduleArray = Array<{ _key: string } & ScheduleEntry> | null;
 function SundayPanel({ schedules }: { schedules: NonNullable<ScheduleArray> }) {
   const title = "Sunday Mass";
   return (
-    <div data-motion="item" className="relative bg-burgundy p-6 text-white sm:p-7 md:p-10 lg:col-span-5">
-      <div data-motion="line" className="absolute inset-x-6 top-0 h-0.5 bg-gold sm:inset-x-7 md:inset-x-10" aria-hidden="true" />
-      <h3 className="font-serif text-3xl font-medium md:text-4xl">{title}</h3>
+    <div data-motion="item" className="relative overflow-hidden rounded-2xl bg-burgundy p-6 text-white sm:p-7 md:p-10 lg:col-span-5">
+      <h3 className="text-3xl font-semibold md:text-4xl">{title}</h3>
       <ul className="mt-6 space-y-6">
         {schedules.map((entry) => {
           const showLabel = !isRedundantScheduleLabel(entry.label, title);
@@ -43,7 +42,7 @@ function TimetableRow({ title, schedules }: { title: string; schedules: Schedule
   const hasData = schedules && schedules.length > 0;
   return (
     <div data-motion="item" className="grid grid-cols-1 gap-2 border-t border-charcoal/15 py-6 first:border-t-0 first:pt-0 sm:grid-cols-[11rem_1fr] sm:gap-6 lg:first:pt-1">
-      <h3 className="font-serif text-2xl font-medium text-charcoal">{title}</h3>
+      <h3 className="text-2xl font-semibold text-charcoal">{title}</h3>
       {hasData ? (
         <ul className="space-y-3">
           {schedules.map((entry) => {

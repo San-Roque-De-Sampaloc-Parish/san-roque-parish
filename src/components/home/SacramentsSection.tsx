@@ -40,7 +40,7 @@ export function SacramentsSection({
                   className="group relative grid grid-cols-[1fr_auto] items-center gap-6 border-b border-charcoal/20 py-6 transition-colors hover:bg-ivory/60 md:px-4 md:py-8"
                 >
                   <div>
-                    <h3 className="font-serif text-3xl font-medium text-charcoal md:text-4xl">
+                    <h3 className="text-2xl font-semibold text-charcoal md:text-3xl">
                       {/* The ::after overlay makes the whole row the click target while the link's name stays just the sacrament. */}
                       <Link
                         href={`/mass-sacraments#${sac.slug}`}

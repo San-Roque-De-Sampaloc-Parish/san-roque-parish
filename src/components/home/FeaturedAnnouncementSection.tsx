@@ -78,7 +78,7 @@ export function FeaturedAnnouncementSection({
             </time>
             <div>
               {featured.featuredImage?.asset && (
-                <div className="relative mb-6 aspect-video overflow-hidden bg-parchment">
+                <div className="relative mb-6 aspect-video overflow-hidden rounded-2xl bg-parchment">
                   <Image
                     src={urlFor(featured.featuredImage as SanityImage).width(1200).height(675).fit("crop").url()}
                     alt={featured.featuredImage.alt ?? ""}
@@ -91,7 +91,7 @@ export function FeaturedAnnouncementSection({
               <p className="mb-3 text-base font-semibold text-gold-dark">
                 {categoryLabels[featured.category] ?? featured.category}
               </p>
-              <h3 className="font-serif text-3xl font-medium leading-tight text-charcoal md:text-[2.5rem]">
+              <h3 className="text-3xl font-semibold leading-tight text-charcoal md:text-[2.5rem]">
                 <Link
                   href={`/news/${featured.slug}`}
                   className="transition-colors hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"
@@ -113,7 +113,7 @@ export function FeaturedAnnouncementSection({
               {rest.map((item) => (
                 <li key={item._id} className="flex gap-4 border-t border-border py-5 first:border-t-0 first:pt-0">
                   {item.featuredImage?.asset && (
-                    <div className="relative mt-1 aspect-square w-20 flex-shrink-0 self-start overflow-hidden bg-parchment">
+                    <div className="relative mt-1 aspect-square w-20 flex-shrink-0 self-start overflow-hidden rounded-xl bg-parchment">
                       <Image
                         src={urlFor(item.featuredImage as SanityImage).width(160).height(160).fit("crop").url()}
                         alt=""
@@ -131,7 +131,7 @@ export function FeaturedAnnouncementSection({
                       {formatLong(item.publishedAt)}
                     </time>
                   </p>
-                  <h3 className="mt-1 font-serif text-xl font-medium leading-snug text-charcoal">
+                  <h3 className="mt-1 text-xl font-semibold leading-snug text-charcoal">
                     <Link
                       href={`/news/${item.slug}`}
                       className="transition-colors hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"

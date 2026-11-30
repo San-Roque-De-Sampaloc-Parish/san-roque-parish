@@ -85,7 +85,7 @@ export default async function EventDetailPage({ params }: Props) {
               {/* Main Content */}
               <div className="lg:col-span-2">
                 {hasPoster && (
-                  <div className="mb-8 border border-border overflow-hidden">
+                  <div className="rounded-2xl mb-8 border border-border overflow-hidden">
                     <Image
                       src={urlFor(event.poster!).width(800).height(450).url()}
                       alt={event.poster!.alt ?? event.title}
@@ -113,7 +113,7 @@ export default async function EventDetailPage({ params }: Props) {
 
               {/* Sidebar — editorial metadata rail */}
               <aside className="lg:col-span-1">
-                <div className="bg-ivory-warm border border-border p-6">
+                <div className="rounded-2xl bg-ivory-warm border border-border p-6">
                   <h2 className="text-sm font-semibold text-gold-dark mb-4">
                     Event Details
                   </h2>
@@ -153,7 +153,7 @@ export default async function EventDetailPage({ params }: Props) {
                       Status
                     </h3>
                     <span
-                      className={`inline-block text-xs font-semibold uppercase tracking-wider px-3 py-1 ${
+                      className={`inline-block rounded-full text-sm font-semibold px-3 py-1 ${
                         String(event.status) === "upcoming" || String(event.status) === "ongoing"
                           ? "bg-burgundy text-white"
                           : String(event.status) === "cancelled"

@@ -44,7 +44,7 @@ export default async function HomiliesPage() {
           ) : (
             <ScrollReveal className="max-w-none mx-auto">
               {featured && (
-                <article className={`bg-white border border-border overflow-hidden ${rest.length > 0 ? "mb-12" : ""}`}>
+                <article className={`rounded-2xl bg-white border border-border overflow-hidden ${rest.length > 0 ? "mb-12" : ""}`}>
                   <div className="md:flex">
                     <div className="md:w-2 bg-burgundy flex-shrink-0" aria-hidden="true" />
                     <div className="p-8 md:p-10 flex-1">

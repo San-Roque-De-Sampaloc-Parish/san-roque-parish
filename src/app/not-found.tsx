@@ -31,7 +31,7 @@ export default function NotFound() {
             404
           </p>
 
-          <h1 className="text-3xl md:text-4xl font-semibold font-serif text-charcoal leading-tight">
+          <h1 className="text-3xl md:text-4xl font-semibold text-charcoal leading-tight">
             Page Not Found
           </h1>
 

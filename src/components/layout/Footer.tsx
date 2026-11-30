@@ -52,7 +52,7 @@ export async function Footer() {
           </div>
           <Link
             href="/give"
-            className="inline-flex min-h-11 items-center justify-center self-start bg-gold px-6 py-3 text-sm font-semibold uppercase tracking-wider text-charcoal transition-colors hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:self-auto"
+            className="inline-flex min-h-11 items-center justify-center self-start bg-gold px-6 py-3 rounded-full text-base font-semibold text-charcoal transition-colors hover:bg-gold-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold md:self-auto"
           >
             Support the Parish
           </Link>

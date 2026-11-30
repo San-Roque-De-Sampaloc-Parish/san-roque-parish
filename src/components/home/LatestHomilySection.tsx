@@ -28,7 +28,7 @@ export function LatestHomilySection({
       <Container>
         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-16">
           {thumbnail && (
-            <div className="relative aspect-3/2 overflow-hidden border border-gold/40 lg:col-span-6">
+            <div className="relative aspect-3/2 overflow-hidden rounded-2xl lg:col-span-6">
               <Image
                 src={urlFor(thumbnail as Parameters<typeof urlFor>[0]).width(1200).height(800).fit("crop").url()}
                 alt={thumbnail.alt ?? ""}
@@ -43,7 +43,7 @@ export function LatestHomilySection({
             {homily.liturgicalOccasion && (
               <p className="mb-3 text-base font-semibold text-burgundy">{homily.liturgicalOccasion}</p>
             )}
-            <h2 className="font-serif text-[clamp(2rem,1.5rem+2vw,3rem)] font-medium leading-[1.08] text-charcoal">
+            <h2 className="text-[clamp(2rem,1.5rem+2vw,3rem)] font-semibold leading-[1.08] text-charcoal">
               <Link
                 href={href}
                 className="transition-colors hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy"

@@ -123,7 +123,7 @@ export function MobileNav({
             <Link
               href="/give"
               onClick={onClose}
-              className="flex items-center justify-center w-full px-4 py-3 text-sm font-semibold uppercase tracking-wider bg-gold text-charcoal hover:bg-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+              className="flex items-center justify-center w-full rounded-full px-4 py-3 text-base font-semibold bg-gold text-charcoal hover:bg-gold-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
             >
               Donate
             </Link>
@@ -139,7 +139,7 @@ export function MobileNav({
                     href={link.href}
                     onClick={onClose}
                     aria-current={current ? "page" : undefined}
-                    className={`flex min-h-11 items-center border-l-2 px-4 py-3 text-sm font-medium uppercase tracking-wider rounded transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${current ? "border-gold-dark bg-burgundy/5 text-burgundy" : "border-transparent text-charcoal hover:text-burgundy hover:bg-burgundy/5"}`}
+                    className={`flex min-h-11 items-center border-l-2 px-4 py-3 text-base font-medium rounded-lg transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${current ? "border-gold-dark bg-burgundy/5 text-burgundy" : "border-transparent text-charcoal hover:text-burgundy hover:bg-burgundy/5"}`}
                   >
                     {link.label}
                   </Link>

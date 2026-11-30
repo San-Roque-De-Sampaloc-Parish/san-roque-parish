@@ -76,7 +76,7 @@ export function PageHero({
             )}
 
             <h1
-              className={`max-w-3xl font-serif font-medium leading-[1.05] tracking-[-0.012em] ${
+              className={`max-w-3xl font-semibold leading-[1.05] tracking-[-0.035em] ${
                 compact
                   ? "text-[clamp(2.25rem,1.7rem+2.2vw,3.25rem)]"
                   : "text-[clamp(2.5rem,1.6rem+3.6vw,4.5rem)]"

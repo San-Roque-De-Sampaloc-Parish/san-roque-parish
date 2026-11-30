@@ -73,7 +73,7 @@ export function HeroSection({
             <p className="hero-rise mb-3 font-serif text-xl italic text-gold-light [animation-delay:80ms] md:text-2xl">
               Welcome to
             </p>
-            <h1 className="hero-rise mb-7 [animation-delay:180ms] max-w-3xl font-serif text-[clamp(2.75rem,1.8rem+4.2vw,5.25rem)] font-medium leading-none tracking-[-0.015em] text-white">
+            <h1 className="hero-rise mb-7 [animation-delay:180ms] max-w-3xl text-[clamp(2.75rem,1.8rem+4.2vw,5.25rem)] font-semibold leading-none tracking-[-0.035em] text-white">
               {settings?.parishName ?? "San Roque de Sampaloc Parish"}
             </h1>
             {settings?.shortDescription ? (
@@ -95,14 +95,14 @@ export function HeroSection({
                 Mass Schedule
               </ButtonLink>
               <ButtonLink
-                href="#contact"
+                href={settings ? "#contact" : "/contact"}
                 variant="outline-light"
                 className="w-full sm:w-auto"
               >
                 Plan Your Visit
               </ButtonLink>
             </div>
-            {(sundayTimes.length > 0 || settings?.address) && (
+            {(sundayTimes.length > 0 || settings?.address || phoneHref) && (
               <dl className="hero-rise hero-rule relative mt-10 grid max-w-xl grid-cols-1 gap-6 pt-6 [animation-delay:540ms] sm:grid-cols-[minmax(0,3fr)_minmax(0,2fr)] sm:gap-8">
                 {sundayTimes.length > 0 && (
                   <div>
@@ -116,9 +116,10 @@ export function HeroSection({
                     </dd>
                   </div>
                 )}
-                {settings?.address && (
+                {(settings?.address || phoneHref) && (
                   <div className="sm:border-l sm:border-white/25 sm:pl-8">
                     <dt className="mb-2 text-base font-semibold text-gold-light">Find us</dt>
+                    {settings?.address && (
                     <dd>
                       <a
                         href="#contact"
@@ -127,6 +128,7 @@ export function HeroSection({
                         {settings.address}
                       </a>
                     </dd>
+                    )}
                     {phoneHref && (
                       <dd>
                         <a

@@ -43,7 +43,7 @@ export function UpcomingEventsSection({
         <div className={`grid grid-cols-1 gap-8 ${poster ? "lg:grid-cols-12 lg:gap-12" : ""}`}>
           {poster && (
             <figure className="lg:col-span-5">
-              <div className="relative aspect-4/3 overflow-hidden border border-gold/40 lg:aspect-6/5">
+              <div className="relative aspect-4/3 overflow-hidden rounded-2xl lg:aspect-6/5">
                 <Image
                   src={urlFor(poster as Parameters<typeof urlFor>[0]).width(960).height(800).fit("crop").url()}
                   alt={poster.alt ?? ""}
@@ -74,7 +74,7 @@ export function UpcomingEventsSection({
                     </span>
                   </time>
                   <div className="min-w-0">
-                    <h3 className="font-serif text-2xl font-medium leading-snug text-charcoal">
+                    <h3 className="text-2xl font-semibold leading-snug text-charcoal">
                       {/* The ::after overlay makes the whole row the click target. */}
                       <Link
                         href={`/events/${event.slug}`}
@@ -86,7 +86,7 @@ export function UpcomingEventsSection({
                     {(event.startTime || event.location) && (
                       <p className="mt-2 text-base text-charcoal-light">
                         {event.startTime}
-                        {event.endTime && ` – ${event.endTime}`}
+                        {event.startTime && event.endTime && ` – ${event.endTime}`}
                         {event.startTime && event.location && <span className="mx-2 text-gold-dark" aria-hidden="true">·</span>}
                         {event.location}
                       </p>

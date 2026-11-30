@@ -8,7 +8,6 @@ import { EventCard } from "@/components/ui/EventCard";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 
 export const metadata: Metadata = {
   title: "Parish Events",
@@ -61,7 +60,6 @@ export default async function EventsPage() {
                 </ScrollReveal>
               )}
 
-              {upcoming.length > 0 && past.length > 0 && <SectionDivider bg="ivory" />}
 
               {/* Past Events */}
               {past.length > 0 && (

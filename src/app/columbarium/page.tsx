@@ -15,7 +15,6 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ScheduleDisplay } from "@/components/ui/ScheduleDisplay";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 
 export const metadata: Metadata = {
   title: "Columbarium",
@@ -95,7 +94,7 @@ export default async function ColumbariumPage() {
                     <div className="mt-6 h-px w-12 bg-gold/60" aria-hidden="true" />
                   </div>
                   {columbarium?.introductionImage?.asset && (
-                    <div className="mt-8 md:mt-0 md:w-2/5 border border-border overflow-hidden">
+                    <div className="rounded-2xl mt-8 md:mt-0 md:w-2/5 border border-border overflow-hidden">
                       <Image
                         src={urlFor(columbarium.introductionImage).width(640).height(800).url()}
                         alt={columbarium.introductionImage.alt ?? ""}
@@ -113,7 +112,6 @@ export default async function ColumbariumPage() {
         </ScrollReveal>
       )}
 
-      {hasIntroduction && hasInformation && <SectionDivider bg="ivory-warm" />}
 
       {/* Columbarium Information — only parish-confirmed structured facts. */}
       {hasInformation && (
@@ -146,7 +144,6 @@ export default async function ColumbariumPage() {
         </Section>
       )}
 
-      {(hasIntroduction || hasInformation) && hasNicheOptions && <SectionDivider bg="white" />}
 
       {/* Niche / Memorial Options — presented as respectful information,
           never as a pricing table or product grid. */}
@@ -193,7 +190,7 @@ export default async function ColumbariumPage() {
                     return (
                       <div
                         key={option._key}
-                        className="bg-white border border-border p-6 md:p-8"
+                        className="rounded-2xl bg-white border border-border p-6 md:p-8"
                       >
                         <h3 className="text-lg font-semibold text-charcoal mb-1">
                           {option.name}
@@ -219,7 +216,7 @@ export default async function ColumbariumPage() {
                       key={option._key}
                       className={`md:flex md:gap-10 md:items-center ${isReversed ? "md:flex-row-reverse" : ""}`}
                     >
-                      <div className="md:w-2/5 flex-shrink-0 mb-6 md:mb-0 border border-border overflow-hidden">
+                      <div className="rounded-2xl md:w-2/5 flex-shrink-0 mb-6 md:mb-0 border border-border overflow-hidden">
                         <Image
                           src={urlFor(option.image!).width(560).height(700).url()}
                           alt={option.image!.alt ?? option.name ?? ""}
@@ -254,7 +251,6 @@ export default async function ColumbariumPage() {
         </ScrollReveal>
       )}
 
-      {hasPricingSection && <SectionDivider bg="white" />}
 
       {/* Pricing & Reservation — dignified informational presentation,
           never a price tag or table. */}
@@ -312,7 +308,6 @@ export default async function ColumbariumPage() {
         </Section>
       )}
 
-      <SectionDivider bg="ivory-warm" />
 
       {/* How to Inquire */}
       <Section bg="warm">
@@ -350,14 +345,13 @@ export default async function ColumbariumPage() {
         </Container>
       </Section>
 
-      {hasVisitingInfo && <SectionDivider bg="white" />}
 
       {/* Visiting Information */}
       {hasVisitingInfo && (
         <Section bg="default">
           <Container>
             <SectionHeading title="Visiting Information" />
-            <div className="max-w-none mx-auto grid grid-cols-1 md:grid-cols-2 gap-0 border border-border overflow-hidden bg-white">
+            <div className="rounded-2xl max-w-none mx-auto grid grid-cols-1 md:grid-cols-2 gap-0 border border-border overflow-hidden bg-white">
               <div className="p-8 md:p-10 space-y-6">
                 {settings?.address && (
                   <div>
@@ -419,7 +413,6 @@ export default async function ColumbariumPage() {
         </Section>
       )}
 
-      {hasGallery && <SectionDivider bg="ivory-warm" />}
 
       {/* Gallery */}
       {hasGallery && (
@@ -429,7 +422,7 @@ export default async function ColumbariumPage() {
               <SectionHeading title="Gallery" />
 
               {gallery.length === 1 && (
-                <div className="max-w-4xl mx-auto border border-border overflow-hidden bg-white">
+                <div className="rounded-2xl max-w-4xl mx-auto border border-border overflow-hidden bg-white">
                   <div className="relative aspect-[3/2]">
                     <Image
                       src={urlFor(gallery[0]).width(1600).height(1067).url()}
@@ -444,7 +437,7 @@ export default async function ColumbariumPage() {
 
               {gallery.length === 2 && (
                 <div className="max-w-none mx-auto grid grid-cols-5 gap-4 md:gap-6">
-                  <div className="col-span-3 relative aspect-[4/3] border border-border overflow-hidden bg-white">
+                  <div className="rounded-2xl col-span-3 relative aspect-[4/3] border border-border overflow-hidden bg-white">
                     <Image
                       src={urlFor(gallery[0]).width(960).height(720).url()}
                       alt={gallery[0].alt ?? ""}
@@ -453,7 +446,7 @@ export default async function ColumbariumPage() {
                       className="object-cover"
                     />
                   </div>
-                  <div className="col-span-2 relative aspect-[3/4] border border-border overflow-hidden bg-white">
+                  <div className="rounded-2xl col-span-2 relative aspect-[3/4] border border-border overflow-hidden bg-white">
                     <Image
                       src={urlFor(gallery[1]).width(640).height(853).url()}
                       alt={gallery[1].alt ?? ""}
@@ -470,7 +463,7 @@ export default async function ColumbariumPage() {
                   {gallery.slice(0, 6).map((photo, i) => (
                     <div
                       key={photo._key}
-                      className={`relative border border-border overflow-hidden bg-white ${
+                      className={`rounded-2xl relative border border-border overflow-hidden bg-white ${
                         i === 0 ? "col-span-2 row-span-2" : ""
                       }`}
                     >
@@ -494,14 +487,13 @@ export default async function ColumbariumPage() {
         </ScrollReveal>
       )}
 
-      {hasFaqs && <SectionDivider bg="white" />}
 
       {/* FAQ */}
       {hasFaqs && (
         <Section bg="default">
           <Container>
             <SectionHeading title="Frequently Asked Questions" />
-            <div className="max-w-3xl mx-auto bg-white border border-border px-6 md:px-8">
+            <div className="rounded-2xl max-w-3xl mx-auto bg-white border border-border px-6 md:px-8">
               {faqs.map((item) => (
                 <details
                   key={item._key}
@@ -534,7 +526,6 @@ export default async function ColumbariumPage() {
         </Section>
       )}
 
-      <SectionDivider bg="ivory-warm" />
 
       {/* Contact / Inquiry CTA */}
       <Section bg="warm" spacing="compact">

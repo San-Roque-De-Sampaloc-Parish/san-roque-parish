@@ -52,7 +52,7 @@ function ReviewCard({ review }: { review: GoogleReview }) {
   const reviewText = review.text?.text;
 
   return (
-    <article className="bg-white border border-border p-6 flex flex-col card-premium">
+    <article className="rounded-2xl bg-white border border-border p-6 flex flex-col card-premium">
       <div className="flex items-center gap-2 mb-3">
         <StarRating rating={review.rating} />
       </div>

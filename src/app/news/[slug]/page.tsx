@@ -76,7 +76,7 @@ export default async function NewsDetailPage({ params }: Props) {
             </div>
 
             {hasImage && (
-              <div className="mb-10 border border-border overflow-hidden">
+              <div className="rounded-2xl mb-10 border border-border overflow-hidden">
                 <Image
                   src={urlFor(announcement.featuredImage!).width(960).height(480).url()}
                   alt={announcement.featuredImage!.alt ?? announcement.title}

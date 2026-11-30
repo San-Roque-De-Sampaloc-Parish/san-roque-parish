@@ -38,13 +38,13 @@ export function VisitContactSection({
               <div className="mt-8">
                 <h3 className={labelClass}>Location</h3>
                 <p className="font-serif text-2xl leading-snug text-charcoal md:text-[1.75rem]">{settings.address}</p>
-                {settings.googleMapsUrl && (
-                  <div className="mt-5">
-                    <ButtonLink href={settings.googleMapsUrl} variant="primary" className="w-full sm:w-auto">
-                      Get Directions
-                    </ButtonLink>
-                  </div>
-                )}
+              </div>
+            )}
+            {settings.googleMapsUrl && (
+              <div className="mt-5">
+                <ButtonLink href={settings.googleMapsUrl} variant="primary" className="w-full sm:w-auto">
+                  Get Directions
+                </ButtonLink>
               </div>
             )}
 
@@ -94,7 +94,7 @@ export function VisitContactSection({
 
           <div className="lg:col-span-7">
             {hasMap ? (
-              <div className="relative h-full min-h-[360px] border border-border bg-parchment md:min-h-[480px]">
+              <div className="relative h-full min-h-[360px] overflow-hidden rounded-2xl border border-border bg-parchment md:min-h-[480px]">
                 <ExternalMediaGate
                   title="Google Map"
                   description="Loading this map connects your browser to Google."
@@ -113,7 +113,7 @@ export function VisitContactSection({
                 </ExternalMediaGate>
               </div>
             ) : (
-              <div className="flex h-full min-h-[280px] items-center justify-center border border-border bg-parchment p-8">
+              <div className="rounded-2xl flex h-full min-h-[280px] items-center justify-center border border-border bg-parchment p-8">
                 <p className="text-base text-charcoal-muted">Map coming soon</p>
               </div>
             )}

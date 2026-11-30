@@ -55,7 +55,7 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
                         <Link
                           href={key ? `/news?category=${key}` : "/news"}
                           aria-current={current ? "page" : undefined}
-                          className={`inline-flex min-h-11 items-center border px-5 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
+                          className={`inline-flex min-h-11 items-center rounded-full border px-5 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy ${
                             current
                               ? "border-burgundy bg-burgundy text-white"
                               : "border-border bg-white text-charcoal hover:border-burgundy hover:text-burgundy"
@@ -84,7 +84,7 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
               {/* Featured / Latest */}
               {featured && (
                 <article
-                  className={`bg-white border border-border overflow-hidden md:flex ${
+                  className={`rounded-2xl bg-white border border-border overflow-hidden md:flex ${
                     rest.length > 0 ? "mb-10" : ""
                   }`}
                 >
@@ -102,6 +102,7 @@ export default async function NewsPage({ searchParams }: PageProps<"/news">) {
                           month: "long",
                           day: "numeric",
                           year: "numeric",
+                          timeZone: "Asia/Manila",
                         })}
                       </time>
                     </div>

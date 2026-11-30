@@ -12,7 +12,7 @@ const components: PortableTextComponents = {
       const caption = (value as { caption?: string }).caption;
 
       return (
-        <figure className="my-8 border border-border overflow-hidden shadow-premium">
+        <figure className="rounded-2xl my-8 border border-border overflow-hidden shadow-premium">
           <Image
             src={urlFor(value as Parameters<typeof urlFor>[0])
               .width(900)

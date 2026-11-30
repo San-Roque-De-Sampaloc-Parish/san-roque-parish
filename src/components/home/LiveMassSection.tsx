@@ -24,7 +24,7 @@ export function LiveMassSection({
                 <span className="h-2.5 w-2.5 rounded-full bg-[#E0484F]" aria-hidden="true" />
                 Live now
               </p>
-              <h2 id="live-mass-heading" className="font-serif text-4xl font-medium leading-tight md:text-5xl">
+              <h2 id="live-mass-heading" className="text-4xl font-semibold leading-tight md:text-5xl">
                 {liveStream!.title || "Live Mass"}
               </h2>
               {liveStream!.description && (
@@ -62,7 +62,7 @@ export function LiveMassSection({
     <section className="bg-ivory-warm pb-10 md:pb-14" aria-labelledby="live-mass-heading">
       <Container>
         <div className="flex flex-col gap-2 border-t border-border pt-6 md:flex-row md:items-baseline md:gap-6">
-          <h2 id="live-mass-heading" className="shrink-0 font-serif text-2xl font-medium text-charcoal">
+          <h2 id="live-mass-heading" className="shrink-0 text-2xl font-semibold text-charcoal">
             Live Mass
           </h2>
           <p className="text-base leading-relaxed text-charcoal-light md:text-lg">
@@ -71,7 +71,7 @@ export function LiveMassSection({
               <>
                 Upcoming livestreams are announced on the{" "}
                 <a href={facebookPageUrl} target="_blank" rel="noopener noreferrer" className="link-quiet min-h-0">
-                  parish Facebook page
+                  parish Facebook page<span className="sr-only"> (opens in a new tab)</span>
                 </a>
                 .
               </>

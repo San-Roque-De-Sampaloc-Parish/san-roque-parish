@@ -27,7 +27,7 @@ export function EventCard({
 
   return (
     <article
-      className={`group relative flex h-full flex-col overflow-hidden border border-border bg-white transition-colors ${
+      className={`group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-white transition-colors ${
         interactive ? "hover:border-gold/70" : ""
       }`}
     >
@@ -55,7 +55,7 @@ export function EventCard({
         </span>
       </time>
       <div className="min-w-0 flex-1 p-5 md:p-6">
-        <h3 className="mb-3 font-serif text-2xl font-medium leading-snug text-charcoal">
+        <h3 className="mb-3 text-2xl font-semibold leading-snug text-charcoal">
           {/* The ::after overlay makes the whole card the click target. */}
           <Link
             href={`/events/${event.slug}`}

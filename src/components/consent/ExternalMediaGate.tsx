@@ -65,7 +65,7 @@ export function ExternalMediaGate({
         <button
           type="button"
           onClick={allowExternalMedia}
-          className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 text-sm font-semibold tracking-wide uppercase bg-burgundy text-white hover:bg-burgundy-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+          className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full text-base font-semibold bg-burgundy text-white hover:bg-burgundy-light transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
         >
           {primaryLabel}
         </button>
@@ -74,7 +74,7 @@ export function ExternalMediaGate({
             href={secondaryHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 text-sm font-semibold tracking-wide uppercase border border-burgundy text-burgundy hover:bg-burgundy hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+            className="inline-flex items-center justify-center min-h-11 px-5 py-2.5 rounded-full text-base font-semibold border border-burgundy text-burgundy hover:bg-burgundy hover:text-white transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
           >
             {secondaryLabel}
           </a>

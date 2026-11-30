@@ -48,9 +48,18 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
+      suppressHydrationWarning
       className={`${ebGaramond.variable} ${inter.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
+        {/* Runs before first paint: marks the page top so a hero page's header can go transparent there.
+            Without JS the attribute never appears and the header stays solid (readable). */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "(function(){var r=document.documentElement;function u(){r.toggleAttribute('data-at-top',scrollY<=8)}u();addEventListener('scroll',u,{passive:true})})()",
+          }}
+        />
         <ConsentProvider>
           <ChurchStructuredData settings={settings} />
           <a

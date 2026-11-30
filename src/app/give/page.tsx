@@ -9,7 +9,6 @@ import { PortableTextRenderer } from "@/components/ui/PortableTextRenderer";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 
 export const metadata: Metadata = {
   title: "Support the Parish",
@@ -49,7 +48,6 @@ export default async function GivePage() {
       </Section>
 
       {/* Giving Information from CMS */}
-      <SectionDivider bg="ivory-warm" />
       <ScrollReveal>
       <Section bg="warm">
         <Container>
@@ -58,11 +56,11 @@ export default async function GivePage() {
           />
           <div className="max-w-3xl mx-auto">
             {settings?.givingInfo ? (
-              <div className="bg-white border border-border p-6 md:p-8">
+              <div className="rounded-2xl bg-white border border-border p-6 md:p-8">
                 <PortableTextRenderer value={settings.givingInfo} />
               </div>
             ) : (
-              <div className="bg-white border border-border p-6 md:p-8">
+              <div className="rounded-2xl bg-white border border-border p-6 md:p-8">
                 <p className="text-charcoal-light leading-relaxed text-center">
                   Giving information will be available here once confirmed by the
                   parish.
@@ -75,7 +73,6 @@ export default async function GivePage() {
       </ScrollReveal>
 
       {/* Other Ways to Support */}
-      <SectionDivider bg="ivory" />
       <ScrollReveal delay={80}>
       <Section bg="default">
         <Container>
@@ -172,7 +169,6 @@ export default async function GivePage() {
       </ScrollReveal>
 
       {/* Contact CTA */}
-      <SectionDivider bg="ivory-warm" />
       <Section bg="warm" spacing="compact">
         <Container>
           <div className="max-w-2xl mx-auto text-center">

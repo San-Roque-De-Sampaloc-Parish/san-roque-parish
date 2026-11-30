@@ -60,7 +60,7 @@ export default async function MinistriesPage() {
                         {/* Image */}
                         {hasImage && (
                           <div className="md:w-2/5 flex-shrink-0 mb-6 md:mb-0">
-                            <div className="border border-border overflow-hidden card-premium">
+                            <div className="rounded-2xl border border-border overflow-hidden card-premium">
                               <Image
                                 src={urlFor(ministry.image!).width(480).height(320).url()}
                                 alt={ministry.image!.alt ?? ministry.name}

@@ -22,7 +22,7 @@ export function AnnouncementCard({
   const image = announcement.featuredImage?.asset ? announcement.featuredImage : null;
 
   return (
-    <article className="bg-white border border-border card-premium group overflow-hidden">
+    <article className="rounded-2xl bg-white border border-border card-premium group overflow-hidden">
       {image && (
         <div className="relative aspect-video overflow-hidden bg-parchment">
           <Image
@@ -48,6 +48,7 @@ export function AnnouncementCard({
             month: "long",
             day: "numeric",
             year: "numeric",
+            timeZone: "Asia/Manila",
           })}
         </time>
       </div>

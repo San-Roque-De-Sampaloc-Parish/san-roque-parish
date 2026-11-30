@@ -14,7 +14,7 @@ type Homily = {
 
 export function HomilyCard({ homily }: { homily: Homily }) {
   return (
-    <article className="bg-white border border-border p-6 card-premium group">
+    <article className="rounded-2xl bg-white border border-border p-6 card-premium group">
       <div className="flex items-center gap-3 mb-3">
         {homily.liturgicalOccasion && (
           <span className="text-sm font-semibold text-burgundy bg-gold/15 px-2 py-1">

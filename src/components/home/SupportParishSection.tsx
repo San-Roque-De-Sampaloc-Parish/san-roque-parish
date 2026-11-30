@@ -30,8 +30,8 @@ export function SupportParishSection({
 
           {/* Giving details come only from the CMS (verified by the parish office). */}
           <div className="lg:col-span-6 lg:col-start-7">
-            <div className="border-t-2 border-gold bg-ivory p-7 md:p-10">
-              <h3 className="font-serif text-2xl font-medium text-charcoal">How to give</h3>
+            <div className="rounded-2xl border border-gold/40 bg-ivory p-7 md:p-10">
+              <h3 className="text-2xl font-semibold text-charcoal">How to give</h3>
               <div className="mt-4 text-lg [&_p:last-child]:mb-0">
                 {settings?.givingInfo ? (
                   <PortableTextRenderer value={settings.givingInfo} />

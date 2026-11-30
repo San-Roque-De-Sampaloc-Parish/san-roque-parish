@@ -36,7 +36,7 @@ export default function Error({
             Error
           </p>
 
-          <h1 className="text-3xl md:text-4xl font-semibold font-serif text-charcoal leading-tight">
+          <h1 className="text-3xl md:text-4xl font-semibold text-charcoal leading-tight">
             Something Went Wrong
           </h1>
 
@@ -51,7 +51,7 @@ export default function Error({
             <button
               type="button"
               onClick={() => retry()}
-              className="inline-flex items-center justify-center px-7 py-3 text-sm font-medium tracking-wide uppercase transition-colors bg-burgundy text-white hover:bg-burgundy-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+              className="inline-flex items-center justify-center px-7 py-3 rounded-full text-base font-semibold transition-colors bg-burgundy text-white hover:bg-burgundy-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
             >
               Try Again
             </button>

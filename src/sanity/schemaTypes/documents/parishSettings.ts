@@ -40,6 +40,22 @@ export const parishSettings = defineType({
       type: 'blockContent',
       group: 'general',
     }),
+    defineField({
+      name: 'aboutImage',
+      title: 'About Page Photo',
+      description: 'Shown beside "Our Story" on the About page in an arched frame. Portrait photos of the church or a sacred image work best.',
+      type: 'image',
+      options: {hotspot: true},
+      group: 'general',
+      fields: [
+        defineField({
+          name: 'alt',
+          type: 'string',
+          title: 'Alt Text',
+          description: 'Briefly describe the photo for screen readers and search engines.',
+        }),
+      ],
+    }),
 
     // Contact
     defineField({

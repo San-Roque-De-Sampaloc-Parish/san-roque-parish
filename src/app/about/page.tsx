@@ -12,7 +12,6 @@ import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ScheduleDisplay } from "@/components/ui/ScheduleDisplay";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 import { toTelHref } from "@/lib/phone";
 
 export const metadata: Metadata = {
@@ -35,14 +34,15 @@ export default async function AboutPage() {
         subtitle="A Catholic community of faith, worship, and service in Sampaloc, Manila."
       />
 
-      {/* Our Story */}
+      {/* Our Story: shown only when the parish has written something or added a photo */}
+      {(settings?.shortDescription || settings?.aboutStory || settings?.aboutImage?.asset) && (
       <Section bg="default">
         <Container>
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-            <div className="lg:col-span-7">
+            <div className={settings.aboutImage?.asset ? "lg:col-span-7" : "max-w-3xl lg:col-span-12"}>
               <h2 className="heading-display">Our Story</h2>
-              {settings?.shortDescription && <p className="lede mt-5">{settings.shortDescription}</p>}
-              {settings?.aboutStory && (
+              {settings.shortDescription && <p className="lede mt-5">{settings.shortDescription}</p>}
+              {settings.aboutStory && (
                 <div className="prose-parish mt-6 text-charcoal-light [&_p]:mb-4 [&_p]:leading-relaxed">
                   <PortableTextRenderer value={settings.aboutStory} />
                 </div>
@@ -54,28 +54,29 @@ export default async function AboutPage() {
               </div>
             </div>
 
-            {/* The parish's own reliquary (also the homepage hero), in the Columbarium's arch frame. */}
-            <div className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
-              <div className="relative aspect-[4/5] border border-gold/40 p-2 rounded-t-full">
-                <div className="relative h-full w-full overflow-hidden rounded-t-full">
-                  <Image
-                    src="/hero.png"
-                    alt="Reliquary at San Roque de Sampaloc Parish"
-                    fill
-                    sizes="(min-width: 1024px) 35vw, 384px"
-                    className="object-cover object-[62%_50%]"
-                  />
+            {settings.aboutImage?.asset && (
+              <div className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+                <div className="relative aspect-[4/5] rounded-t-full border border-gold/40 p-2">
+                  <div className="relative h-full w-full overflow-hidden rounded-t-full">
+                    <Image
+                      src={urlFor(settings.aboutImage).width(800).height(1000).fit("crop").url()}
+                      alt={settings.aboutImage.alt ?? ""}
+                      fill
+                      sizes="(min-width: 1024px) 35vw, 384px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </Container>
       </Section>
+      )}
 
       {/* Clergy / Leadership */}
       {clergy.length > 0 && (
         <>
-          <SectionDivider bg="ivory-warm" />
           <ScrollReveal>
         <Section bg="warm">
           <Container>
@@ -93,7 +94,7 @@ export default async function AboutPage() {
                 const hasPhoto = member.photo?.asset;
 
                 return (
-                  <article key={member._id} className="overflow-hidden border border-border bg-white">
+                  <article key={member._id} className="rounded-2xl overflow-hidden border border-border bg-white">
                     <div className="relative aspect-[4/5] bg-parchment">
                       {hasPhoto ? (
                         <Image
@@ -122,7 +123,7 @@ export default async function AboutPage() {
                     </div>
                     <div className="p-7 md:p-8">
                       <p className="mb-2 text-base font-semibold text-gold-dark">{member.position}</p>
-                      <h3 className="mb-4 font-serif text-2xl font-medium text-charcoal md:text-3xl">{member.name}</h3>
+                      <h3 className="mb-4 text-2xl font-semibold text-charcoal md:text-3xl">{member.name}</h3>
                       {member.biography && (
                         <div className="text-base leading-relaxed text-charcoal-light">
                           <PortableTextRenderer value={member.biography} />
@@ -151,7 +152,7 @@ export default async function AboutPage() {
             <div className="max-w-3xl mx-auto">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 {(settings.address || settings.phone || settings.email) && (
-                  <div className="bg-white border border-border p-8">
+                  <div className="rounded-2xl bg-white border border-border p-8">
                     <h3 className="text-sm font-semibold text-gold-dark mb-5">
                       Contact Details
                     </h3>
@@ -187,7 +188,7 @@ export default async function AboutPage() {
                 )}
 
                 {settings.officeHours && settings.officeHours.length > 0 && (
-                  <div className="bg-white border border-border p-8">
+                  <div className="rounded-2xl bg-white border border-border p-8">
                     <ScheduleDisplay schedules={settings.officeHours} title="Office Hours" />
                   </div>
                 )}

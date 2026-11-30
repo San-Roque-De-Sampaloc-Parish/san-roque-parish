@@ -101,6 +101,14 @@ export type ParishSettings = {
   parishName: string;
   shortDescription?: string;
   aboutStory?: BlockContent;
+  aboutImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
   address?: string;
   phone?: string;
   email?: string;
@@ -147,6 +155,22 @@ export type LiveStream = {
   description?: string;
 };
 
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top: number;
+  bottom: number;
+  left: number;
+  right: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x: number;
+  y: number;
+  height: number;
+  width: number;
+};
+
 export type Ministry = {
   _id: string;
   _type: "ministry";
@@ -168,22 +192,6 @@ export type Ministry = {
   contactInfo?: string;
   meetingSchedule?: string;
   order?: number;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top: number;
-  bottom: number;
-  left: number;
-  right: number;
-};
-
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x: number;
-  y: number;
-  height: number;
-  width: number;
 };
 
 export type Homily = {
@@ -510,9 +518,9 @@ export type AllSanitySchemaTypes =
   | Slug
   | ParishSettings
   | LiveStream
-  | Ministry
   | SanityImageCrop
   | SanityImageHotspot
+  | Ministry
   | Homily
   | Faq
   | Event
@@ -1012,12 +1020,13 @@ export type HOMILY_BY_SLUG_QUERY_RESULT = {
 
 // Source: src/sanity/lib/queries/parish.ts
 // Variable: PARISH_SETTINGS_QUERY
-// Query: *[_id == "parishSettings"][0]{    parishName,    shortDescription,    aboutStory,    address,    phone,    email,    officeHours,    sundayMassSchedule,    weekdayMassSchedule,    saturdayMassSchedule,    confessionSchedule,    liveStream,    facebookUrl,    youtubeUrl,    messengerUrl,    googleMapsUrl,    googleMapsEmbedUrl,    givingInfo,    footerInfo  }
+// Query: *[_id == "parishSettings"][0]{    parishName,    shortDescription,    aboutStory,    aboutImage,    address,    phone,    email,    officeHours,    sundayMassSchedule,    weekdayMassSchedule,    saturdayMassSchedule,    confessionSchedule,    liveStream,    facebookUrl,    youtubeUrl,    messengerUrl,    googleMapsUrl,    googleMapsEmbedUrl,    givingInfo,    footerInfo  }
 export type PARISH_SETTINGS_QUERY_RESULT =
   | {
       parishName: null;
       shortDescription: null;
       aboutStory: null;
+      aboutImage: null;
       address: null;
       phone: null;
       email: null;
@@ -1039,6 +1048,14 @@ export type PARISH_SETTINGS_QUERY_RESULT =
       parishName: string;
       shortDescription: string | null;
       aboutStory: BlockContent | null;
+      aboutImage: {
+        asset?: SanityImageAssetReference;
+        media?: unknown;
+        hotspot?: SanityImageHotspot;
+        crop?: SanityImageCrop;
+        alt?: string;
+        _type: "image";
+      } | null;
       address: string | null;
       phone: string | null;
       email: string | null;
@@ -1174,7 +1191,7 @@ declare module "@sanity/client" {
     '\n  *[_type == "homily"] | order(date desc) [0] {\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    celebrant,\n    thumbnail,\n    description,\n    liturgicalOccasion\n  }\n': LATEST_HOMILY_QUERY_RESULT;
     '\n  *[_type == "homily"] | order(date desc) {\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    celebrant,\n    thumbnail,\n    description,\n    liturgicalOccasion,\n    videoUrl\n  }\n': HOMILIES_LIST_QUERY_RESULT;
     '\n  *[_type == "homily" && slug.current == $slug][0] {\n    _id,\n    title,\n    "slug": slug.current,\n    date,\n    celebrant,\n    videoUrl,\n    thumbnail,\n    description,\n    liturgicalOccasion\n  }\n': HOMILY_BY_SLUG_QUERY_RESULT;
-    '\n  *[_id == "parishSettings"][0]{\n    parishName,\n    shortDescription,\n    aboutStory,\n    address,\n    phone,\n    email,\n    officeHours,\n    sundayMassSchedule,\n    weekdayMassSchedule,\n    saturdayMassSchedule,\n    confessionSchedule,\n    liveStream,\n    facebookUrl,\n    youtubeUrl,\n    messengerUrl,\n    googleMapsUrl,\n    googleMapsEmbedUrl,\n    givingInfo,\n    footerInfo\n  }\n': PARISH_SETTINGS_QUERY_RESULT;
+    '\n  *[_id == "parishSettings"][0]{\n    parishName,\n    shortDescription,\n    aboutStory,\n    aboutImage,\n    address,\n    phone,\n    email,\n    officeHours,\n    sundayMassSchedule,\n    weekdayMassSchedule,\n    saturdayMassSchedule,\n    confessionSchedule,\n    liveStream,\n    facebookUrl,\n    youtubeUrl,\n    messengerUrl,\n    googleMapsUrl,\n    googleMapsEmbedUrl,\n    givingInfo,\n    footerInfo\n  }\n': PARISH_SETTINGS_QUERY_RESULT;
     '\n  *[_id == "parishSettings"][0]{\n    liveStream,\n    facebookUrl\n  }\n': LIVE_STREAM_QUERY_RESULT;
     '\n  *[_type == "clergy"] | order(order asc) {\n    _id,\n    name,\n    position,\n    photo,\n    biography,\n    order\n  }\n': CLERGY_LIST_QUERY_RESULT;
     '\n  *[_type == "ministry"] | order(order asc) {\n    _id,\n    name,\n    "slug": slug.current,\n    image,\n    description,\n    coordinator,\n    contactInfo,\n    meetingSchedule,\n    order\n  }\n': MINISTRIES_LIST_QUERY_RESULT;

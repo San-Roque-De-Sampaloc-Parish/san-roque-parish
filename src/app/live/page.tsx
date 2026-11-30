@@ -7,7 +7,6 @@ import { Container } from "@/components/ui/Container";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { LiveMassSection } from "@/components/home/LiveMassSection";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { SectionDivider } from "@/components/ui/SectionDivider";
 
 export const metadata: Metadata = {
   title: "Live Mass",
@@ -44,7 +43,6 @@ export default async function LivePage() {
         facebookPageUrl={liveStreamData?.facebookUrl}
       />
 
-      <SectionDivider bg="ivory-warm" />
 
       <Section bg="warm" spacing="compact">
         <Container>
