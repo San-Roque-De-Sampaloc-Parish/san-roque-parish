@@ -15,7 +15,7 @@ import { PortableTextRenderer } from "@/components/ui/PortableTextRenderer";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ScheduleDisplay } from "@/components/ui/ScheduleDisplay";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
-import { ScrollReveal } from "@/components/ui/ScrollReveal";
+import { toTelHref } from "@/lib/phone";
 
 export const metadata: Metadata = {
   title: "Columbarium",
@@ -25,6 +25,17 @@ export const metadata: Metadata = {
 };
 
 const INQUIRY_HREF = "/contact?subject=Columbarium%20Inquiry";
+
+/** Gallery grid spans: lead photo 2x2, and the last tiles widen so no grid cell is left empty. */
+function galleryTile(i: number, count: number): string {
+  if (i === 0) return "col-span-2 row-span-2";
+  const smalls = count - 1;
+  const last = i === count - 1;
+  const mobile = last && smalls % 2 === 1 ? "col-span-2" : "";
+  // Desktop: four slots sit beside the 2x2 lead; fill them exactly.
+  const desktop = smalls === 2 ? "md:col-span-1 md:row-span-2" : smalls === 3 && last ? "md:col-span-2" : smalls === 5 && last ? "md:col-span-4" : "";
+  return `${mobile} ${desktop}`;
+}
 
 export default async function ColumbariumPage() {
   const [{ data: columbarium }, { data: settings }] = await Promise.all([
@@ -54,10 +65,17 @@ export default async function ColumbariumPage() {
     Boolean(columbarium?.accessibilityNotes) ||
     Boolean(settings?.address) ||
     hasMap;
-  const gallery = columbarium?.gallery ?? [];
+  const introRef = columbarium?.introductionImage?.asset?._ref;
+  // The intro photo already shows above; don't repeat it as the gallery lead.
+  const gallery = (columbarium?.gallery ?? []).filter((photo) => !introRef || photo.asset?._ref !== introRef);
   const hasGallery = gallery.length > 0;
   const faqs = columbarium?.faqs ?? [];
   const hasFaqs = faqs.length > 0;
+
+  const hasIntroImage = Boolean(columbarium?.introductionImage?.asset);
+  const officeTel = settings?.phone ? toTelHref(settings.phone) : null;
+  const officeHours = (settings?.officeHours ?? []).map((entry) => entry.time).filter(Boolean).join(", ");
+  const hasContacts = Boolean(settings?.phone || settings?.email || (columbarium?.contactNumbers?.length ?? 0) > 0);
 
   return (
     <>
@@ -70,6 +88,18 @@ export default async function ColumbariumPage() {
           "A peaceful place of prayer and remembrance for our departed loved ones."
         }
         motif="cross"
+        actions={
+          <>
+            {officeTel && (
+              <ButtonLink href={officeTel} variant="gold" className="w-full sm:w-auto">
+                Call the Parish Office
+              </ButtonLink>
+            )}
+            <ButtonLink href={INQUIRY_HREF} variant="outline-light" className="w-full sm:w-auto">
+              Send an Inquiry
+            </ButtonLink>
+          </>
+        }
         image={
           columbarium?.heroImage?.asset
             ? {
@@ -80,272 +110,201 @@ export default async function ColumbariumPage() {
         }
       />
 
-      {/* Introduction — CMS-only; hidden entirely rather than publishing an
-          unconfirmed claim about the parish's actual facility. */}
-      {hasIntroduction && (
-        <ScrollReveal>
-          <Section bg="default">
-            <Container>
-              <div className="max-w-3xl mx-auto">
-                <div className="md:flex md:gap-12 md:items-start">
-                  <div className={columbarium?.introductionImage?.asset ? "md:w-3/5" : "w-full"}>
-                    <div className="prose-parish text-lg md:text-xl font-serif text-charcoal leading-relaxed">
-                      <PortableTextRenderer value={columbarium!.introduction} />
-                    </div>
-                    <div className="mt-6 h-px w-12 bg-gold/60" aria-hidden="true" />
-                  </div>
-                  {columbarium?.introductionImage?.asset && (
-                    <div className="rounded-2xl mt-8 md:mt-0 md:w-2/5 border border-border overflow-hidden">
-                      <Image
-                        src={urlFor(columbarium.introductionImage).width(640).height(800).url()}
-                        alt={columbarium.introductionImage.alt ?? ""}
-                        width={640}
-                        height={800}
-                        sizes="(min-width: 768px) 360px, 100vw"
-                        className="w-full h-auto"
-                      />
-                    </div>
-                  )}
-                </div>
-              </div>
-            </Container>
-          </Section>
-        </ScrollReveal>
-      )}
-
-
-      {/* Columbarium Information — only parish-confirmed structured facts. */}
-      {hasInformation && (
-        <Section bg="warm">
+      {/* About: CMS-only text and facts; hidden entirely rather than publishing
+          an unconfirmed claim about the parish's facility. */}
+      {(hasIntroduction || hasInformation) && (
+        <Section bg="default">
           <Container>
-            <SectionHeading title="Columbarium Information" centered={false} />
-            <div className="max-w-3xl mx-auto space-y-8">
-              {columbarium?.locationDescription && (
-                <div>
-                  <h3 className="text-sm font-semibold text-gold-dark mb-2">
-                    Location
-                  </h3>
-                  <p className="text-charcoal leading-relaxed">{columbarium.locationDescription}</p>
-                </div>
-              )}
-              {columbarium?.generalInformation && (
-                <div className="text-charcoal-light leading-relaxed [&_p]:mb-4 [&_p:last-child]:mb-0">
-                  <PortableTextRenderer value={columbarium.generalInformation} />
-                </div>
-              )}
-              {columbarium?.availabilityNote && (
-                <div className="border-l-2 border-gold/50 pl-5 py-1">
-                  <p className="text-charcoal-light leading-relaxed italic">
-                    {columbarium.availabilityNote}
-                  </p>
+            <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
+              <div className={hasIntroImage ? "lg:col-span-7" : "max-w-3xl lg:col-span-12"}>
+                <h2 className="heading-display">About the Columbarium</h2>
+                {hasIntroduction && (
+                  <div className="mt-6 text-lg leading-relaxed text-charcoal-light md:text-xl [&_p]:mb-4 [&_p:last-child]:mb-0">
+                    <PortableTextRenderer value={columbarium!.introduction} />
+                  </div>
+                )}
+                {(columbarium?.locationDescription || columbarium?.availabilityNote) && (
+                  <dl className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                    {columbarium?.locationDescription && (
+                      <div className="rounded-2xl border border-border bg-white p-5">
+                        <dt className="text-sm font-semibold text-gold-dark">Location</dt>
+                        <dd className="mt-1 text-base text-charcoal">{columbarium.locationDescription}</dd>
+                      </div>
+                    )}
+                    {columbarium?.availabilityNote && (
+                      <div className="rounded-2xl bg-parchment p-5">
+                        <dt className="text-sm font-semibold text-gold-dark">Availability</dt>
+                        <dd className="mt-1 text-base text-charcoal">{columbarium.availabilityNote}</dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
+              </div>
+              {hasIntroImage && (
+                <div className="mx-auto w-full max-w-sm lg:col-span-5 lg:max-w-none">
+                  <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
+                    <Image
+                      src={urlFor(columbarium!.introductionImage!).width(800).height(1000).fit("crop").url()}
+                      alt={columbarium!.introductionImage!.alt ?? ""}
+                      fill
+                      sizes="(min-width: 1024px) 35vw, 384px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               )}
             </div>
+
+            {columbarium?.generalInformation && (
+              <div className="mt-12 rounded-2xl border border-border bg-white p-7 text-base leading-relaxed text-charcoal-light md:p-10 [&_h3]:mb-4 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:text-charcoal [&_h4]:mb-4 [&_h4]:text-xl [&_h4]:font-semibold [&_h4]:text-charcoal [&_li]:mb-2 [&_li]:break-inside-avoid [&_p]:mb-4 [&_p:last-child]:mb-0 sm:[&_ul]:columns-2 sm:[&_ul]:gap-x-10">
+                <PortableTextRenderer value={columbarium.generalInformation} />
+              </div>
+            )}
           </Container>
         </Section>
       )}
 
-
-      {/* Niche / Memorial Options — presented as respectful information,
-          never as a pricing table or product grid. */}
-      {hasNicheOptions && (
-        <ScrollReveal>
-          <Section bg="default">
-            <Container>
-              <SectionHeading title="Niche &amp; Memorial Options" />
-              <div className="max-w-4xl mx-auto space-y-10">
-                {nicheOptions.map((option, i) => {
-                  const hasImage = Boolean(option.image?.asset);
-                  const metaRows = (
-                    <div className="space-y-1.5">
-                      {option.type && (
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-sm font-semibold text-gold-dark">
-                            Capacity
-                          </span>
-                          <span className="text-sm text-charcoal">{option.type}</span>
-                        </div>
-                      )}
-                      {option.availabilityNote && (
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-sm font-semibold text-gold-dark">
-                            Availability
-                          </span>
-                          <span className="text-sm text-charcoal-light">
-                            {option.availabilityNote}
-                          </span>
-                        </div>
-                      )}
-                      {option.priceNote && (
-                        <div className="flex items-baseline gap-2">
-                          <span className="text-sm font-semibold text-gold-dark">
-                            Price
-                          </span>
-                          <span className="text-sm text-charcoal-light">{option.priceNote}</span>
-                        </div>
-                      )}
-                    </div>
-                  );
-
-                  if (!hasImage) {
-                    return (
-                      <div
-                        key={option._key}
-                        className="rounded-2xl bg-white border border-border p-6 md:p-8"
-                      >
-                        <h3 className="text-lg font-semibold text-charcoal mb-1">
-                          {option.name}
-                        </h3>
-                        {option.description && (
-                          <p className="text-sm text-charcoal-light leading-relaxed mb-3">
-                            {option.description}
-                          </p>
-                        )}
-                        {metaRows}
-                        {option.notes && (
-                          <p className="mt-3 text-sm text-charcoal-muted italic leading-relaxed">
-                            {option.notes}
-                          </p>
-                        )}
-                      </div>
-                    );
-                  }
-
-                  const isReversed = i % 2 === 1;
-                  return (
-                    <div
-                      key={option._key}
-                      className={`md:flex md:gap-10 md:items-center ${isReversed ? "md:flex-row-reverse" : ""}`}
-                    >
-                      <div className="rounded-2xl md:w-2/5 flex-shrink-0 mb-6 md:mb-0 border border-border overflow-hidden">
-                        <Image
-                          src={urlFor(option.image!).width(560).height(700).url()}
-                          alt={option.image!.alt ?? option.name ?? ""}
-                          width={560}
-                          height={700}
-                          sizes="(min-width: 768px) 320px, 100vw"
-                          className="w-full h-auto"
-                        />
-                      </div>
-                      <div className="md:flex-1">
-                        <h3 className="text-xl font-semibold text-charcoal mb-1">
-                          {option.name}
-                        </h3>
-                        {option.description && (
-                          <p className="text-sm text-charcoal-light leading-relaxed mb-3">
-                            {option.description}
-                          </p>
-                        )}
-                        {metaRows}
-                        {option.notes && (
-                          <p className="mt-3 text-sm text-charcoal-muted italic leading-relaxed">
-                            {option.notes}
-                          </p>
-                        )}
-                      </div>
-                    </div>
-                  );
-                })}
+      {/* Gallery, early: families see the place before the details. */}
+      {hasGallery && (
+        <Section bg="warm">
+          <Container>
+            <SectionHeading title="Photos of the Columbarium" />
+            {gallery.length === 1 && (
+              <div className="relative mx-auto aspect-[3/2] max-w-4xl overflow-hidden rounded-2xl">
+                <Image
+                  src={urlFor(gallery[0]).width(1600).height(1067).url()}
+                  alt={gallery[0].alt ?? ""}
+                  fill
+                  sizes="(min-width: 1024px) 896px, 100vw"
+                  className="object-cover"
+                />
               </div>
-            </Container>
-          </Section>
-        </ScrollReveal>
+            )}
+            {gallery.length === 2 && (
+              <div className="grid grid-cols-5 gap-4 md:gap-6">
+                <div className="relative col-span-3 aspect-[4/3] overflow-hidden rounded-2xl">
+                  <Image src={urlFor(gallery[0]).width(960).height(720).url()} alt={gallery[0].alt ?? ""} fill sizes="(min-width: 768px) 55vw, 60vw" className="object-cover" />
+                </div>
+                <div className="relative col-span-2 aspect-[3/4] overflow-hidden rounded-2xl">
+                  <Image src={urlFor(gallery[1]).width(640).height(853).url()} alt={gallery[1].alt ?? ""} fill sizes="(min-width: 768px) 35vw, 40vw" className="object-cover" />
+                </div>
+              </div>
+            )}
+            {gallery.length >= 3 && (
+              <div className="grid auto-rows-[140px] grid-cols-2 gap-4 sm:auto-rows-[170px] md:auto-rows-[200px] md:grid-cols-4 md:gap-6">
+                {gallery.slice(0, 6).map((photo, i, shown) => (
+                  <div key={photo._key} className={`relative overflow-hidden rounded-2xl ${galleryTile(i, shown.length)}`}>
+                    <Image
+                      src={urlFor(photo).width(800).height(800).url()}
+                      alt={photo.alt ?? ""}
+                      fill
+                      sizes={i === 0 ? "(min-width: 768px) 46vw, 90vw" : "(min-width: 768px) 22vw, 45vw"}
+                      className="object-cover"
+                    />
+                  </div>
+                ))}
+              </div>
+            )}
+          </Container>
+        </Section>
       )}
 
-
-      {/* Pricing & Reservation — dignified informational presentation,
-          never a price tag or table. */}
-      {hasPricingSection && (
-        <Section bg="white">
+      {/* Niches & pricing together: size and price answered in one place, never a product grid or price tag. */}
+      {(hasNicheOptions || hasPricingSection) && (
+        <Section bg="default">
           <Container>
-            <SectionHeading title="Pricing &amp; Reservation" />
-            <div className="max-w-2xl mx-auto">
+            <SectionHeading title="Niches &amp; Pricing" subtitle="Each niche holds the cremated remains of family members, close to the parish church." />
+            {hasNicheOptions && (
+            <div className={`grid grid-cols-1 gap-6 ${nicheOptions.length > 1 ? "md:grid-cols-2" : "mx-auto max-w-2xl"}`}>
+              {nicheOptions.map((option) => {
+                const facts = [
+                  { label: "Capacity", value: option.type },
+                  { label: "Availability", value: option.availabilityNote },
+                  { label: "Price", value: option.priceNote },
+                ].filter((fact) => fact.value);
+                return (
+                  <article key={option._key} className="overflow-hidden rounded-2xl border border-border bg-white">
+                    {option.image?.asset && (
+                      <div className="relative aspect-[16/10]">
+                        <Image
+                          src={urlFor(option.image).width(900).height(563).fit("crop").url()}
+                          alt={option.image.alt ?? option.name ?? ""}
+                          fill
+                          sizes="(min-width: 768px) 45vw, 100vw"
+                          className="object-cover"
+                        />
+                      </div>
+                    )}
+                    <div className="p-7 md:p-8">
+                      <h3 className="text-2xl font-semibold text-charcoal">{option.name}</h3>
+                      {option.description && (
+                        <p className="mt-2 text-base leading-relaxed text-charcoal-light">{option.description}</p>
+                      )}
+                      {facts.length > 0 && (
+                        <dl className="mt-5 divide-y divide-border-light border-t border-border-light">
+                          {facts.map((fact) => (
+                            <div key={fact.label} className="flex flex-col gap-0.5 py-3 sm:flex-row sm:gap-4">
+                              <dt className="shrink-0 text-base font-semibold text-gold-dark sm:w-28">{fact.label}</dt>
+                              <dd className="text-base text-charcoal">{fact.value}</dd>
+                            </div>
+                          ))}
+                        </dl>
+                      )}
+                      {option.notes && (
+                        <p className="mt-4 text-sm italic leading-relaxed text-charcoal-muted">{option.notes}</p>
+                      )}
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+            )}
+            {hasPricingSection && (
+            <div className={`mx-auto max-w-4xl overflow-hidden rounded-2xl border border-border bg-white ${hasNicheOptions ? "mt-10" : ""}`}>
               {hasPricingInfo && (
-                <div className="text-center mb-10">
-                  <p className="text-sm font-semibold text-gold-dark mb-2">
-                    {columbarium!.pricingInfo!.label}
-                  </p>
-                  <p className="text-3xl md:text-4xl font-serif font-semibold text-charcoal">
+                <div className="px-7 py-10 text-center md:py-12">
+                  <p className="text-base font-semibold text-gold-dark">{columbarium!.pricingInfo!.label}</p>
+                  <p className="mt-2 font-serif text-5xl font-semibold text-charcoal md:text-6xl">
                     {columbarium!.pricingInfo!.value}
                   </p>
                   {columbarium!.pricingInfo!.note && (
-                    <p className="mt-2 text-sm text-charcoal-light">
-                      {columbarium!.pricingInfo!.note}
-                    </p>
+                    <p className="mt-3 text-base text-charcoal-light">{columbarium!.pricingInfo!.note}</p>
                   )}
                 </div>
               )}
-
-              {hasPricingInfo && hasReservationTerms && (
-                <div className="h-px w-12 mx-auto bg-gold/60 mb-10" aria-hidden="true" />
-              )}
-
               {hasReservationTerms && (
-                <div>
-                  <h3 className="text-sm font-semibold text-gold-dark mb-6 text-center">
-                    Reservation &amp; Payment Information
-                  </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+                <div className={`bg-ivory-warm px-7 py-8 md:px-10 ${hasPricingInfo ? "border-t border-border" : ""}`}>
+                  <h3 className="mb-6 text-center text-lg font-semibold text-charcoal">Reservation &amp; Payment</h3>
+                  <dl className={`grid grid-cols-1 gap-6 text-center sm:gap-0 sm:divide-x sm:divide-border ${reservationTerms.length >= 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
                     {reservationTerms.map((row) => (
-                      <div key={row._key}>
-                        <p className="text-sm font-semibold text-charcoal-muted mb-1">
-                          {row.label}
-                        </p>
-                        <p className="text-xl font-serif font-semibold text-charcoal">
-                          {row.value}
-                        </p>
-                        {row.note && (
-                          <p className="mt-1.5 text-sm text-charcoal-light leading-relaxed">
-                            {row.note}
-                          </p>
-                        )}
+                      <div key={row._key} className="sm:px-6">
+                        <dt className="text-base font-semibold text-charcoal-muted">{row.label}</dt>
+                        <dd className="mt-1 font-serif text-3xl font-semibold text-charcoal">{row.value}</dd>
+                        {row.note && <dd className="mt-2 text-sm leading-relaxed text-charcoal-light">{row.note}</dd>}
                       </div>
                     ))}
-                  </div>
+                  </dl>
                 </div>
               )}
             </div>
+            )}
           </Container>
         </Section>
       )}
 
-
-      {/* How to Inquire */}
-      <Section bg="warm">
-        <Container>
-          <SectionHeading title="How to Inquire" />
-          <div className="max-w-2xl mx-auto text-center">
-            {inquirySteps.length > 0 ? (
-              <ol className="text-left space-y-6 mb-10">
-                {inquirySteps.map((step, i) => (
-                  <li key={step._key} className="flex gap-4">
-                    <span className="flex-shrink-0 w-8 h-8 rounded-full border border-gold/50 text-gold-dark text-sm font-semibold flex items-center justify-center">
-                      {i + 1}
-                    </span>
-                    <div>
-                      <p className="font-medium text-charcoal">{step.title}</p>
-                      {step.description && (
-                        <p className="text-sm text-charcoal-light leading-relaxed mt-1">
-                          {step.description}
-                        </p>
-                      )}
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            ) : (
-              <p className="text-charcoal-light leading-relaxed mb-8">
-                {columbarium?.inquiryNote ||
-                  "For current information about the Columbarium, please reach out to the parish office directly."}
-              </p>
-            )}
-            <ButtonLink href={INQUIRY_HREF} variant="primary">
-              Inquire With the Parish
-            </ButtonLink>
-          </div>
-        </Container>
-      </Section>
-
+      {/* FAQ */}
+      {hasFaqs && (
+        <Section bg="default">
+          <Container>
+            <SectionHeading title="Frequently Asked Questions" />
+            <div className="mx-auto max-w-3xl border-t border-charcoal/15">
+              {faqs.map((item) => (
+                <FAQItem key={item._key} question={item.question} answer={item.answer} />
+              ))}
+            </div>
+          </Container>
+        </Section>
+      )}
 
       {/* Visiting Information */}
       {hasVisitingInfo && (
@@ -356,7 +315,7 @@ export default async function ColumbariumPage() {
               <div className="p-8 md:p-10 space-y-6">
                 {settings?.address && (
                   <div>
-                    <h3 className="text-sm font-semibold text-charcoal-muted mb-2">
+                    <h3 className="text-sm font-semibold text-gold-dark mb-2">
                       Address
                     </h3>
                     <p className="text-charcoal leading-relaxed">{settings.address}</p>
@@ -370,10 +329,10 @@ export default async function ColumbariumPage() {
                 )}
                 {columbarium?.accessibilityNotes && (
                   <div>
-                    <h3 className="text-sm font-semibold text-charcoal-muted mb-2">
+                    <h3 className="text-sm font-semibold text-gold-dark mb-2">
                       Accessibility
                     </h3>
-                    <p className="text-sm text-charcoal-light leading-relaxed">
+                    <p className="text-base text-charcoal-light leading-relaxed">
                       {columbarium.accessibilityNotes}
                     </p>
                   </div>
@@ -414,159 +373,97 @@ export default async function ColumbariumPage() {
         </Section>
       )}
 
-
-      {/* Gallery */}
-      {hasGallery && (
-        <ScrollReveal>
-          <Section bg="warm">
-            <Container>
-              <SectionHeading title="Gallery" />
-
-              {gallery.length === 1 && (
-                <div className="rounded-2xl max-w-4xl mx-auto border border-border overflow-hidden bg-white">
-                  <div className="relative aspect-[3/2]">
-                    <Image
-                      src={urlFor(gallery[0]).width(1600).height(1067).url()}
-                      alt={gallery[0].alt ?? ""}
-                      fill
-                      sizes="(min-width: 1024px) 896px, 100vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {gallery.length === 2 && (
-                <div className="max-w-none mx-auto grid grid-cols-5 gap-4 md:gap-6">
-                  <div className="rounded-2xl col-span-3 relative aspect-[4/3] border border-border overflow-hidden bg-white">
-                    <Image
-                      src={urlFor(gallery[0]).width(960).height(720).url()}
-                      alt={gallery[0].alt ?? ""}
-                      fill
-                      sizes="(min-width: 768px) 55vw, 60vw"
-                      className="object-cover"
-                    />
-                  </div>
-                  <div className="rounded-2xl col-span-2 relative aspect-[3/4] border border-border overflow-hidden bg-white">
-                    <Image
-                      src={urlFor(gallery[1]).width(640).height(853).url()}
-                      alt={gallery[1].alt ?? ""}
-                      fill
-                      sizes="(min-width: 768px) 35vw, 40vw"
-                      className="object-cover"
-                    />
-                  </div>
-                </div>
-              )}
-
-              {gallery.length >= 3 && (
-                <div className="max-w-none mx-auto grid grid-cols-2 md:grid-cols-4 auto-rows-[140px] sm:auto-rows-[170px] md:auto-rows-[200px] gap-4 md:gap-6">
-                  {gallery.slice(0, 6).map((photo, i) => (
-                    <div
-                      key={photo._key}
-                      className={`rounded-2xl relative border border-border overflow-hidden bg-white ${
-                        i === 0 ? "col-span-2 row-span-2" : ""
-                      }`}
-                    >
-                      <Image
-                        src={urlFor(photo).width(800).height(800).url()}
-                        alt={photo.alt ?? ""}
-                        fill
-                        sizes={
-                          i === 0
-                            ? "(min-width: 768px) 46vw, 90vw"
-                            : "(min-width: 768px) 22vw, 45vw"
-                        }
-                        className="object-cover"
-                      />
-                    </div>
-                  ))}
-                </div>
-              )}
-            </Container>
-          </Section>
-        </ScrollReveal>
-      )}
-
-
-      {/* FAQ */}
-      {hasFaqs && (
-        <Section bg="default">
-          <Container>
-            <SectionHeading title="Frequently Asked Questions" />
-            <div className="mx-auto max-w-3xl border-t border-charcoal/15">
-              {faqs.map((item) => (
-                <FAQItem key={item._key} question={item.question} answer={item.answer} />
-              ))}
-            </div>
-          </Container>
-        </Section>
-      )}
-
-
-      {/* Contact / Inquiry CTA */}
-      <Section bg="warm" spacing="compact">
+      {/* How to inquire + contact: the page's one call to action. */}
+      <section className="bg-burgundy-dark py-16 text-white md:py-24">
         <Container>
-          <div className="max-w-2xl mx-auto text-center">
-            <div className="w-px h-8 bg-gold/40 mx-auto mb-6" aria-hidden="true" />
-            <h2 className="text-sm font-semibold text-gold-dark mb-4">
-              Columbarium Inquiries
-            </h2>
-            <p className="text-lg md:text-xl font-serif text-charcoal leading-relaxed mb-2">
-              For current information about the Columbarium, please reach out to
-              the parish office.
-            </p>
-            {columbarium?.additionalNotes && (
-              <p className="text-sm text-charcoal-light leading-relaxed mt-4 max-w-xl mx-auto">
-                {columbarium.additionalNotes}
-              </p>
-            )}
-            {(settings?.phone || settings?.email) && (
-              <div className="flex flex-wrap justify-center gap-6 text-sm mt-6">
-                {settings.phone && (
-                  <a href={`tel:${settings.phone}`} className="text-burgundy hover:text-burgundy-light transition-colors">
-                    {settings.phone}
-                  </a>
-                )}
-                {settings.email && (
-                  <a href={`mailto:${settings.email}`} className="text-burgundy hover:text-burgundy-light transition-colors">
-                    {settings.email}
-                  </a>
-                )}
-              </div>
-            )}
-            {columbarium?.contactNumbers && columbarium.contactNumbers.length > 0 && (
-              <div className="mt-4">
-                <p className="text-sm text-charcoal-muted mb-2">
-                  Columbarium Contact Numbers
-                </p>
-                <div className="flex flex-wrap justify-center gap-x-6 gap-y-1 text-sm">
-                  {columbarium.contactNumbers.map((number) => (
-                    <a
-                      key={number}
-                      href={`tel:${number.replace(/[^0-9+]/g, "")}`}
-                      className="text-burgundy hover:text-burgundy-light transition-colors"
-                    >
-                      {number}
-                    </a>
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+            <div className="lg:col-span-7">
+              <h2 className="heading-display text-white">How to Inquire</h2>
+              {inquirySteps.length > 0 ? (
+                <ol className="mt-10 space-y-7">
+                  {inquirySteps.map((step, i) => (
+                    <li key={step._key} className="flex gap-5">
+                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-base font-semibold text-charcoal">
+                        {i + 1}
+                      </span>
+                      <div className="pt-1.5">
+                        <p className="text-lg font-semibold text-white">{step.title}</p>
+                        {step.description && (
+                          <p className="mt-1 text-base leading-relaxed text-white/80">{step.description}</p>
+                        )}
+                      </div>
+                    </li>
                   ))}
-                </div>
-              </div>
-            )}
-            <div className="mt-8 flex flex-wrap justify-center gap-4">
-              <ButtonLink href={INQUIRY_HREF} variant="primary">
-                Contact the Parish Office
-              </ButtonLink>
-              {settings?.googleMapsUrl && (
-                <ButtonLink href={settings.googleMapsUrl} variant="outline">
-                  Get Directions
-                </ButtonLink>
+                </ol>
+              ) : (
+                <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/85">
+                  {columbarium?.inquiryNote ||
+                    "For current information about the Columbarium, please reach out to the parish office directly."}
+                </p>
               )}
             </div>
-            <div className="w-px h-8 bg-gold/40 mx-auto mt-8" aria-hidden="true" />
+
+            <div className="lg:col-span-5">
+              <div className="rounded-2xl bg-ivory p-7 text-charcoal md:p-9 lg:sticky lg:top-28">
+                <h3 className="text-2xl font-semibold">Talk to the parish office</h3>
+                {columbarium?.additionalNotes && (
+                  <p className="mt-3 text-base leading-relaxed text-charcoal-light">{columbarium.additionalNotes}</p>
+                )}
+                {hasContacts && (
+                  <div className="mt-6 space-y-1 border-t border-border pt-5">
+                    {settings?.phone && (
+                      <div>
+                        <p className="text-sm font-semibold text-gold-dark">Parish office</p>
+                        {officeTel ? (
+                          <a href={officeTel} className="link-quiet text-xl">{settings.phone}</a>
+                        ) : (
+                          <p className="text-xl">{settings.phone}</p>
+                        )}
+                        {officeHours && <p className="text-base text-charcoal-light">Office hours: {officeHours}</p>}
+                      </div>
+                    )}
+                    {settings?.email && (
+                      <div>
+                        <a href={`mailto:${settings.email}`} className="link-quiet break-all text-lg">{settings.email}</a>
+                      </div>
+                    )}
+                    {(columbarium?.contactNumbers?.length ?? 0) > 0 && (
+                      <div className="pt-3">
+                        <p className="text-sm font-semibold text-gold-dark">Columbarium contact numbers</p>
+                        <ul className="mt-1 flex flex-wrap gap-x-5">
+                          {columbarium!.contactNumbers!.map((number) => {
+                            const href = toTelHref(number);
+                            return (
+                              <li key={number}>
+                                {href ? (
+                                  <a href={href} className="link-quiet text-base">{number}</a>
+                                ) : (
+                                  <span className="text-base">{number}</span>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                )}
+                <div className="mt-7">
+                  <ButtonLink href={INQUIRY_HREF} variant="primary" className="w-full">
+                    Send an Inquiry
+                  </ButtonLink>
+                  {settings?.googleMapsUrl && (
+                    <a href={settings.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="link-quiet mt-3 flex justify-center">
+                      Get directions to the church<span className="sr-only"> (opens in a new tab)</span>
+                    </a>
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </Container>
-      </Section>
+      </section>
+
     </>
   );
 }

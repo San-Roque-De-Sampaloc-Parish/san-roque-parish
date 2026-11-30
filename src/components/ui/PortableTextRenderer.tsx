@@ -66,12 +66,12 @@ const components: PortableTextComponents = {
   },
   list: {
     bullet: ({ children }) => (
-      <ul className="list-disc list-inside space-y-1 mb-4 text-charcoal-light">
+      <ul className="list-disc list-outside pl-5 space-y-1 mb-4 text-charcoal-light">
         {children}
       </ul>
     ),
     number: ({ children }) => (
-      <ol className="list-decimal list-inside space-y-1 mb-4 text-charcoal-light">
+      <ol className="list-decimal list-outside pl-5 space-y-1 mb-4 text-charcoal-light">
         {children}
       </ol>
     ),

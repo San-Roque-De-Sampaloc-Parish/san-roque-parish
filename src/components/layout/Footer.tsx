@@ -19,7 +19,7 @@ const quickLinks = [
 
 const footerHeading = "mb-3 font-sans text-base font-semibold text-gold-light";
 const footerLink =
-  "inline-flex min-h-11 items-center text-base text-white/85 underline decoration-transparent underline-offset-4 transition-[color,text-decoration-color] duration-(--duration-standard) ease-(--ease-out) hover:text-white hover:decoration-gold-light/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
+  "inline-flex min-h-11 min-w-11 items-center text-base text-white/85 underline decoration-transparent underline-offset-4 transition-[color,text-decoration-color] duration-(--duration-standard) ease-(--ease-out) hover:text-white hover:decoration-gold-light/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold";
 
 export async function Footer() {
   const { data: settings } = await sanityFetch({ query: PARISH_SETTINGS_QUERY });

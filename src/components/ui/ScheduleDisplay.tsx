@@ -29,7 +29,7 @@ export function ScheduleDisplay({
               className="flex flex-col sm:flex-row sm:items-start sm:gap-3 border-b border-border-light pb-2.5 last:border-0 last:pb-0"
             >
               {showLabel && (
-                <span className="font-semibold text-sm text-burgundy sm:min-w-[120px] sm:flex-shrink-0">
+                <span className="font-semibold text-base text-burgundy sm:w-44 sm:flex-shrink-0">
                   {entry.label}
                 </span>
               )}
@@ -37,7 +37,7 @@ export function ScheduleDisplay({
                 <span
                   className={
                     showLabel
-                      ? "text-sm text-charcoal-light"
+                      ? "text-base text-charcoal"
                       : "text-base font-semibold text-charcoal"
                   }
                 >

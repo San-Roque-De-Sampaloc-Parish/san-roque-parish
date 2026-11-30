@@ -8,6 +8,7 @@ export function PageHero({
   backLink,
   motif = "none",
   image,
+  actions,
 }: {
   eyebrow?: string;
   title: string;
@@ -17,6 +18,8 @@ export function PageHero({
   /** Optional photograph shown beside the text on larger screens, below it
    * on smaller ones. When omitted, the hero renders exactly as before. */
   image?: { src: string; alt: string };
+  /** Optional buttons shown under the subtitle, for pages whose first job is an action. */
+  actions?: React.ReactNode;
 }) {
   const compact = Boolean(backLink);
 
@@ -91,7 +94,11 @@ export function PageHero({
               </p>
             )}
 
-            <div className="mt-8 h-px w-16 bg-gold/70" aria-hidden="true" />
+            {actions ? (
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">{actions}</div>
+            ) : (
+              <div className="mt-8 h-px w-16 bg-gold/70" aria-hidden="true" />
+            )}
           </div>
 
           {image && (
