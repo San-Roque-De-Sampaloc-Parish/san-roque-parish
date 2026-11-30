@@ -9,11 +9,12 @@ type Faq = {
   answer: BlockContent;
 };
 
-function FAQItem({ faq }: { faq: Faq }) {
+// Shared with the Columbarium page FAQ.
+export function FAQItem({ question, answer }: { question: string; answer: BlockContent }) {
   return (
     <details className="faq-item group border-b border-charcoal/15">
       <summary className="flex min-h-14 cursor-pointer list-none items-start justify-between gap-6 py-5 text-lg font-semibold leading-snug text-charcoal transition-colors marker:content-none hover:text-burgundy focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy group-open:text-burgundy md:text-xl [&::-webkit-details-marker]:hidden">
-        <span>{faq.question}</span>
+        <span>{question}</span>
         <span
           className="mt-0.5 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full border border-burgundy/30 text-burgundy transition-colors group-hover:border-burgundy group-open:bg-burgundy group-open:text-white"
           aria-hidden="true"
@@ -24,7 +25,7 @@ function FAQItem({ faq }: { faq: Faq }) {
         </span>
       </summary>
       <div className="max-w-2xl pb-6 text-lg md:pr-14 leading-relaxed [&_p]:mb-3 [&_p]:text-charcoal-light [&_p:last-child]:mb-0">
-        <PortableTextRenderer value={faq.answer} />
+        <PortableTextRenderer value={answer} />
       </div>
     </details>
   );
@@ -48,7 +49,7 @@ export function FAQSection({ faqs }: { faqs: Faq[] }) {
           </div>
           <div className="border-t border-charcoal/15 lg:col-span-8">
             {faqs.map((faq) => (
-              <FAQItem key={faq._id} faq={faq} />
+              <FAQItem key={faq._id} question={faq.question} answer={faq.answer} />
             ))}
           </div>
         </div>
