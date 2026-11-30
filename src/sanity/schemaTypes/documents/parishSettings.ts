@@ -57,6 +57,39 @@ export const parishSettings = defineType({
       ],
     }),
 
+    defineField({
+      name: 'prayerSectionImage',
+      title: 'Homepage Prayer Section Photo',
+      description: 'Background photo behind "Need Prayers?" on the homepage. A darkened tint keeps the text readable. Leave empty for a plain burgundy background.',
+      type: 'image',
+      options: {hotspot: true},
+      group: 'general',
+      fields: [
+        defineField({
+          name: 'alt',
+          type: 'string',
+          title: 'Alt Text',
+          description: 'Briefly describe the photo for screen readers and search engines.',
+        }),
+      ],
+    }),
+    defineField({
+      name: 'givingSectionImage',
+      title: 'Homepage Giving Section Photo',
+      description: 'Background photo behind "Support Our Parish" on the homepage. A darkened tint keeps the text readable. Leave empty for a plain background.',
+      type: 'image',
+      options: {hotspot: true},
+      group: 'general',
+      fields: [
+        defineField({
+          name: 'alt',
+          type: 'string',
+          title: 'Alt Text',
+          description: 'Briefly describe the photo for screen readers and search engines.',
+        }),
+      ],
+    }),
+
     // Contact
     defineField({
       name: 'address',
@@ -186,6 +219,51 @@ export const parishSettings = defineType({
         'How parishioners can give (e.g. envelope giving, bank transfer, GCash). Enter only methods and account details the parish has confirmed and approved for public posting — do not guess or add placeholder financial details.',
       type: 'blockContent',
       group: 'other',
+    }),
+    defineField({
+      name: 'givingQrCodes',
+      title: 'Giving QR Codes',
+      description:
+        'Official GCash, Maya or bank QR codes, shown on the Give page and the homepage. Upload only codes the parish has approved for public posting — anyone who scans them will send money to that account.',
+      type: 'array',
+      group: 'other',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          name: 'givingQrCode',
+          fields: [
+            defineField({
+              name: 'label',
+              title: 'Label',
+              description: 'e.g. "GCash", "Maya", "BPI".',
+              type: 'string',
+              validation: (rule) => rule.required(),
+            }),
+            defineField({
+              name: 'image',
+              title: 'QR Code Image',
+              description: 'Upload the original QR image; it is shown uncropped.',
+              type: 'image',
+              validation: (rule) => rule.required(),
+              fields: [
+                defineField({
+                  name: 'alt',
+                  type: 'string',
+                  title: 'Alt Text',
+                  description: 'e.g. "GCash QR code for San Roque de Sampaloc Parish".',
+                }),
+              ],
+            }),
+            defineField({
+              name: 'note',
+              title: 'Account Name or Note',
+              description: 'Optional, e.g. the account name shown when scanning, so donors can confirm it.',
+              type: 'string',
+            }),
+          ],
+          preview: {select: {title: 'label', subtitle: 'note', media: 'image'}},
+        }),
+      ],
     }),
     defineField({
       name: 'footerInfo',

@@ -78,7 +78,7 @@ export default async function HomePage() {
 
       <MinistriesSection ministries={ministries} />
 
-      <PrayerRequestSection />
+      <PrayerRequestSection image={settings?.prayerSectionImage} />
 
       <GoogleReviewsSection place={placeDetails} />
 

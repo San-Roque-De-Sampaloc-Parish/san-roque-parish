@@ -8,6 +8,7 @@ import { SectionHeading } from "@/components/ui/SectionHeading";
 import { PortableTextRenderer } from "@/components/ui/PortableTextRenderer";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { GivingQrCodes } from "@/components/ui/GivingQrCodes";
 import { ScrollReveal } from "@/components/ui/ScrollReveal";
 
 export const metadata: Metadata = {
@@ -67,6 +68,9 @@ export default async function GivePage() {
                 </p>
               </div>
             )}
+            <div className="mt-8">
+              <GivingQrCodes codes={settings?.givingQrCodes} />
+            </div>
           </div>
         </Container>
       </Section>

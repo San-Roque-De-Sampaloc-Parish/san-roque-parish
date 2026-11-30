@@ -6,6 +6,8 @@ export const PARISH_SETTINGS_QUERY = defineQuery(`
     shortDescription,
     aboutStory,
     aboutImage,
+    prayerSectionImage,
+    givingSectionImage,
     address,
     phone,
     email,
@@ -21,6 +23,7 @@ export const PARISH_SETTINGS_QUERY = defineQuery(`
     googleMapsUrl,
     googleMapsEmbedUrl,
     givingInfo,
+    givingQrCodes,
     footerInfo
   }
 `)
