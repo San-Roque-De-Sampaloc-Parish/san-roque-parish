@@ -10,7 +10,7 @@ import { TurnstileWidget, type TurnstileHandle } from "@/components/ui/Turnstile
 const contactInitialState: ContactFormState = { status: "idle", message: "" };
 
 const inputClasses =
-  "w-full bg-white border border-border px-4 py-3 text-charcoal text-sm placeholder:text-charcoal-muted/60 focus:border-burgundy focus:ring-1 focus:ring-burgundy/20 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy transition-colors";
+  "w-full rounded-xl bg-white border border-border px-4 py-3 text-charcoal text-base placeholder:text-charcoal-muted/60 focus:border-burgundy focus:ring-1 focus:ring-burgundy/20 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy transition-colors";
 
 function FieldError({ id, errors }: { id: string; errors?: string[] }) {
   if (!errors?.length) return null;
@@ -54,7 +54,7 @@ export function ContactForm({
           tabIndex={-1}
           role={state.status === "error" ? "alert" : "status"}
           aria-live={state.status === "error" ? "assertive" : "polite"}
-          className={`mb-6 px-4 py-3 text-sm border ${
+          className={`mb-6 rounded-xl px-4 py-3 text-base border ${
             state.status === "success"
               ? "bg-green-50 border-green-200 text-green-800"
               : "bg-red-50 border-red-200 text-red-800"
@@ -75,7 +75,7 @@ export function ContactForm({
           <div>
             <label
               htmlFor="contact-name"
-              className="block text-sm font-medium text-charcoal mb-1.5"
+              className="block text-base font-medium text-charcoal mb-1.5"
             >
               Name
             </label>
@@ -83,6 +83,7 @@ export function ContactForm({
               type="text"
               id="contact-name"
               name="name"
+              defaultValue={state.values?.name}
               autoComplete="name"
               required
               aria-required="true"
@@ -98,7 +99,7 @@ export function ContactForm({
           <div>
             <label
               htmlFor="contact-email"
-              className="block text-sm font-medium text-charcoal mb-1.5"
+              className="block text-base font-medium text-charcoal mb-1.5"
             >
               Email
             </label>
@@ -106,6 +107,7 @@ export function ContactForm({
               type="email"
               id="contact-email"
               name="email"
+              defaultValue={state.values?.email}
               autoComplete="email"
               required
               aria-required="true"
@@ -121,7 +123,7 @@ export function ContactForm({
           <div>
             <label
               htmlFor="contact-phone"
-              className="block text-sm font-medium text-charcoal mb-1.5"
+              className="block text-base font-medium text-charcoal mb-1.5"
             >
               Phone{" "}
               <span className="text-charcoal-muted font-normal">(optional)</span>
@@ -130,6 +132,7 @@ export function ContactForm({
               type="tel"
               id="contact-phone"
               name="phone"
+              defaultValue={state.values?.phone}
               autoComplete="tel"
               aria-describedby={
                 state.fieldErrors?.phone ? "contact-phone-error" : undefined
@@ -143,7 +146,7 @@ export function ContactForm({
           <div>
             <label
               htmlFor="contact-subject"
-              className="block text-sm font-medium text-charcoal mb-1.5"
+              className="block text-base font-medium text-charcoal mb-1.5"
             >
               Subject
             </label>
@@ -151,7 +154,7 @@ export function ContactForm({
               type="text"
               id="contact-subject"
               name="subject"
-              defaultValue={initialSubject}
+              defaultValue={state.values?.subject ?? initialSubject}
               required
               aria-required="true"
               aria-describedby={
@@ -166,13 +169,14 @@ export function ContactForm({
           <div>
             <label
               htmlFor="contact-message"
-              className="block text-sm font-medium text-charcoal mb-1.5"
+              className="block text-base font-medium text-charcoal mb-1.5"
             >
               Message
             </label>
             <textarea
               id="contact-message"
               name="message"
+              defaultValue={state.values?.message}
               rows={6}
               required
               aria-required="true"
@@ -196,7 +200,7 @@ export function ContactForm({
               type="submit"
               disabled={pending}
               aria-disabled={pending}
-              className="inline-flex items-center justify-center px-7 py-3 text-sm font-medium tracking-wide uppercase transition-colors bg-burgundy text-white hover:bg-burgundy-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-base font-semibold transition-colors bg-burgundy text-white hover:bg-burgundy-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {pending ? "Sending…" : "Send Message"}
             </button>

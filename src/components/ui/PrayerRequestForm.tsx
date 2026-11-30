@@ -13,7 +13,7 @@ const prayerRequestInitialState: PrayerRequestFormState = {
 };
 
 const inputClasses =
-  "w-full bg-white border border-border px-4 py-3 text-charcoal text-sm placeholder:text-charcoal-muted/60 focus:border-burgundy focus:ring-1 focus:ring-burgundy/20 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy transition-colors";
+  "w-full rounded-xl bg-white border border-border px-4 py-3 text-charcoal text-base placeholder:text-charcoal-muted/60 focus:border-burgundy focus:ring-1 focus:ring-burgundy/20 focus:outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy transition-colors";
 
 function FieldError({ id, errors }: { id: string; errors?: string[] }) {
   if (!errors?.length) return null;
@@ -58,7 +58,7 @@ export function PrayerRequestForm() {
           tabIndex={-1}
           role={state.status === "error" ? "alert" : "status"}
           aria-live={state.status === "error" ? "assertive" : "polite"}
-          className={`mb-6 px-4 py-3 text-sm border ${
+          className={`mb-6 rounded-xl px-4 py-3 text-base border ${
             state.status === "success"
               ? "bg-green-50 border-green-200 text-green-800"
               : "bg-red-50 border-red-200 text-red-800"
@@ -79,7 +79,7 @@ export function PrayerRequestForm() {
           <div>
             <label
               htmlFor="prayer-name"
-              className="block text-sm font-medium text-charcoal mb-1.5"
+              className="block text-base font-medium text-charcoal mb-1.5"
             >
               Name{" "}
               <span className="text-charcoal-muted font-normal">(optional)</span>
@@ -88,6 +88,7 @@ export function PrayerRequestForm() {
               type="text"
               id="prayer-name"
               name="name"
+              defaultValue={state.values?.name}
               autoComplete="name"
               aria-describedby={
                 state.fieldErrors?.name ? "prayer-name-error" : undefined
@@ -101,7 +102,7 @@ export function PrayerRequestForm() {
           <div>
             <label
               htmlFor="prayer-email"
-              className="block text-sm font-medium text-charcoal mb-1.5"
+              className="block text-base font-medium text-charcoal mb-1.5"
             >
               Email{" "}
               {wantsContact ? (
@@ -116,6 +117,7 @@ export function PrayerRequestForm() {
               type="email"
               id="prayer-email"
               name="email"
+              defaultValue={state.values?.email}
               autoComplete="email"
               aria-required={wantsContact}
               required={wantsContact}
@@ -140,13 +142,14 @@ export function PrayerRequestForm() {
           <div>
             <label
               htmlFor="prayer-intention"
-              className="block text-sm font-medium text-charcoal mb-1.5"
+              className="block text-base font-medium text-charcoal mb-1.5"
             >
               Prayer intention
             </label>
             <textarea
               id="prayer-intention"
               name="intention"
+              defaultValue={state.values?.intention}
               rows={6}
               aria-required="true"
               required
@@ -164,13 +167,13 @@ export function PrayerRequestForm() {
               type="checkbox"
               id="prayer-contact"
               name="wantsContact"
-              checked={wantsContact}
+              defaultChecked={state.values?.wantsContact === "on"}
               onChange={handleCheckbox}
-              className="mt-0.5 h-4 w-4 border-border text-burgundy focus:ring-burgundy/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
+              className="mt-1 h-5 w-5 rounded border-border text-burgundy focus:ring-burgundy/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy"
             />
             <label
               htmlFor="prayer-contact"
-              className="text-sm text-charcoal leading-snug select-none"
+              className="text-base text-charcoal leading-snug select-none"
             >
               I would like someone from the parish to contact me
             </label>
@@ -188,7 +191,7 @@ export function PrayerRequestForm() {
               type="submit"
               disabled={pending}
               aria-disabled={pending}
-              className="inline-flex items-center justify-center px-7 py-3 text-sm font-medium tracking-wide uppercase transition-colors bg-burgundy text-white hover:bg-burgundy-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy disabled:opacity-50 disabled:cursor-not-allowed"
+              className="inline-flex min-h-12 items-center justify-center rounded-full px-7 py-3 text-base font-semibold transition-colors bg-burgundy text-white hover:bg-burgundy-light focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-burgundy disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {pending ? "Submitting…" : "Submit Prayer Request"}
             </button>

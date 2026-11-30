@@ -10,18 +10,22 @@ export type PrayerRequestFormState = {
   status: "idle" | "success" | "error";
   message: string;
   fieldErrors?: Record<string, string[]>;
+  /** What the visitor typed, sent back on error so React's post-submit form reset refills the fields. */
+  values?: Record<string, string>;
 };
 
 export async function submitPrayerRequest(
   _prev: PrayerRequestFormState,
   formData: FormData
 ): Promise<PrayerRequestFormState> {
+  const values = { name: String(formData.get("name") ?? ""), email: String(formData.get("email") ?? ""), intention: String(formData.get("intention") ?? ""), wantsContact: String(formData.get("wantsContact") ?? "") };
   const headerStore = await headers();
   const ip = headerStore.get("cf-connecting-ip")?.trim() || "unknown";
   const rateCheck = checkRateLimit(`prayer:${ip}`);
   if (!rateCheck.allowed) {
     return {
       status: "error",
+      values,
       message: `Too many submissions. Please try again in ${rateCheck.retryAfterSeconds} seconds.`,
     };
   }
@@ -38,6 +42,7 @@ export async function submitPrayerRequest(
   if (!parsed.success) {
     return {
       status: "error",
+      values,
       message: "Please correct the errors below.",
       fieldErrors: parsed.error.flatten().fieldErrors,
     };
@@ -50,6 +55,7 @@ export async function submitPrayerRequest(
   if (!tokenValid) {
     return {
       status: "error",
+      values,
       message: "Verification failed. Please try again.",
     };
   }
@@ -65,6 +71,7 @@ export async function submitPrayerRequest(
     console.error("Prayer request email delivery failed", error);
     return {
       status: "error",
+      values,
       message:
         "We could not submit your prayer request right now. Please try again later.",
     };
