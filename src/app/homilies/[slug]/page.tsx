@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import { sanityFetch } from "@/sanity/lib/live";
+import { client } from "@/sanity/lib/client";
 import { HOMILY_BY_SLUG_QUERY } from "@/sanity/lib/queries/homilies";
 import { urlFor } from "@/sanity/lib/image";
 import { PageHero } from "@/components/ui/PageHero";
@@ -13,6 +14,13 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
+// Prerender known slugs at build; new ones render on first visit and are cached like the rest of the site.
+export async function generateStaticParams() {
+  return client.fetch<{ slug: string }[]>(
+    `*[_type == "homily" && defined(slug.current)]{ "slug": slug.current }`,
+  );
+}
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;

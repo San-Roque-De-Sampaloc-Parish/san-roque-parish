@@ -45,7 +45,7 @@ export function Header() {
               alt=""
               width={48}
               height={48}
-              priority
+              loading="eager"
               className="h-10 w-10 flex-shrink-0 rounded-full md:h-12 md:w-12"
             />
             <div className="flex flex-col">
